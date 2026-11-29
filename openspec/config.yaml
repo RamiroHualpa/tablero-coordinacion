@@ -1,0 +1,36 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Proyecto: tablero de coordinación de carrera (primero la TUP de la UTN: campus TUPaD tup.sied y FRM Mendoza campustest),
+  abierto a otras carreras y sedes. Dos piezas: (1) skill de relevamiento en Python que lee Moodle por REST y sube
+  snapshots con un contrato JSON versionado; (2) tablero web estilo Power BI (React + TS + Vite + Mantine + ECharts,
+  GitHub Pages, HashRouter) con login de Supabase.
+  Documento rector: docs/arquitectura.md (decisiones, contrato, modelo de datos, indicadores, reglas, roadmap de 13 changes).
+  Leerlo siempre antes de escribir o implementar un change; si algo no está ahí, registrarlo como supuesto en design.md.
+
+  Restricciones:
+  - Datos en Supabase (PostgreSQL + Auth + RLS). Ingesta por RPC `ingestar_snapshot(jsonb)` security definer, sin Edge Functions.
+  - No se instalan servicios en la PC (ni PostgreSQL, ni Docker, ni Deno). Las pruebas de SQL corren con PGlite (npm).
+  - Python solo se ejecuta desde `C:\Python Scripts` (el repo vive en `C:\Python Scripts\tablero-coordinacion`). Python 3.14.
+  - Repo público: jamás datos reales de alumnos ni docentes, ni secretos. Fixtures y seed sintéticos con semilla fija,
+    emails solo @example.edu. La clave anon de Supabase es pública; la service_role nunca entra al repo.
+  - Minimización de datos personales (Ley 25.326): v1 sin email ni DNI de alumnos.
+  - Sin rankings ni puntajes de personas (tutores ni alumnos): hechos por comisión.
+  - La skill informa hechos; las condiciones (habilitado, regular, promoción) se calculan con el motor de reglas en el navegador;
+    deserción, indicadores y alertas se calculan en SQL al terminar cada ingesta.
+  - Identificadores, docs y specs en español; nombres técnicos en inglés (router, hook, fixture).
+  - El código portado de tup-campus-navigator (MIT, Juan Ignacio Sarmiento) conserva su aviso en THIRD_PARTY_NOTICES.md.
+
+rules:
+  proposal:
+    - "Empezar con «# Change N: <nombre>» usando el número del roadmap de docs/arquitectura.md."
+    - Incluir siempre «Fuera de alcance» y «Depende de» / «Lo usan».
+  design:
+    - Terminar con una sección «Supuestos» con lo que no esté decidido en docs/arquitectura.md.
+  tasks:
+    - Tareas chicas y verificables, agrupadas por capa; cada grupo cierra con sus pruebas.
+    - Ninguna tarea requiere instalar servicios en la PC.
