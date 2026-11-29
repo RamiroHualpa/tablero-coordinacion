@@ -57,3 +57,18 @@ Repositorio nuevo, vacío salvo `docs/` y `openspec/`, en `C:\Python Scripts\tab
 - `hatchling` como backend de construcción de Python.
 - No se activa Dependabot ni CodeQL en la v1.
 - El hook `pre-commit` es opcional: se documenta pero no se instala automáticamente.
+
+## Ajustes durante la implementación
+
+- **TypeScript 6.0.3 y no 7.x.** La última estable de `typescript` es 7.0.2, pero `typescript-eslint` 8.74.0 declara el rango `>=4.8.4 <6.1.0`. Se fijó `typescript@6.0.3` (última 6.0.x) para mantener ESLint con reglas que usan tipos. Se revisa cuando `typescript-eslint` soporte 7.
+- **Versiones fijadas con número exacto** (sin `^`) en los `package.json` y los `pyproject.toml`: Vite 8.4.0, React 19.3.1, Mantine 9.8.3, react-router-dom 7.18.7, Vitest 5.1.2, ESLint 10.16.0, ruff 0.17.6, mypy 2.4.1, pytest 9.2.0, hatchling 1.33.0. `@types/node` va en 22.x para coincidir con el mínimo de Node declarado.
+- **`herramientas/` con diseño plano.** El paquete es `herramientas/guardia_datos/` (sin `src/`), como ya suponían la decisión 7 (`herramientas/guardia_datos/permitidos.json`) y el change 2 (`herramientas/generador_sintetico/`). Las pruebas están en `herramientas/tests/`. La decisión 4 (diseño `src/`) rige solo para `skill/`.
+- **`python herramientas/guardia_datos`** funciona sin instalar nada: `__main__.py` agrega la carpeta padre a `sys.path` cuando se ejecuta como directorio. Es lo que usan la CI y el hook `pre-commit`.
+- **Guardia sin Git**: el recorrido de respaldo respeta los patrones simples de `.gitignore` también para los archivos prohibidos (un ZIP con una carpeta `salidas/` local no falla); el caso `git add -f` solo se puede detectar con Git, donde sí se verifica.
+- **Regla `asignacion-secreta` acotada** para no dar falsos positivos en la documentación: solo nombres en mayúsculas que contengan `SERVICE_ROLE`, `PASSWORD`, `SECRET` o `TOKEN`, con separador `=` o `:` y un valor literal (entre comillas o de 8 o más caracteres sin puntos ni paréntesis). Se ignoran los marcadores (`<...>`, `${...}`, `{{...}}`, `xxx`).
+- **Registro de rutas** en `app/src/nucleo/rutas.ts` con `{ ruta, titulo, elemento, menu }`, tal como lo pide este design. El design del change 8 prevé `nucleo/registro.ts` con `DefinicionDeVista` (carga diferida, íconos, roles): el change 8 reemplaza `rutas.ts` por ese registro; mientras tanto el armazón solo tiene la ruta raíz.
+- **`@tablero/supabase` sin script `typecheck`**: todavía no tiene fuentes de TypeScript. `lint` y `test` usan `--no-error-on-unmatched-pattern` y `--passWithNoTests`.
+- **`npm run build -w app`** ejecuta `tsc --noEmit` antes de `vite build`, para que la compilación falle por errores de tipos.
+- **Esquema de color**: `MantineProvider` con `defaultColorScheme="auto"` y un selector claro/oscuro/sistema en `componentes/SelectorEsquema.tsx`.
+- **`.gitattributes`** con `* text=auto eol=lf` (no estaba previsto): evita los avisos LF/CRLF en Windows.
+- **Tareas 6.1 a 6.3 sin marcar.** Los workflows están escritos y revisados a mano (YAML válido, rutas y comandos idénticos a los locales), pero `actionlint` no estaba disponible y la verificación pedida exige ejecutarlos en GitHub (rama de prueba, CI en verde, commit con email no `example.*`).

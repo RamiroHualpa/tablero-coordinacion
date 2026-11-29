@@ -1,0 +1,28 @@
+# Salidas locales de la skill (datos reales: jamás se versionan)
+salidas/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+*.local.json
+.claude/settings.local.json
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db

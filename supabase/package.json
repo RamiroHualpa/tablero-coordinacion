@@ -1,0 +1,15 @@
+{
+  "name": "@tablero/supabase",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Migraciones y pruebas de SQL (PGlite) de la base del tablero",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --no-error-on-unmatched-pattern",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "vitest": "5.1.2"
+  }
+}
