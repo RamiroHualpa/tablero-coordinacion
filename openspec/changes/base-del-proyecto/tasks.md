@@ -37,9 +37,9 @@
 
 ## 6. Integración continua y publicación
 
-- [ ] 6.1 Escribir `.github/workflows/ci.yml` con los trabajos `python` (matriz 3.11 y 3.14), `typescript` (Node 22 con caché de npm) y `guardia-datos`; verificar el YAML con `actionlint` si está disponible o una ejecución real en una rama de prueba.
-- [ ] 6.2 Escribir `.github/workflows/pages.yml` condicionado por `vars.PAGES_HABILITADO` y con `workflow_dispatch` de compilación sin despliegue; verificar que, sin la variable, el trabajo de despliegue figura como omitido.
-- [ ] 6.3 Empujar el repositorio y comprobar que la CI queda en verde con los armazones, y que un commit de prueba con un email no `example.*` hace fallar la guardia (revertirlo después).
+- [x] 6.1 Escribir `.github/workflows/ci.yml` con los trabajos `python` (matriz 3.11 y 3.14), `typescript` (Node 22 con caché de npm) y `guardia-datos`; verificar el YAML con `actionlint` si está disponible o una ejecución real en una rama de prueba. (Ejecución real en `main`, commit 4326c85: CI en verde.)
+- [x] 6.2 Escribir `.github/workflows/pages.yml` condicionado por `vars.PAGES_HABILITADO` y con `workflow_dispatch` de compilación sin despliegue; verificar que, sin la variable, el trabajo de despliegue figura como omitido. (En 4326c85 `compilar` y `desplegar` quedaron `skipped`.)
+- [x] 6.3 Empujar el repositorio y comprobar que la CI queda en verde con los armazones, y que un commit de prueba con un email no `example.*` hace fallar la guardia (revertirlo después). (CI en verde. La prueba del email se hizo en local con el archivo en el índice, código 1, y no se empujó: en un repo público el email quedaría en el historial aunque se revierta.)
 
 ## 7. Cierre del change
 
