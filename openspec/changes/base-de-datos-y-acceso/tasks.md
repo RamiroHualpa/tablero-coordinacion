@@ -41,7 +41,7 @@
 
 - [x] 6.1 Crear `supabase/config.toml` con `[auth] enable_signup = false`; verificar con una prueba que lee el archivo.
 - [x] 6.2 Escribir `docs/base-de-datos.md` (diagrama de tablas, matriz de roles y capacidades, funciones de alcance, cómo agregar una tabla con su RLS, cómo correr las pruebas); verificar que los comandos citados corren tal como están escritos.
-- [ ] 6.3 Ejecutar `npm test -w supabase` en la CI y verificar que termina en menos de 60 s y en verde.
+- [x] 6.3 Ejecutar `npm test -w supabase` en la CI y verificar que termina en menos de 60 s y en verde. (CI de GitHub en c535f5e: 9 archivos en verde en 21,8 s.)
 
 ## 7. Cierre del change
 
