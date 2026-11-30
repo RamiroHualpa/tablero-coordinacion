@@ -33,6 +33,7 @@ Cada change completa esta tabla al agregar una dependencia directa. Las versione
 | jsonschema | pip | MIT | Validación del esquema del contrato en Python (`contrato_tablero`) |
 | ajv | npm | MIT | Validación del esquema del contrato en TypeScript (`@tablero/contrato`) |
 | json-schema-to-typescript | npm | MIT | Generación de los tipos TypeScript del contrato (solo desarrollo) |
+| @electric-sql/pglite | npm | Apache-2.0 | PostgreSQL en WebAssembly para probar migraciones, funciones y RLS sin instalar servicios (solo desarrollo, `@tablero/supabase`) |
 
 ### Licencias de las dependencias del contrato
 
@@ -43,3 +44,7 @@ Las tres dependencias que suma el change `contrato-de-datos` se distribuyen con 
 - **json-schema-to-typescript** — Copyright 2022 Boris Cherny. <https://github.com/bcherny/json-schema-to-typescript>
 
 Texto de la licencia MIT (el mismo de cada uno de los tres proyectos, con su titular): permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: the above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. The Software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement.
+
+### Licencia de PGlite
+
+**@electric-sql/pglite** (<https://github.com/electric-sql/pglite>, <https://pglite.dev>) se distribuye con la licencia Apache-2.0, cuyo texto completo está en el archivo `LICENSE` del paquete (`node_modules/@electric-sql/pglite/LICENSE`) y en <https://www.apache.org/licenses/LICENSE-2.0>. Se usa como dependencia de desarrollo sin modificarla y no se redistribuye con el tablero.
