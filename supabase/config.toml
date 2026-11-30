@@ -1,0 +1,13 @@
+# Configuración de Supabase del tablero de coordinación.
+#
+# El CLI de Supabase no se usa en local (requiere Docker, que no se instala): este archivo documenta la
+# intención del proyecto y sirve si más adelante se aplican las migraciones con `supabase db push
+# --db-url`. La seguridad de los datos NO depende de él: aunque el registro quedara abierto en el
+# panel, una cuenta sin perfil activo no ve ni escribe nada (RLS, ver docs/base-de-datos.md).
+# La guía de operación (change 13) indica desactivar el registro también en el panel de Supabase.
+
+project_id = "tablero-coordinacion"
+
+[auth]
+# Registro cerrado: los usuarios se invitan desde el panel y el administrador les asigna rol y alcance.
+enable_signup = false

@@ -7,9 +7,11 @@
   "type": "module",
   "scripts": {
     "lint": "eslint . --no-error-on-unmatched-pattern",
+    "typecheck": "tsc --noEmit -p .",
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
     "vitest": "5.1.2"
   }
 }
