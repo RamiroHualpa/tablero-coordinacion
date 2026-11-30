@@ -140,6 +140,20 @@ describe('los workflows reales del repositorio', () => {
     assert.match(leer('keepalive.yml'), /vars\.VITE_SUPABASE_URL != ''/);
   });
 
+  it('sin variables de Supabase, Pages publica solo el demo con una portada sin scripts', () => {
+    const texto = readFileSync(`${WORKFLOWS}pages.yml`, 'utf8');
+    assert.match(texto, /solo_demo=true/);
+    assert.match(texto, /if: \$\{\{ steps\.modo\.outputs\.solo_demo != 'true' \}\}\n\s+run: npm run build -w app/);
+    assert.match(texto, /cp herramientas\/sitio\/solo-demo\.html app\/dist\/index\.html/);
+    // El demo se compila y pasa la guardia en los dos modos.
+    assert.match(texto, /run: npm run build:demo -w app/);
+    assert.match(texto, /run: node herramientas\/verificar_build\.mjs app\/dist/);
+    const portada = readFileSync(new URL('../sitio/solo-demo.html', import.meta.url), 'utf8');
+    assert.match(portada, /<title>Tablero de coordinación<\/title>/); // lo comprueba el paso de despliegue
+    assert.match(portada, /url=demo\//);
+    assert.ok(!/<script/i.test(portada));
+  });
+
   it('el respaldo no usa --no-privileges y cifra antes de subir', () => {
     const texto = readFileSync(`${WORKFLOWS}backup.yml`, 'utf8');
     const comandos = texto.split('\n').filter((l) => !l.trim().startsWith('#')).join('\n');

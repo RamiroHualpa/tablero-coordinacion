@@ -169,7 +169,12 @@ class Mundo:
 
     def tamano(self, campus: int, materia: int, numero: int) -> int:
         azar = Azar(self.semilla, f"tamano/{campus}/{materia}/{numero}")
-        return azar.entero(self.cfg.alumnos_min, self.cfg.alumnos_max)
+        dictado = self._dictados.get((campus, materia))
+        rango = dictado.alumnos if dictado is not None else None
+        minimo, maximo = (
+            rango if rango is not None else (self.cfg.alumnos_min, self.cfg.alumnos_max)
+        )
+        return azar.entero(minimo, maximo)
 
     def _compartidos(self, campus: int, par: int, numero: int) -> int:
         """Alumnos que cursan a la vez las materias `par` y `par + 1` en la comisión `numero`."""
@@ -187,9 +192,14 @@ class Mundo:
         if azar.probabilidad(0.35):
             nombres = f"{nombres} {azar.elegir(NOMBRES)}"
         sorteo = azar.azar()
-        perfil = PERFILES[-1][0]
+        # Pesos del dictado de la primera materia de la persona, o los por defecto.
+        dictado = self._dictados.get((campus, a))
+        pesos = (
+            dictado.perfiles if dictado is not None and dictado.perfiles is not None else PERFILES
+        )
+        perfil = pesos[-1][0]
         acumulado = 0.0
-        for nombre, peso in PERFILES:
+        for nombre, peso in pesos:
             acumulado += peso
             if sorteo < acumulado:
                 perfil = nombre
@@ -251,7 +261,7 @@ class Mundo:
 
     def _demora_correccion(self, campus: int, materia: int, numero: int) -> int:
         azar = Azar(self.semilla, f"demora/{campus}/{materia}/{numero}")
-        return (2, 4, 7)[azar.entero(0, 2)]
+        return self.cfg.demoras[azar.entero(0, len(self.cfg.demoras) - 1)]
 
     def _hora_entrega(
         self, azar: Azar, a: Actividad, tarde: float, adelanto: float, atraso: float

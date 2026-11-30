@@ -15,6 +15,7 @@
     "dev:demo": "vite --mode demo",
     "build:demo": "tsc --noEmit -p . && vite build --mode demo --outDir dist-demo",
     "seed:generar": "vitest run --config scripts/vitest.seed.config.ts",
+    "seed:generar:presentacion": "vitest run --config scripts/vitest.seed-presentacion.config.ts",
     "validadores:generar": "vitest run --config scripts/vitest.validadores.config.ts"
   },
   "dependencies": {

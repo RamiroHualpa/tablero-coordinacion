@@ -1,6 +1,8 @@
 name: Pages
 
 # Publica el tablero en GitHub Pages: el real en /tablero-coordinacion/ y el demo en /tablero-coordinacion/demo/.
+# Mientras no estén las variables de Supabase (VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY, las dos vacías) publica
+# SOLO el demo, con una portada en /tablero-coordinacion/ que lleva al demo (herramientas/sitio/solo-demo.html).
 #
 # Se dispara cuando el workflow CI termina en verde en `main` (con la variable de repositorio
 # PAGES_HABILITADO = true) o a mano (Actions > Pages > Run workflow). A mano se puede indicar `ref` (commit,
@@ -54,11 +56,18 @@ jobs:
       - run: npm ci
 
       - name: Comprobar las variables de build de Supabase
+        id: modo
         env:
           # Públicas por diseño (la clave anon va dentro del sitio): son variables, no secretos.
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
         run: |
+          if [ -z "$VITE_SUPABASE_URL" ] && [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+            echo "::notice::Sin variables de Supabase: se publica solo el demo (con una portada que lleva a /demo/)."
+            echo "solo_demo=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "solo_demo=false" >> "$GITHUB_OUTPUT"
           faltan=0
           if [ -z "$VITE_SUPABASE_URL" ]; then
             echo "::error::Falta la variable de repositorio VITE_SUPABASE_URL (Settings > Secrets and variables > Actions > Variables). Ver docs/guia-supabase.md."
@@ -71,6 +80,7 @@ jobs:
           if [ "$faltan" -ne 0 ]; then exit 1; fi
 
       - name: Compilar el tablero real (base /tablero-coordinacion/)
+        if: ${{ steps.modo.outputs.solo_demo != 'true' }}
         run: npm run build -w app
         env:
           VITE_BASE: /tablero-coordinacion/
@@ -83,7 +93,14 @@ jobs:
           VITE_BASE: /tablero-coordinacion/demo/
           VITE_MODO: demo
 
-      - name: Armar el sitio (real + demo + .nojekyll)
+      - name: Portada del sitio sin tablero real (solo demo)
+        if: ${{ steps.modo.outputs.solo_demo == 'true' }}
+        run: |
+          rm -rf app/dist
+          mkdir -p app/dist
+          cp herramientas/sitio/solo-demo.html app/dist/index.html
+
+      - name: Armar el sitio (real o portada + demo + .nojekyll)
         run: |
           mkdir -p app/dist/demo
           cp -R app/dist-demo/. app/dist/demo/
@@ -93,6 +110,7 @@ jobs:
         run: node herramientas/verificar_build.mjs app/dist
 
       - name: El demo no debe contener la URL de Supabase
+        if: ${{ steps.modo.outputs.solo_demo != 'true' }}
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
         run: |

@@ -37,6 +37,8 @@ Para personas que no programan (las cinco guías declaran la versión del sistem
 | [`docs/operacion.md`](docs/operacion.md) | Quien administra el sistema | Mantenimiento, respaldo y restauración, límites del plan gratuito, volver atrás una publicación |
 | [`docs/seguridad.md`](docs/seguridad.md) | Quien administra y la institución | Checklist de controles, configuración del repositorio, incidentes y pendientes institucionales |
 
+El **demo de presentación** (datos ficticios calibrados con cifras agregadas reales, publicado aunque todavía no haya Supabase) está descripto en [`docs/demo-presentacion.md`](docs/demo-presentacion.md).
+
 La documentación técnica (arquitectura, base de datos, ingesta, indicadores, alertas, planificación, explorador y administración) está en [`docs/`](docs/).
 
 ## Datos personales y secretos

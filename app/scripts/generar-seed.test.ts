@@ -22,7 +22,16 @@ import { cargarCatalogo, type Catalogo } from '../../supabase/pruebas/catalogo';
 import { ingestar, variante, type Documento } from '../../supabase/pruebas/ingesta';
 
 const RAIZ = resolve(import.meta.dirname, '../..');
-const DESTINO = join(RAIZ, 'app/src/datos/demo/seed.json');
+
+/**
+ * Conjunto a generar (variable `SEED_CONJUNTO`, la fija cada config de vitest):
+ * - `prueba`: `seed.json`, el seed fijo de las pruebas de la aplicación (3 materias, 4 comisiones).
+ * - `presentacion`: `seed-presentacion.json`, el que se publica en el demo, calibrado con cifras agregadas
+ *   reales (4 materias, 17 comisiones; ver `docs/demo-presentacion.md`).
+ */
+const CONJUNTO = process.env.SEED_CONJUNTO === 'presentacion' ? 'presentacion' : 'prueba';
+const PRESENTACION = CONJUNTO === 'presentacion';
+const DESTINO = join(RAIZ, PRESENTACION ? 'app/src/datos/demo/seed-presentacion.json' : 'app/src/datos/demo/seed.json');
 const SEMILLA = 20261129;
 
 /** Momento «actual» del demo: un día después del último corte. */
@@ -34,12 +43,13 @@ const DESACTUALIZADAS: Record<string, string> = {
   'sede-a-prog2-c2': '2026-11-13',
 };
 /** Comisión que nunca cargó. */
-const SIN_SNAPSHOT = 'sede-a-prog3-c4';
+const SIN_SNAPSHOT = PRESENTACION ? 'sede-a-prog4-c6' : 'sede-a-prog3-c4';
 
 const MODO_POR_MATERIA: Record<string, 'tutor' | 'materia' | 'coordinacion'> = {
   PROG1: 'tutor',
   PROG2: 'materia',
   PROG3: 'coordinacion',
+  PROG4: 'coordinacion',
 };
 
 const COLUMNAS: Record<string, string[]> = {
@@ -135,22 +145,29 @@ const REGLAS_PROG1 = {
   ],
 };
 
-/** Claves semánticas del dictado de Programación I (por orden de actividad del generador). */
-const CLAVES_PROG1: Record<number, string> = {
-  700000: 'tp1',
-  700002: 'tp2',
-  700004: 'parcial1',
-  700006: 'tp3',
-  700008: 'tp4',
-  700009: 'parcial2',
-  700010: 'recuperatorio',
-  700011: 'tpi',
+/**
+ * Claves semánticas por posición de la actividad en el plan del generador (12 actividades). El cmid es
+ * 700000 + 1000 × índice del dictado + posición: Programación I usa 700000…, II 701000…, etc.
+ */
+const CLAVES_POR_POSICION: Record<number, string> = {
+  0: 'tp1',
+  2: 'tp2',
+  4: 'parcial1',
+  6: 'tp3',
+  8: 'tp4',
+  9: 'parcial2',
+  10: 'recuperatorio',
+  11: 'tpi',
 };
+/** Materias con claves y reglas: en el seed de prueba solo Programación I; en el de presentación, las cuatro. */
+const MATERIAS_CON_REGLAS: [string, number][] = PRESENTACION
+  ? [['PROG1', 0], ['PROG2', 1], ['PROG3', 2], ['PROG4', 3]]
+  : [['PROG1', 0]];
 
 function generarCortes(): string {
   const carpeta = mkdtempSync(join(tmpdir(), 'cortes-demo-'));
   const python = join(RAIZ, process.platform === 'win32' ? '.venv/Scripts/python.exe' : '.venv/bin/python');
-  execFileSync(python, [join(RAIZ, 'app/scripts/generar_cortes_demo.py'), '--salida', carpeta], {
+  execFileSync(python, [join(RAIZ, 'app/scripts/generar_cortes_demo.py'), '--salida', carpeta, '--conjunto', CONJUNTO], {
     cwd: RAIZ,
     stdio: 'inherit',
   });
@@ -210,18 +227,17 @@ describe('seed del modo demo', () => {
         RETURNS void LANGUAGE sql AS 'SELECT';
     `);
 
-    // Claves y reglas de Programación I.
-    const dictadoProg1 = ids.dictado('PROG1', 'sede-a');
-    for (const [cmid, clave] of Object.entries(CLAVES_PROG1)) {
-      await c.query(
-        `UPDATE public.actividad SET clave = $1, aprobacion_min = 60 WHERE dictado_id = $2 AND cmid = $3`,
-        [clave, dictadoProg1, Number(cmid)],
-      );
+    // Claves y reglas (de ejemplo: las mismas condiciones en cada materia con reglas).
+    for (const [materia, indice] of MATERIAS_CON_REGLAS) {
+      const dictado = ids.dictado(materia, 'sede-a');
+      for (const [posicion, clave] of Object.entries(CLAVES_POR_POSICION)) {
+        await c.query(
+          `UPDATE public.actividad SET clave = $1, aprobacion_min = 60 WHERE dictado_id = $2 AND cmid = $3`,
+          [clave, dictado, 700_000 + indice * 1000 + Number(posicion)],
+        );
+      }
+      await c.query('UPDATE public.dictado SET reglas = $1::jsonb WHERE id = $2', [JSON.stringify(REGLAS_PROG1), dictado]);
     }
-    await c.query('UPDATE public.dictado SET reglas = $1::jsonb WHERE id = $2', [
-      JSON.stringify(REGLAS_PROG1),
-      dictadoProg1,
-    ]);
 
     const fechas = readdirSync(join(carpeta, 'cortes')).sort();
     expect(fechas).toHaveLength(10);
@@ -378,8 +394,9 @@ describe('seed del modo demo', () => {
         generado_por: 'generador-sintetico',
         semilla: SEMILLA,
         referencia: new Date(REFERENCIA).toISOString(),
-        descripcion:
-          'Seed sintético del modo demo: 1 campus, 3 materias, 4 comisiones por materia y 10 cortes semanales. Clasificación, indicadores y alertas son los del cálculo real (change 7).',
+        descripcion: PRESENTACION
+          ? 'Seed sintético del demo publicado: 1 campus, 4 materias y 17 comisiones (de 22 a 53 alumnos), con tamaños, abandono y demora de corrección calibrados con cifras agregadas reales (sin datos personales), y 10 cortes semanales. Clasificación, indicadores y alertas son los del cálculo real (change 7).'
+          : 'Seed sintético del modo demo: 1 campus, 3 materias, 4 comisiones por materia y 10 cortes semanales. Clasificación, indicadores y alertas son los del cálculo real (change 7).',
       },
       usuarios: usuariosFilas,
       perfiles_demo: [

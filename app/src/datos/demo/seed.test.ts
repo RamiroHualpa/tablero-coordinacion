@@ -1,7 +1,9 @@
 /**
- * Pruebas del seed del modo demo (`seed.json`): forma, procedencia sintética (guardia de datos
- * personales), cantidades pedidas por la spec, cobertura de estados de la interfaz e integridad
- * referencial. El archivo lo produce `npm run seed:generar -w app` (ver `app/scripts/`).
+ * Pruebas de los seeds del modo demo: `seed.json` (el de las pruebas de la aplicación) y
+ * `seed-presentacion.json` (el del demo publicado, calibrado con cifras agregadas reales). Forma,
+ * procedencia sintética (guardia de datos personales), cantidades, cobertura de estados de la interfaz
+ * e integridad referencial. Los producen `npm run seed:generar -w app` y
+ * `npm run seed:generar:presentacion -w app` (ver `app/scripts/`).
  */
 
 import { readFileSync } from 'node:fs';
@@ -21,11 +23,7 @@ interface Seed {
   tablas: { [N in keyof TablasDatos]: TablasDatos[N][] };
 }
 
-const RUTA_SEED = resolve(import.meta.dirname, 'seed.json');
-const seed = JSON.parse(readFileSync(RUTA_SEED, 'utf8')) as Seed;
-const T = seed.tablas;
 const DIA = 86_400_000;
-const referencia = new Date(seed.meta.referencia).getTime();
 
 const raiz = resolve(import.meta.dirname, '../../../..');
 const fuenteNombres = readFileSync(resolve(raiz, 'herramientas/generador_sintetico/nombres.py'), 'utf8');
@@ -39,11 +37,29 @@ function palabras(nombreLista: string): Set<string> {
 const APELLIDOS = palabras('APELLIDOS');
 const NOMBRES = palabras('NOMBRES');
 
+/** Lo que cambia entre los dos seeds. */
+interface Esperado {
+  materias: number;
+  /** Comisiones por código de materia. */
+  comisiones: Record<string, number>;
+  /** Rango de alumnos por comisión, por código de materia. */
+  alumnos: Record<string, [number, number]>;
+  maxActividades: number;
+  /** Dictados sin reglas (el seed de prueba muestra ese estado; el de presentación tiene reglas en todos). */
+  dictadosSinReglas: number;
+}
+
+function probarSeed(archivo: string, esperado: Esperado): void {
+const RUTA_SEED = resolve(import.meta.dirname, archivo);
+const seed = JSON.parse(readFileSync(RUTA_SEED, 'utf8')) as Seed;
+const T = seed.tablas;
+const referencia = new Date(seed.meta.referencia).getTime();
+
 function ids(tabla: keyof TablasDatos): Set<string> {
   return new Set((T[tabla] as { id: string }[]).map((f) => f.id));
 }
 
-describe('seed del modo demo', () => {
+describe(`seed del modo demo (${archivo})`, () => {
   it('trae la metadata y todas las tablas', () => {
     expect(seed.meta).toMatchObject({ version: 1, generado_por: 'generador-sintetico', semilla: 20261129 });
     expect(Number.isNaN(referencia)).toBe(false);
@@ -74,18 +90,21 @@ describe('seed del modo demo', () => {
   });
 
   it('tiene las cantidades de la spec', () => {
-    expect(T.materia).toHaveLength(3);
-    expect(T.dictado).toHaveLength(3);
-    expect(T.comision).toHaveLength(12);
+    expect(T.materia).toHaveLength(esperado.materias);
+    expect(T.dictado).toHaveLength(esperado.materias);
+    const codigoDe = new Map(T.materia.map((m) => [m.id, m.codigo]));
+    const materiaDe = new Map(T.dictado.map((d) => [d.id, codigoDe.get(d.materia_id) ?? '']));
     for (const d of T.dictado) {
-      expect(T.comision.filter((c) => c.dictado_id === d.id)).toHaveLength(4);
-      expect(T.actividad.filter((a) => a.dictado_id === d.id).length).toBeLessThanOrEqual(12);
+      const codigo = materiaDe.get(d.id) ?? '';
+      expect(T.comision.filter((c) => c.dictado_id === d.id), codigo).toHaveLength(esperado.comisiones[codigo] ?? -1);
+      expect(T.actividad.filter((a) => a.dictado_id === d.id).length).toBeLessThanOrEqual(esperado.maxActividades);
     }
     // La comisión que nunca cargó no tiene padrón.
     for (const c of T.comision.filter((x) => T.snapshot.some((s) => s.comision_id === x.id))) {
       const n = T.inscripcion.filter((i) => i.comision_id === c.id).length;
-      expect(n, c.nombre).toBeGreaterThanOrEqual(18);
-      expect(n, c.nombre).toBeLessThanOrEqual(22);
+      const [minimo, maximo] = esperado.alumnos[materiaDe.get(c.dictado_id) ?? ''] ?? [-1, -1];
+      expect(n, c.nombre).toBeGreaterThanOrEqual(minimo);
+      expect(n, c.nombre).toBeLessThanOrEqual(maximo);
     }
     const fechas = new Set(T.indicador_comision.map((i) => i.fecha));
     expect(fechas.size).toBe(10);
@@ -154,11 +173,11 @@ describe('seed del modo demo', () => {
     }
   });
 
-  it('un dictado tiene reglas válidas y otro no tiene reglas', () => {
+  it('los dictados con reglas las tienen válidas', () => {
     const conReglas = T.dictado.filter((d) => JSON.stringify(d.reglas) !== '{}');
     const sinReglas = T.dictado.filter((d) => JSON.stringify(d.reglas) === '{}');
     expect(conReglas.length).toBeGreaterThanOrEqual(1);
-    expect(sinReglas.length).toBeGreaterThanOrEqual(1);
+    expect(sinReglas.length).toBe(esperado.dictadosSinReglas);
     for (const d of conReglas) {
       const catalogo: ActividadCatalogo[] = T.actividad
         .filter((a) => a.dictado_id === d.id && a.clave !== null)
@@ -237,5 +256,43 @@ describe('seed del modo demo', () => {
     const alcances = T.alcance.filter((a) => a.user_id === tutor?.user_id);
     expect(alcances.map((a) => a.tipo)).toEqual(['comision']);
     expect(T.perfil.find((p) => p.user_id === tutor?.user_id)?.rol).toBe('tutor');
+  });
+});
+}
+
+probarSeed('seed.json', {
+  materias: 3,
+  comisiones: { PROG1: 4, PROG2: 4, PROG3: 4 },
+  alumnos: { PROG1: [18, 22], PROG2: [18, 22], PROG3: [18, 22] },
+  maxActividades: 12,
+  dictadosSinReglas: 2,
+});
+
+// Calibrado con cifras agregadas reales (docs/demo-presentacion.md); el padrón puede superar el máximo
+// sorteado por los alumnos compartidos con la materia vecina.
+probarSeed('seed-presentacion.json', {
+  materias: 4,
+  comisiones: { PROG1: 4, PROG2: 4, PROG3: 3, PROG4: 6 },
+  alumnos: { PROG1: [45, 53], PROG2: [32, 36], PROG3: [30, 34], PROG4: [22, 25] },
+  maxActividades: 12,
+  dictadosSinReglas: 0,
+});
+
+describe('seed del demo publicado (seed-presentacion.json)', () => {
+  const seed = JSON.parse(readFileSync(resolve(import.meta.dirname, 'seed-presentacion.json'), 'utf8')) as Seed;
+  const T = seed.tablas;
+
+  it('reproduce el contraste real: Programación I con deserción alta y las demás bajas', () => {
+    const codigoDe = new Map(T.materia.map((m) => [m.id, m.codigo]));
+    const materiaDe = new Map(T.dictado.map((d) => [d.id, codigoDe.get(d.materia_id) ?? '']));
+    const ultimo = new Map<string, (typeof T.indicador_dictado)[number]>();
+    for (const i of T.indicador_dictado) {
+      const previo = ultimo.get(i.dictado_id);
+      if (previo === undefined || previo.fecha < i.fecha) ultimo.set(i.dictado_id, i);
+    }
+    const tasa = (codigo: string): number =>
+      [...ultimo.values()].find((i) => materiaDe.get(i.dictado_id) === codigo)?.tasa_desercion ?? -1;
+    expect(tasa('PROG1')).toBeGreaterThan(0.15);
+    for (const codigo of ['PROG2', 'PROG3', 'PROG4']) expect(tasa(codigo), codigo).toBeLessThan(tasa('PROG1'));
   });
 });

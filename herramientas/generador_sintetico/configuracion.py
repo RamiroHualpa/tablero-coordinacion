@@ -37,13 +37,24 @@ class Materia:
     temas: tuple[str, ...]
 
 
+PERFILES_VALIDOS = ("al_dia", "atrasado", "en_riesgo", "abandono", "baja")
+
+
 @dataclass(frozen=True)
 class Dictado:
-    """Cantidad de comisiones de una materia en un campus (numeradas desde 1)."""
+    """Cantidad de comisiones de una materia en un campus (numeradas desde 1).
+
+    `alumnos` (mínimo, máximo) y `perfiles` ((perfil, peso), …) son opcionales: si faltan rigen
+    los de la configuración y los pesos por defecto del modelo. Sirven para calibrar un conjunto
+    con cifras agregadas reales (tamaño de comisión y abandono distintos por materia) sin cambiar
+    los conjuntos existentes.
+    """
 
     campus: int
     materia: int
     comisiones: int
+    alumnos: tuple[int, int] | None = None
+    perfiles: tuple[tuple[str, float], ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -65,6 +76,8 @@ class Configuracion:
     # Comisión (clave) cuya serie de cortes se escribe aparte en `serie/`, y su cantidad de cortes.
     serie_comision: str | None = None
     serie_cortes: int = 4
+    # Días entre la entrega y la nota; cada comisión sortea uno de estos valores.
+    demoras: tuple[int, ...] = (2, 4, 7)
 
 
 def clave_comision(campus: Campus, materia: Materia, numero: int) -> str:
@@ -103,6 +116,21 @@ def validar_configuracion(cfg: Configuracion) -> None:
             problemas.append(f"dictado con campus o materia inexistente: {dictado}")
         if not 1 <= dictado.comisiones <= MAX_COMISIONES:
             problemas.append(f"comisiones del dictado fuera de rango: {dictado}")
+        if (
+            dictado.alumnos is not None
+            and not 1 <= dictado.alumnos[0] <= dictado.alumnos[1] <= MAX_ALUMNOS
+        ):
+            problemas.append(f"alumnos del dictado: 1 <= min <= max <= {MAX_ALUMNOS}: {dictado}")
+        if dictado.perfiles is not None and (
+            any(nombre not in PERFILES_VALIDOS or peso < 0 for nombre, peso in dictado.perfiles)
+            or abs(sum(peso for _, peso in dictado.perfiles) - 1.0) > 1e-9
+        ):
+            problemas.append(
+                f"perfiles del dictado: nombres de {PERFILES_VALIDOS} y pesos que sumen 1: "
+                f"{dictado}"
+            )
+    if not cfg.demoras or any(not 0 <= d <= 30 for d in cfg.demoras):
+        problemas.append("demoras: al menos un valor, cada uno entre 0 y 30 días")
     try:
         a_segundos(cfg.corte_final)
     except ValueError:

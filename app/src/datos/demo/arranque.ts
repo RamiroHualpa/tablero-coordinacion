@@ -11,8 +11,10 @@ import type { Entorno } from '../entorno';
 export const PREFIJO_DEMO = 'demo-';
 
 export async function cargarSeed(): Promise<SeedDemo> {
-  // `?raw` evita que TypeScript infiera el tipo de 1,5 MB de JSON y mantiene el seed como un chunk.
-  const { default: texto } = await import('./seed.json?raw');
+  // El demo publicado usa el seed de presentación (calibrado con cifras agregadas reales); las pruebas de la
+  // aplicación usan `seed.json`, más chico y estable. `?raw` evita que TypeScript infiera el tipo del JSON y
+  // mantiene el seed como un chunk aparte.
+  const { default: texto } = await import('./seed-presentacion.json?raw');
   return JSON.parse(texto) as SeedDemo;
 }
 
