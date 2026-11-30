@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "name": "General",
+    "modules": [
+      {
+        "id": 1105,
+        "name": "Avisos",
+        "modname": "label",
+        "visible": 1,
+        "instance": 0
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Unidad 1",
+    "modules": [
+      {
+        "id": 1101,
+        "name": "TP U1: Variables",
+        "modname": "assign",
+        "visible": 1,
+        "instance": 11
+      },
+      {
+        "id": 1102,
+        "name": "Foro <b>calificado</b>",
+        "modname": "forum",
+        "visible": 1,
+        "instance": 21
+      },
+      {
+        "id": 1103,
+        "name": "Cuestionario 1",
+        "modname": "quiz",
+        "visible": 1,
+        "instance": 31,
+        "dates": [
+          {
+            "label": "Cierra:",
+            "timestamp": 1790000000,
+            "dataid": "timeclose"
+          }
+        ]
+      },
+      {
+        "id": 1104,
+        "name": "Video 1",
+        "modname": "hvp",
+        "visible": 1,
+        "instance": 41
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Unidad 2",
+    "modules": [
+      {
+        "id": 1201,
+        "name": "ENTREGA U2S1: Ejercicio 8",
+        "modname": "assign",
+        "visible": 0,
+        "instance": 12
+      },
+      {
+        "id": 1202,
+        "name": "Parcial",
+        "modname": "assign",
+        "visible": 1,
+        "instance": 13
+      },
+      {
+        "id": 1203,
+        "name": "Actividad nueva",
+        "modname": "assign",
+        "visible": 1,
+        "instance": 14
+      }
+    ]
+  }
+]

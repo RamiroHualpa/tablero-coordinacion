@@ -1,0 +1,37 @@
+{
+  "courses": [
+    {
+      "id": 9001,
+      "assignments": [
+        {
+          "id": 11,
+          "cmid": 1101,
+          "name": "TP U1: Variables",
+          "duedate": 1790000000,
+          "grade": 100
+        },
+        {
+          "id": 12,
+          "cmid": 1201,
+          "name": "ENTREGA U2S1: Ejercicio 8",
+          "duedate": 0,
+          "grade": -5
+        },
+        {
+          "id": 13,
+          "cmid": 1202,
+          "name": "Parcial",
+          "duedate": 1790000000,
+          "grade": 100
+        },
+        {
+          "id": 14,
+          "cmid": 1203,
+          "name": "Actividad nueva",
+          "duedate": 0,
+          "grade": 10
+        }
+      ]
+    }
+  ]
+}

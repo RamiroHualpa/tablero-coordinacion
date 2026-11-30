@@ -1,0 +1,82 @@
+{
+  "usergrades": [
+    {
+      "userid": 9007,
+      "gradeitems": [
+        {
+          "id": 1,
+          "itemname": null,
+          "itemtype": "course",
+          "grademax": 100.0,
+          "gradeformatted": "-"
+        },
+        {
+          "id": 101,
+          "itemname": "TP U1",
+          "itemtype": "mod",
+          "itemmodule": "assign",
+          "iteminstance": 11,
+          "itemnumber": 0,
+          "cmid": 1101,
+          "grademax": 100.0,
+          "gradeformatted": "-"
+        },
+        {
+          "id": 102,
+          "itemname": "Foro",
+          "itemtype": "mod",
+          "itemmodule": "forum",
+          "iteminstance": 21,
+          "itemnumber": 0,
+          "cmid": 1102,
+          "grademax": 10.0,
+          "gradeformatted": "-"
+        },
+        {
+          "id": 103,
+          "itemname": "Foro (valoraciones)",
+          "itemtype": "mod",
+          "itemmodule": "forum",
+          "iteminstance": 21,
+          "itemnumber": 1,
+          "cmid": 1102,
+          "grademax": 100.0,
+          "gradeformatted": "-"
+        },
+        {
+          "id": 104,
+          "itemname": "Cuestionario 1",
+          "itemtype": "mod",
+          "itemmodule": "quiz",
+          "iteminstance": 31,
+          "itemnumber": 0,
+          "cmid": 1103,
+          "grademax": 10.0,
+          "gradeformatted": "-"
+        },
+        {
+          "id": 105,
+          "itemname": "TP U2",
+          "itemtype": "mod",
+          "itemmodule": "assign",
+          "iteminstance": 12,
+          "itemnumber": 0,
+          "cmid": 1201,
+          "grademax": 2.0,
+          "gradeformatted": "-"
+        },
+        {
+          "id": 106,
+          "itemname": "Parcial",
+          "itemtype": "mod",
+          "itemmodule": "assign",
+          "iteminstance": 13,
+          "itemnumber": 0,
+          "cmid": 1202,
+          "grademax": 100.0,
+          "gradeformatted": "-"
+        }
+      ]
+    }
+  ]
+}

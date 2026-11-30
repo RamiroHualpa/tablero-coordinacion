@@ -4,12 +4,16 @@ build-backend = "hatchling.build"
 
 [project]
 name = "relevamiento"
-version = "0.1.0"
+version = "0.2.0"
 description = "Skill de relevamiento de seguimiento: lee Moodle por REST y sube snapshots del contrato seguimiento.snapshot"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "contrato-tablero",
+    "httpx>=0.28,<1",
+    "tzdata>=2025.2",
+]
 
 [project.optional-dependencies]
 dev = [

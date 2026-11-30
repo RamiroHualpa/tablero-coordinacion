@@ -1,0 +1,79 @@
+{
+  "assignments": [
+    {
+      "assignmentid": 11,
+      "grades": [
+        {
+          "id": 9001,
+          "userid": 9001,
+          "attemptnumber": 0,
+          "timemodified": 1795100000,
+          "grade": "80.00000"
+        },
+        {
+          "id": 9002,
+          "userid": 9002,
+          "attemptnumber": 0,
+          "timemodified": 1795100000,
+          "grade": "-1.00000"
+        },
+        {
+          "id": 9005,
+          "userid": 9005,
+          "attemptnumber": 0,
+          "timemodified": 1795100000,
+          "grade": "95.50000"
+        },
+        {
+          "id": 9007,
+          "userid": 9007,
+          "attemptnumber": 0,
+          "timemodified": 1795100000,
+          "grade": "-1.00000"
+        }
+      ]
+    },
+    {
+      "assignmentid": 12,
+      "grades": [
+        {
+          "id": 9001,
+          "userid": 9001,
+          "attemptnumber": 0,
+          "timemodified": 1795100000,
+          "grade": "1.00000"
+        },
+        {
+          "id": 9002,
+          "userid": 9002,
+          "attemptnumber": 0,
+          "timemodified": 1795100000,
+          "grade": "-1.00000"
+        }
+      ]
+    },
+    {
+      "assignmentid": 13,
+      "grades": [
+        {
+          "id": 9002,
+          "userid": 9002,
+          "attemptnumber": 0,
+          "timemodified": 1795100000,
+          "grade": "-1.00000"
+        },
+        {
+          "id": 9003,
+          "userid": 9003,
+          "attemptnumber": 0,
+          "timemodified": 1795100000,
+          "grade": "70.00000"
+        }
+      ]
+    },
+    {
+      "assignmentid": 14,
+      "grades": []
+    }
+  ]
+}

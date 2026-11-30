@@ -61,7 +61,7 @@ python -m venv .venv
 
 `herramientas/verificar.py` ejecuta `ruff check`, `ruff format --check`, `mypy` (estricto) y `pytest` en cada proyecto Python que exista. Es exactamente lo que corre la CI.
 
-La skill expone el comando `relevamiento --version` (también `python -m relevamiento --version`). Los subcomandos `configurar`, `descubrir`, `relevar`, `validar`, `subir` y `estado` están reservados y terminan con código 2 hasta que los implemente el change `skill-de-relevamiento`.
+La skill se ejecuta con `python -m relevamiento <comando>` desde `skill/`: `configurar`, `descubrir`, `relevar`, `validar`, `subir` y `estado` (ver `skill/SKILL.md` y `skill/README.md`). Sus pruebas son sintéticas y no tocan la red.
 
 ## Guardia de datos personales
 

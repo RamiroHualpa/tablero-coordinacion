@@ -1,0 +1,94 @@
+{
+  "assignments": [
+    {
+      "assignmentid": 11,
+      "submissions": [
+        {
+          "id": 90010,
+          "userid": 9001,
+          "status": "submitted",
+          "timemodified": 1795000000,
+          "attemptnumber": 0,
+          "gradingstatus": "graded"
+        },
+        {
+          "id": 90020,
+          "userid": 9002,
+          "status": "new",
+          "timemodified": 1795000000,
+          "attemptnumber": 0,
+          "gradingstatus": "notgraded"
+        },
+        {
+          "id": 90030,
+          "userid": 9003,
+          "status": "submitted",
+          "timemodified": 1795000000,
+          "attemptnumber": 0
+        },
+        {
+          "id": 90040,
+          "userid": 9004,
+          "status": "draft",
+          "timemodified": 1795000000,
+          "attemptnumber": 0,
+          "gradingstatus": "notgraded"
+        },
+        {
+          "id": 90050,
+          "userid": 9005,
+          "status": "submitted",
+          "timemodified": 1795000000,
+          "attemptnumber": 0,
+          "gradingstatus": "released"
+        },
+        {
+          "id": 90070,
+          "userid": 9007,
+          "status": "submitted",
+          "timemodified": 1795000000,
+          "attemptnumber": 0,
+          "gradingstatus": "notgraded"
+        }
+      ]
+    },
+    {
+      "assignmentid": 12,
+      "submissions": [
+        {
+          "id": 90010,
+          "userid": 9001,
+          "status": "submitted",
+          "timemodified": 1795000000,
+          "attemptnumber": 0,
+          "gradingstatus": "graded"
+        },
+        {
+          "id": 90020,
+          "userid": 9002,
+          "status": "submitted",
+          "timemodified": 1795000000,
+          "attemptnumber": 0,
+          "gradingstatus": "notgraded"
+        }
+      ]
+    },
+    {
+      "assignmentid": 13,
+      "submissions": [
+        {
+          "id": 90020,
+          "userid": 9002,
+          "status": "submitted",
+          "timemodified": 1795000000,
+          "attemptnumber": 0,
+          "gradingstatus": "graded"
+        }
+      ]
+    },
+    {
+      "assignmentid": 14,
+      "submissions": []
+    }
+  ]
+}

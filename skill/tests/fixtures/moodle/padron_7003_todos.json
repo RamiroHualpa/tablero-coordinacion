@@ -1,0 +1,18 @@
+[
+  {
+    "id": 9007,
+    "firstname": "Gina",
+    "lastname": "Alumno Siete",
+    "fullname": "Gina Alumno Siete",
+    "email": "u9007@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [
+      {
+        "roleid": 5,
+        "shortname": "student"
+      }
+    ],
+    "lastcourseaccess": 1794700000,
+    "lastaccess": 1794700000
+  }
+]
