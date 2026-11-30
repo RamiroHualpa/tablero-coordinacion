@@ -46,5 +46,5 @@
 
 ## 7. Cierre del change
 
-- [ ] 7.1 Ejecutar `npm test`, `npm run build` y `python herramientas/verificar.py` completos; verificar que todo queda en verde en la CI.
+- [x] 7.1 Ejecutar `npm test`, `npm run build` y `python herramientas/verificar.py` completos; verificar que todo queda en verde en la CI. (CI de GitHub en verde en 876a9ae y 6e3fdd7, Python 3.11 y 3.14.)
 - [x] 7.2 Agregar a `THIRD_PARTY_NOTICES.md` las dependencias nuevas (`jsonschema`, `ajv`, `json-schema-to-typescript`); verificar que figuran con su licencia.
