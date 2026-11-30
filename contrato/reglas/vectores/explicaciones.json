@@ -1,0 +1,361 @@
+{
+  "descripcion": "Texto en español y lista de faltantes de cada operador cuando la condición da falso.",
+  "catalogo": [
+    {
+      "clave": "tp_u1",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u2",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u3",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u4",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u5",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u6",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u7",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u8",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tpi",
+      "tipo": "tpi",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "oral1",
+      "tipo": "otro",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "correcta"
+      ]
+    },
+    {
+      "clave": "oral2",
+      "tipo": "otro",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "correcta"
+      ]
+    },
+    {
+      "clave": "quiz",
+      "tipo": "cuestionario",
+      "nota_max": 100,
+      "aprobacion_min": null
+    }
+  ],
+  "reglas": {
+    "version": 1,
+    "condiciones": [
+      {
+        "id": "habilitado",
+        "nombre": "Habilitado",
+        "si": {
+          "todas": [
+            {
+              "aprobada": "tp_u1"
+            },
+            {
+              "aprobada": "tp_u2"
+            },
+            {
+              "aprobada": "tp_u3"
+            },
+            {
+              "aprobada": "tp_u4"
+            },
+            {
+              "aprobada": "tp_u5"
+            }
+          ]
+        }
+      },
+      {
+        "id": "alguna_oral",
+        "nombre": "Alguna oral",
+        "si": {
+          "alguna": [
+            {
+              "aprobada": "oral1"
+            },
+            {
+              "aprobada": "oral2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tp_exigidos",
+        "nombre": "Ocho TP",
+        "si": {
+          "cantidad_aprobadas": {
+            "tipo": "tp",
+            "min": 8
+          }
+        }
+      },
+      {
+        "id": "tpi_aprobado",
+        "nombre": "TPI aprobado",
+        "si": {
+          "aprobada": "tpi"
+        }
+      },
+      {
+        "id": "sin_tpi",
+        "nombre": "Sin el TPI aprobado",
+        "si": {
+          "no": {
+            "condicion": "tpi_aprobado"
+          }
+        }
+      },
+      {
+        "id": "una_de_tres",
+        "nombre": "Una de tres",
+        "si": {
+          "al_menos": [
+            2,
+            [
+              {
+                "aprobada": "tp_u1"
+              },
+              {
+                "aprobada": "tp_u2"
+              },
+              {
+                "aprobada": "tp_u3"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "id": "quiz_40",
+        "nombre": "Cuestionario con 40 %",
+        "si": {
+          "nota_min": [
+            "quiz",
+            40
+          ]
+        }
+      },
+      {
+        "id": "herencia",
+        "nombre": "Habilitado (por referencia)",
+        "si": {
+          "condicion": "habilitado"
+        }
+      }
+    ]
+  },
+  "casos": [
+    {
+      "nombre": "Faltan dos TP: uno sin entrega y otro sin corregir",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Aprobado",
+        "tp_u3": "Aprobado",
+        "tp_u5": "pendiente"
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado": false,
+          "herencia": false
+        },
+        "texto": {
+          "habilitado": "Le falta: tp_u4 (sin entrega), tp_u5 (pendiente de corrección)",
+          "herencia": "Le falta: tp_u4 (sin entrega), tp_u5 (pendiente de corrección)"
+        },
+        "faltan": {
+          "habilitado": [
+            {
+              "clave": "tp_u4",
+              "motivo": "sin_entrega"
+            },
+            {
+              "clave": "tp_u5",
+              "motivo": "pendiente_de_correccion"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "alguna falsa: ninguna oral aprobada",
+      "resultados": {},
+      "esperado": {
+        "condiciones": {
+          "alguna_oral": false
+        },
+        "texto": {
+          "alguna_oral": "Le falta al menos una de: oral1 (sin entrega), oral2 (sin entrega)"
+        }
+      }
+    },
+    {
+      "nombre": "alguna falsa con motivos distintos",
+      "resultados": {
+        "oral1": "Incorrecta",
+        "oral2": "borrador"
+      },
+      "esperado": {
+        "texto": {
+          "alguna_oral": "Le falta al menos una de: oral1 (nota insuficiente), oral2 (borrador)"
+        }
+      }
+    },
+    {
+      "nombre": "cantidad_aprobadas falsa: 5 de los 8 TP exigidos",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Aprobado",
+        "tp_u3": "Aprobado",
+        "tp_u4": "Aprobado",
+        "tp_u5": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "tp_exigidos": false
+        },
+        "texto": {
+          "tp_exigidos": "Tiene 5 de 8 tp aprobados; le faltan 3"
+        },
+        "faltan": {
+          "tp_exigidos": [
+            {
+              "clave": "tp_u6",
+              "motivo": "sin_entrega"
+            },
+            {
+              "clave": "tp_u7",
+              "motivo": "sin_entrega"
+            },
+            {
+              "clave": "tp_u8",
+              "motivo": "sin_entrega"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "no falsa: el TPI está aprobado y no debía estarlo",
+      "resultados": {
+        "tpi": 80
+      },
+      "esperado": {
+        "condiciones": {
+          "sin_tpi": false
+        },
+        "texto": {
+          "sin_tpi": "Se cumple «TPI aprobado» y no debía cumplirse"
+        }
+      }
+    },
+    {
+      "nombre": "al_menos falsa: le faltan dos de tres",
+      "resultados": {
+        "tp_u1": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "una_de_tres": false
+        },
+        "texto": {
+          "una_de_tres": "Le faltan 1 de: tp_u2 (sin entrega), tp_u3 (sin entrega)"
+        }
+      }
+    },
+    {
+      "nombre": "nota_min insuficiente y sin nota",
+      "resultados": {
+        "quiz": 30
+      },
+      "esperado": {
+        "texto": {
+          "quiz_40": "Le falta: quiz (nota insuficiente)"
+        },
+        "faltan": {
+          "quiz_40": [
+            {
+              "clave": "quiz",
+              "motivo": "nota_insuficiente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Condición verdadera",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Aprobado",
+        "tp_u3": "Aprobado",
+        "tp_u4": "Aprobado",
+        "tp_u5": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado": true
+        },
+        "texto": {
+          "habilitado": "Cumple"
+        },
+        "faltan": {
+          "habilitado": []
+        }
+      }
+    }
+  ]
+}

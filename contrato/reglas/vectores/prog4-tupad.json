@@ -1,0 +1,298 @@
+{
+  "descripcion": "Plantilla Prog IV TUPaD: habilitación, promoción, regular, extraordinaria y los casos que la norma no contempla.",
+  "plantilla": "prog4-tupad",
+  "casos": [
+    {
+      "nombre": "Habilitado al 2.º parcial: TP U1 a U5 por escala y TP U6 en 60",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Satisfactorio",
+        "tp_u3": "Supera lo esperado",
+        "tp_u4": "aprobado",
+        "tp_u5": "SATISFACTORIO",
+        "tp_u6": 60
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado_2p": true
+        }
+      }
+    },
+    {
+      "nombre": "TP U6 en 59 no habilita",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Satisfactorio",
+        "tp_u3": "Supera lo esperado",
+        "tp_u4": "aprobado",
+        "tp_u5": "SATISFACTORIO",
+        "tp_u6": 59
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado_2p": false
+        },
+        "texto": {
+          "habilitado_2p": "Le falta: tp_u6 (nota insuficiente)"
+        }
+      }
+    },
+    {
+      "nombre": "Un TP de escala con «No aprobado» no habilita",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Satisfactorio",
+        "tp_u3": "No aprobado",
+        "tp_u4": "aprobado",
+        "tp_u5": "SATISFACTORIO",
+        "tp_u6": 90
+      },
+      "esperado": {
+        "texto": {
+          "habilitado_2p": "Le falta: tp_u3 (nota insuficiente)"
+        }
+      }
+    },
+    {
+      "nombre": "Promoción: cuestionario 75 %, dos orales correctas y TPI aprobado",
+      "resultados": {
+        "cuestionario": 75,
+        "oral1": "Correcta",
+        "oral2": "Correcta",
+        "tpi": 70
+      },
+      "esperado": {
+        "condiciones": {
+          "promocion": true,
+          "extraordinaria": false,
+          "regular": false,
+          "a_definir_por_coordinacion": false
+        },
+        "estado_final": "Promocionado"
+      }
+    },
+    {
+      "nombre": "Promoción en el límite: cuestionario 60 y TPI 60",
+      "resultados": {
+        "cuestionario": 60,
+        "oral1": "correcta",
+        "oral2": "CORRECTA",
+        "tpi": 60
+      },
+      "esperado": {
+        "condiciones": {
+          "promocion": true
+        },
+        "estado_final": "Promocionado"
+      }
+    },
+    {
+      "nombre": "Regular por 40 a 59 con las dos orales correctas",
+      "resultados": {
+        "cuestionario": 50,
+        "oral1": "Correcta",
+        "oral2": "Correcta"
+      },
+      "esperado": {
+        "condiciones": {
+          "regular_40_a_59": true,
+          "regular": true,
+          "promocion": false,
+          "extraordinaria": false
+        },
+        "estado_final": "Regular"
+      }
+    },
+    {
+      "nombre": "Regular en el límite inferior: cuestionario 40 con las dos orales correctas",
+      "resultados": {
+        "cuestionario": 40,
+        "oral1": "Correcta",
+        "oral2": "Correcta"
+      },
+      "esperado": {
+        "condiciones": {
+          "regular_40_a_59": true,
+          "extraordinaria": false
+        },
+        "estado_final": "Regular"
+      }
+    },
+    {
+      "nombre": "Regular por 60 o más con una oral incorrecta",
+      "resultados": {
+        "cuestionario": 80,
+        "oral1": "Correcta",
+        "oral2": "Incorrecta",
+        "tpi": 70
+      },
+      "esperado": {
+        "condiciones": {
+          "regular_con_oral_incorrecta": true,
+          "regular": true,
+          "extraordinaria": false
+        },
+        "estado_final": "Regular"
+      }
+    },
+    {
+      "nombre": "Extraordinaria por las dos orales incorrectas (gana sobre Regular por el orden)",
+      "resultados": {
+        "cuestionario": 80,
+        "oral1": "Incorrecta",
+        "oral2": "Incorrecta"
+      },
+      "esperado": {
+        "condiciones": {
+          "extraordinaria": true,
+          "regular_con_oral_incorrecta": true,
+          "regular": true
+        },
+        "estado_final": "Extraordinaria"
+      }
+    },
+    {
+      "nombre": "Extraordinaria por cuestionario rendido con menos de 40 %",
+      "resultados": {
+        "cuestionario": 39,
+        "oral1": "Correcta",
+        "oral2": "Correcta"
+      },
+      "esperado": {
+        "condiciones": {
+          "extraordinaria": true,
+          "regular": false
+        },
+        "estado_final": "Extraordinaria"
+      }
+    },
+    {
+      "nombre": "Cuestionario sin rendir: extraordinaria falsa y estado Sin definir",
+      "resultados": {},
+      "esperado": {
+        "condiciones": {
+          "extraordinaria": false,
+          "regular": false,
+          "promocion": false,
+          "a_definir_por_coordinacion": false
+        },
+        "estado_final": "Sin definir"
+      }
+    },
+    {
+      "nombre": "Cuestionario sin rendir pero con orales incorrectas: sigue sin ser extraordinaria",
+      "resultados": {
+        "oral1": "Incorrecta",
+        "oral2": "Incorrecta"
+      },
+      "esperado": {
+        "condiciones": {
+          "extraordinaria": false
+        },
+        "estado_final": "Sin definir"
+      }
+    },
+    {
+      "nombre": "Vacío de la norma: 50 % con una sola oral correcta queda Sin definir",
+      "resultados": {
+        "cuestionario": 50,
+        "oral1": "Correcta"
+      },
+      "esperado": {
+        "condiciones": {
+          "a_definir_una_oral_correcta": true,
+          "a_definir_tpi_desaprobado": false,
+          "a_definir_por_coordinacion": true,
+          "regular": false,
+          "extraordinaria": false,
+          "promocion": false
+        },
+        "estado_final": "Sin definir"
+      }
+    },
+    {
+      "nombre": "Vacío de la norma: 50 % con una oral correcta y la otra incorrecta también queda Sin definir",
+      "resultados": {
+        "cuestionario": 50,
+        "oral1": "Incorrecta",
+        "oral2": "Correcta"
+      },
+      "esperado": {
+        "condiciones": {
+          "a_definir_una_oral_correcta": true,
+          "regular": false,
+          "extraordinaria": false
+        },
+        "estado_final": "Sin definir"
+      }
+    },
+    {
+      "nombre": "Vacío de la norma: 80 %, dos orales correctas y TPI desaprobado queda Sin definir",
+      "resultados": {
+        "cuestionario": 80,
+        "oral1": "Correcta",
+        "oral2": "Correcta",
+        "tpi": 45
+      },
+      "esperado": {
+        "condiciones": {
+          "a_definir_tpi_desaprobado": true,
+          "a_definir_por_coordinacion": true,
+          "promocion": false,
+          "regular": false,
+          "extraordinaria": false
+        },
+        "estado_final": "Sin definir"
+      }
+    },
+    {
+      "nombre": "80 %, dos orales correctas y TPI sin entregar: todavía no es un caso a definir",
+      "resultados": {
+        "cuestionario": 80,
+        "oral1": "Correcta",
+        "oral2": "Correcta"
+      },
+      "esperado": {
+        "condiciones": {
+          "a_definir_tpi_desaprobado": false,
+          "a_definir_por_coordinacion": false,
+          "promocion": false
+        },
+        "texto": {
+          "promocion": "Le falta: tpi (sin entrega)"
+        },
+        "estado_final": "Sin definir"
+      }
+    },
+    {
+      "nombre": "Una oral sin corregir no cuenta como correcta",
+      "resultados": {
+        "cuestionario": 75,
+        "oral1": "Correcta",
+        "oral2": "pendiente",
+        "tpi": 70
+      },
+      "esperado": {
+        "condiciones": {
+          "promocion": false
+        },
+        "texto": {
+          "promocion": "Le falta: oral2 (pendiente de corrección)"
+        },
+        "estado_final": "Sin definir"
+      }
+    },
+    {
+      "nombre": "Extraordinaria con el cuestionario a 30 aunque no haya orales",
+      "resultados": {
+        "cuestionario": 30
+      },
+      "esperado": {
+        "condiciones": {
+          "extraordinaria": true
+        },
+        "estado_final": "Extraordinaria"
+      }
+    }
+  ]
+}

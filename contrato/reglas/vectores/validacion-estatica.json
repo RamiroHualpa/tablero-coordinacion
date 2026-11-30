@@ -1,0 +1,923 @@
+{
+  "descripcion": "Reglas inválidas y los códigos que informa validarReglas (errores y avisos). Cada caso trae sus reglas y, si hace falta, su catálogo.",
+  "catalogo": [
+    {
+      "clave": "tp_u1",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u2",
+      "tipo": "tp",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "sin_criterio",
+      "tipo": "otro",
+      "nota_max": 100
+    },
+    {
+      "clave": "p1",
+      "tipo": "parcial",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "p2",
+      "tipo": "parcial",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    }
+  ],
+  "casos": [
+    {
+      "nombre": "Documento mínimo válido",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": []
+      }
+    },
+    {
+      "nombre": "version_no_soportada: versión 2",
+      "reglas": {
+        "version": 2,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Hab",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "version_no_soportada"
+        ]
+      }
+    },
+    {
+      "nombre": "nodo_invalido: dos operadores en un nodo",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp_u1",
+              "entregada": "tp_u1"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "nodo_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "nodo_invalido: todas vacía",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "todas": []
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "nodo_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "nodo_invalido: nodo vacío",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {}
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "nodo_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "nodo_invalido: propiedad desconocida en una condición",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Hab",
+            "si": {
+              "aprobada": "tp_u1"
+            },
+            "donde": "aula"
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "nodo_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "operador_desconocido: casi",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "casi": "tp_u1"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "operador_desconocido"
+        ]
+      }
+    },
+    {
+      "nombre": "rango_invalido: al_menos con n mayor que la lista",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "al_menos": [
+                3,
+                [
+                  {
+                    "aprobada": "tp_u1"
+                  },
+                  {
+                    "aprobada": "tp_u2"
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "rango_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "rango_invalido: al_menos con n cero",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "al_menos": [
+                0,
+                [
+                  {
+                    "aprobada": "tp_u1"
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "rango_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "rango_invalido: nota_min con porcentaje 120",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "nota_min": [
+                "p1",
+                120
+              ]
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "rango_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "rango_invalido: cantidad_aprobadas con tipo desconocido",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "cantidad_aprobadas": {
+                "tipo": "deberes",
+                "min": 3
+              }
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "rango_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "rango_invalido: cantidad_aprobadas con min cero",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "cantidad_aprobadas": {
+                "tipo": "tp",
+                "min": 0
+              }
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "rango_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "id_duplicado",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Uno",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          },
+          {
+            "id": "hab",
+            "nombre": "Dos",
+            "si": {
+              "aprobada": "tp_u2"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "id_duplicado"
+        ]
+      }
+    },
+    {
+      "nombre": "condicion_inexistente: referencia a un id que no existe",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "condicion": "fantasma"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "condicion_inexistente"
+        ]
+      }
+    },
+    {
+      "nombre": "condicion_inexistente: estado_final apunta a un id que no existe",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          }
+        ],
+        "estado_final": [
+          [
+            "fantasma",
+            "X"
+          ]
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "condicion_inexistente"
+        ]
+      }
+    },
+    {
+      "nombre": "ciclo_de_condiciones: a usa b y b usa a",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "a",
+            "nombre": "A",
+            "si": {
+              "condicion": "b"
+            }
+          },
+          {
+            "id": "b",
+            "nombre": "B",
+            "si": {
+              "condicion": "a"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "ciclo_de_condiciones"
+        ]
+      }
+    },
+    {
+      "nombre": "ciclo_de_condiciones: una condición se usa a sí misma",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "a",
+            "nombre": "A",
+            "si": {
+              "condicion": "a"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "ciclo_de_condiciones"
+        ]
+      }
+    },
+    {
+      "nombre": "Referencia hacia adelante: sin error",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "a",
+            "nombre": "A",
+            "si": {
+              "condicion": "b"
+            }
+          },
+          {
+            "id": "b",
+            "nombre": "B",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": []
+      }
+    },
+    {
+      "nombre": "desaprobada es un operador válido",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "desaprobada": "p1"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": []
+      }
+    },
+    {
+      "nombre": "clave_desconocida: aprobada sobre una actividad que no existe",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp_u99"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "clave_desconocida"
+        ]
+      }
+    },
+    {
+      "nombre": "clave_desconocida: nota_final con una actividad que no existe",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "zzz",
+              1
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "errores": [
+          "clave_desconocida"
+        ]
+      }
+    },
+    {
+      "nombre": "sin_criterio_de_aprobacion: aprobada sobre una actividad sin mínimo ni etiquetas",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "sin_criterio"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "sin_criterio_de_aprobacion"
+        ]
+      }
+    },
+    {
+      "nombre": "sin_criterio_de_aprobacion: desaprobada sobre una actividad sin criterio",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "desaprobada": "sin_criterio"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "sin_criterio_de_aprobacion"
+        ]
+      }
+    },
+    {
+      "nombre": "nota_min_sobre_escala: nota_min sobre una escala de texto",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "nota_min": [
+                "tp_u1",
+                60
+              ]
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "nota_min_sobre_escala"
+        ]
+      }
+    },
+    {
+      "nombre": "nota_min_sobre_escala: promedio sobre una escala de texto",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              {
+                "promedio": [
+                  "p1",
+                  "tp_u1"
+                ]
+              },
+              1
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "errores": [
+          "nota_min_sobre_escala"
+        ]
+      }
+    },
+    {
+      "nombre": "pesos_no_suman_uno: suman 0,9",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "p1",
+              0.5
+            ],
+            [
+              "p2",
+              0.4
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "errores": [
+          "pesos_no_suman_uno"
+        ]
+      }
+    },
+    {
+      "nombre": "Pesos 0,6 + 0,2 + 0,2: suman 1 sin error de coma flotante",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "p1",
+              0.6
+            ],
+            [
+              "p2",
+              0.2
+            ],
+            [
+              "tp_u2",
+              0.2
+            ]
+          ]
+        }
+      },
+      "esperado": {
+        "errores": []
+      }
+    },
+    {
+      "nombre": "estado_final_invalido: el comodín no es el último par",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          }
+        ],
+        "estado_final": [
+          [
+            "*",
+            "Libre"
+          ],
+          [
+            "hab",
+            "Habilitado"
+          ]
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "estado_final_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "estado_final_invalido: un par mal formado",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp_u1"
+            }
+          }
+        ],
+        "estado_final": [
+          [
+            "hab"
+          ]
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "estado_final_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "Varios errores a la vez",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "todas": [
+                {
+                  "aprobada": "tp_u99"
+                },
+                {
+                  "condicion": "fantasma"
+                },
+                {
+                  "nota_min": [
+                    "p1",
+                    150
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [
+          "clave_desconocida",
+          "condicion_inexistente",
+          "rango_invalido"
+        ]
+      }
+    },
+    {
+      "nombre": "Aviso condicion_vacia: la única actividad de la condición está excluida",
+      "catalogo": [
+        {
+          "clave": "tp5",
+          "tipo": "tp",
+          "nota_max": 100,
+          "aprobacion_min": 60,
+          "incluida": false
+        }
+      ],
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "tp5"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [],
+        "avisos": [
+          "condicion_vacia"
+        ]
+      }
+    },
+    {
+      "nombre": "Aviso condicion_vacia: una lista raíz que se vació",
+      "catalogo": [
+        {
+          "clave": "tp4",
+          "tipo": "tp",
+          "nota_max": 100,
+          "aprobacion_min": 60,
+          "incluida": false
+        },
+        {
+          "clave": "tp5",
+          "tipo": "tp",
+          "nota_max": 100,
+          "aprobacion_min": 60,
+          "incluida": false
+        }
+      ],
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "todas": [
+                {
+                  "aprobada": "tp4"
+                },
+                {
+                  "aprobada": "tp5"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [],
+        "avisos": [
+          "condicion_vacia"
+        ]
+      }
+    },
+    {
+      "nombre": "Aviso al_menos_inalcanzable: tras excluir una actividad no alcanzan los operandos",
+      "catalogo": [
+        {
+          "clave": "tp3",
+          "tipo": "tp",
+          "nota_max": 100,
+          "aprobacion_min": 60
+        },
+        {
+          "clave": "tp4",
+          "tipo": "tp",
+          "nota_max": 100,
+          "aprobacion_min": 60
+        },
+        {
+          "clave": "tp5",
+          "tipo": "tp",
+          "nota_max": 100,
+          "aprobacion_min": 60,
+          "incluida": false
+        }
+      ],
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "al_menos": [
+                3,
+                [
+                  {
+                    "aprobada": "tp3"
+                  },
+                  {
+                    "aprobada": "tp4"
+                  },
+                  {
+                    "aprobada": "tp5"
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [],
+        "avisos": [
+          "al_menos_inalcanzable"
+        ]
+      }
+    },
+    {
+      "nombre": "Aviso aprobacion_min_mayor_que_nota_max: el mínimo parece estar en porcentaje",
+      "catalogo": [
+        {
+          "clave": "p1",
+          "tipo": "parcial",
+          "nota_max": 10,
+          "aprobacion_min": 60
+        }
+      ],
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "hab",
+            "nombre": "Habilitado",
+            "si": {
+              "aprobada": "p1"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "errores": [],
+        "avisos": [
+          "aprobacion_min_mayor_que_nota_max"
+        ]
+      }
+    }
+  ]
+}

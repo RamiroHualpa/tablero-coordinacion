@@ -1,0 +1,164 @@
+{
+  "id": "prog1-mendoza",
+  "nombre": "Programación I (Mendoza)",
+  "descripcion": "Cumple los obligatorios quien aprobó los cierres de las unidades 1 a 5 y 9 y el TPI; el TPI desaprobado va al RTPI. Un TPI sin entregar queda «En curso» hasta que coordinación defina si también va al RTPI.",
+  "catalogo_sugerido": [
+    {
+      "clave": "cierre_u1",
+      "tipo": "cierre_unidad",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "cierre_u2",
+      "tipo": "cierre_unidad",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "cierre_u3",
+      "tipo": "cierre_unidad",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "cierre_u4",
+      "tipo": "cierre_unidad",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "cierre_u5",
+      "tipo": "cierre_unidad",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "cierre_u9",
+      "tipo": "cierre_unidad",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tpi",
+      "tipo": "tpi",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 100,
+      "aprobacion_min": 60,
+      "aprobacion_etiquetas": null
+    }
+  ],
+  "reglas": {
+    "version": 1,
+    "condiciones": [
+      {
+        "id": "cierres_obligatorios",
+        "nombre": "Cierres U1-U5 y U9 aprobados",
+        "si": {
+          "todas": [
+            {
+              "aprobada": "cierre_u1"
+            },
+            {
+              "aprobada": "cierre_u2"
+            },
+            {
+              "aprobada": "cierre_u3"
+            },
+            {
+              "aprobada": "cierre_u4"
+            },
+            {
+              "aprobada": "cierre_u5"
+            },
+            {
+              "aprobada": "cierre_u9"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tpi_aprobado",
+        "nombre": "TPI aprobado",
+        "si": {
+          "aprobada": "tpi"
+        }
+      },
+      {
+        "id": "cumple_obligatorios",
+        "nombre": "Cumple los obligatorios",
+        "si": {
+          "todas": [
+            {
+              "condicion": "cierres_obligatorios"
+            },
+            {
+              "condicion": "tpi_aprobado"
+            }
+          ]
+        }
+      },
+      {
+        "id": "va_a_rtpi",
+        "nombre": "Desaprobó el TPI: va al RTPI",
+        "si": {
+          "desaprobada": "tpi"
+        }
+      },
+      {
+        "id": "tpi_sin_entregar",
+        "nombre": "TPI sin entregar (a definir por coordinación: ¿también va al RTPI?)",
+        "si": {
+          "no": {
+            "entregada": "tpi"
+          }
+        }
+      }
+    ],
+    "estado_final": [
+      [
+        "cumple_obligatorios",
+        "Cumple obligatorios"
+      ],
+      [
+        "va_a_rtpi",
+        "Va al RTPI"
+      ],
+      [
+        "*",
+        "En curso"
+      ]
+    ]
+  }
+}

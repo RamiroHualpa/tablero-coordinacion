@@ -26,10 +26,12 @@ app/src/reglas/
 ├─ normalizar.ts   texto de etiquetas (minúsculas, sin acentos, espacios colapsados), porcentaje, redondeo
 ├─ validar.ts      validarReglas
 ├─ podar.ts        poda de actividades no incluidas
-├─ evaluar.ts      evaluar, evaluarVarios
+├─ preparar.ts     prepararReglas: validación, poda y tablas de consulta (una sola vez por lote)
+├─ evaluar.ts      evaluar, evaluarVarios, evaluarPreparadas
 ├─ explicar.ts     faltan y texto en español
 ├─ nota_final.ts   ponderada, promedio, redondeo, estado_final
-└─ index.ts
+├─ index.ts
+└─ pruebas/soporte.ts   lectura de plantillas y vectores y notación abreviada (solo pruebas)
 ```
 
 ### 2. Tipos de entrada
@@ -105,7 +107,9 @@ Claves usadas: `tp_uN` (TP de la unidad N), `cierre_uN`, `tp1..tp5` (Prog III), 
     { "id": "tpi_aprobado", "nombre": "TPI aprobado", "si": { "aprobada": "tpi" } },
     { "id": "cumple_obligatorios", "nombre": "Cumple los obligatorios",
       "si": { "todas": [ {"condicion":"cierres_obligatorios"}, {"condicion":"tpi_aprobado"} ] } },
-    { "id": "va_a_rtpi", "nombre": "Desaprobó el TPI: va al RTPI", "si": { "desaprobada": "tpi" } } ],
+    { "id": "va_a_rtpi", "nombre": "Desaprobó el TPI: va al RTPI", "si": { "desaprobada": "tpi" } },
+    { "id": "tpi_sin_entregar", "nombre": "TPI sin entregar (a definir por coordinación: ¿también va al RTPI?)",
+      "si": { "no": { "entregada": "tpi" } } } ],
   "estado_final": [ ["cumple_obligatorios","Cumple obligatorios"], ["va_a_rtpi","Va al RTPI"], ["*","En curso"] ] }
 ```
 
@@ -160,8 +164,19 @@ Claves usadas: `tp_uN` (TP de la unidad N), `cierre_uN`, `tp1..tp5` (Prog III), 
     { "id": "extraordinaria", "nombre": "Extraordinaria",
       "si": { "todas": [ {"entregada":"cuestionario"},
                          {"alguna":[ {"no":{"nota_min":["cuestionario",40]}},
-                                     {"todas":[ {"desaprobada":"oral1"}, {"desaprobada":"oral2"} ]} ]} ] } } ],
-  "estado_final": [ ["promocion","Promocionado"], ["extraordinaria","Extraordinaria"], ["regular","Regular"], ["*","Sin definir"] ] }
+                                     {"todas":[ {"desaprobada":"oral1"}, {"desaprobada":"oral2"} ]} ]} ] } },
+    { "id": "a_definir_una_oral_correcta", "nombre": "A definir por coordinación: 40 a 59 % con una sola oral correcta",
+      "si": { "todas": [ {"nota_min":["cuestionario",40]}, {"no":{"nota_min":["cuestionario",60]}},
+                         {"alguna":[ {"aprobada":"oral1"}, {"aprobada":"oral2"} ]},
+                         {"no":{"todas":[ {"aprobada":"oral1"}, {"aprobada":"oral2"} ]}} ] } },
+    { "id": "a_definir_tpi_desaprobado",
+      "nombre": "A definir por coordinación: 60 % o más con las dos orales correctas y el TPI desaprobado",
+      "si": { "todas": [ {"nota_min":["cuestionario",60]}, {"aprobada":"oral1"}, {"aprobada":"oral2"},
+                         {"desaprobada":"tpi"} ] } },
+    { "id": "a_definir_por_coordinacion", "nombre": "Caso que la norma no contempla (a definir por coordinación)",
+      "si": { "alguna": [ {"condicion":"a_definir_una_oral_correcta"}, {"condicion":"a_definir_tpi_desaprobado"} ] } } ],
+  "estado_final": [ ["promocion","Promocionado"], ["extraordinaria","Extraordinaria"], ["regular","Regular"],
+                    ["a_definir_por_coordinacion","Sin definir"], ["*","Sin definir"] ] }
 ```
 
 `catalogo_sugerido` de cada plantilla:
@@ -175,8 +190,8 @@ Claves usadas: `tp_uN` (TP de la unidad N), `cierre_uN`, `tp1..tp5` (Prog III), 
 
 ### 8. Vacíos de las normas que las plantillas dejan a la vista
 
-- **Prog IV, cuestionario de 40 a 59 % con una sola oral correcta**, y **cuestionario de 60 % o más con las dos orales correctas y el TPI no aprobado**: la norma que se pasó no los clasifica. Las plantillas los dejan en «Sin definir» y los vectores los fijan así. Coordinación debe decidir si son regulares, extraordinarios u otra instancia.
-- **Prog I, TPI sin entregar**: «quien no lo aprueba va al RTPI» se modeló con `desaprobada`; quien no entregó queda «En curso» hasta que el docente lo corrija o coordinación defina una fecha de cierre (v1 no evalúa fechas). Si la intención es que un TPI no entregado también vaya al RTPI, la condición pasa a `{"no":{"condicion":"tpi_aprobado"}}` y el estado «En curso» pierde sentido después de la fecha de entrega.
+- **Prog IV, cuestionario de 40 a 59 % con una sola oral correcta**, y **cuestionario de 60 % o más con las dos orales correctas y el TPI desaprobado**: la norma que se pasó no los clasifica. La plantilla no inventa una respuesta: los deja en «Sin definir» y los hace visibles con tres condiciones editables (`a_definir_una_oral_correcta`, `a_definir_tpi_desaprobado` y su unión `a_definir_por_coordinacion`, que el estado final mapea a «Sin definir» antes del comodín). Cuando coordinación decida, alcanza con cambiar la etiqueta de ese par o mover las condiciones por encima de «Regular»; los vectores fijan hoy «Sin definir». Un TPI sin entregar o sin corregir con las dos orales correctas todavía no es un caso a definir (queda «Sin definir» por el comodín).
+- **Prog I, TPI sin entregar**: «quien no lo aprueba va al RTPI» se modeló con `desaprobada`; quien no entregó queda «En curso» hasta que el docente lo corrija o coordinación defina una fecha de cierre (v1 no evalúa fechas). La condición `tpi_sin_entregar` deja el caso a la vista sin cambiar el estado. Si la intención es que un TPI no entregado también vaya al RTPI, la condición pasa a `{"no":{"condicion":"tpi_aprobado"}}` y el estado «En curso» pierde sentido después de la fecha de entrega.
 - **Prog II, recuperatorio**: la nota final usa `promedio(p1, p2)`; que el recuperatorio reemplace al 2.º parcial no está expresado (haría falta `mejor_de`). Hasta entonces, coordinación carga la nota del recuperatorio en la actividad `p2` o espera la v1.1.
 
 ## Riesgos
@@ -195,3 +210,16 @@ Claves usadas: `tp_uN` (TP de la unidad N), `cierre_uN`, `tp1..tp5` (Prog III), 
 - **Prog III**: no hay estado de promoción en la norma recibida; el estado final solo informa la habilitación.
 - **Un solo evaluador**: no se hace un evaluador SQL; las condiciones no se persisten.
 - **Idioma de los motivos**: los códigos de motivo son identificadores en español (`sin_entrega`); la traducción a frases vive en `explicar.ts`.
+
+Decisiones de implementación no previstas arriba:
+
+- **Motivos de cada átomo**: en `aprobada` y `desaprobada`, si el resultado no está corregido, manda `sin_entrega`, luego `borrador`, luego `pendiente_de_correccion` y por último `sin_nota`. En `nota_min`, un resultado ausente, sin entrega o en borrador es `sin_nota` (así lo pide la spec) y solo `correccion = pendiente` da `pendiente_de_correccion`. `desaprobada` falsa porque la actividad está aprobada informa `condicion_no_cumplida`. Un corregido sin nota (que el contrato no admite) cuenta como desaprobado.
+- **`nota_min` sobre una actividad sin `nota_max`** (o con `nota_max` 0) evalúa falso con motivo `sin_criterio`; no tiene código de validación propio.
+- **Listas que se vacían por la poda**: una condición cuya raíz se descartó, o es una lista raíz vacía de `todas`, es verdadera con «Sin requisitos vigentes»; una `alguna` o `al_menos` raíz vacía es falsa con «No hay alternativas vigentes». Una lista anidada que se vació conserva la identidad de su operador (`todas` verdadera, `alguna` falsa). Un `al_menos` con menos operandos vigentes que `n` es falso con «Quedan menos alternativas vigentes que las exigidas».
+- **Hallazgos adicionales** (avisos, no impiden evaluar): `al_menos_inalcanzable` (tras la poda quedan menos operandos que `n`, lo que el diseño pedía avisar) y `aprobacion_min_mayor_que_nota_max` (el riesgo de un mínimo escrito en porcentaje). Los errores estructurales de un documento (propiedad desconocida, id mal formado) usan `nodo_invalido`; un tipo de actividad desconocido en `cantidad_aprobadas` usa `rango_invalido`.
+- **Modo `tolerante`**: solo deja pasar `clave_desconocida`, `sin_criterio_de_aprobacion` y `nota_min_sobre_escala`; cualquier otro error sigue lanzando `ReglasInvalidas`.
+- **Nota final con actividad excluida o sin criterio**: un componente cuya actividad tiene `incluida = false` o es una escala de texto cuenta como faltante con motivo `sin_criterio` (la nota final no se recalcula con los pesos que quedan: eso lo tendría que decidir coordinación). Con `faltantes: "cero"` los faltantes aportan 0 pero se listan en `faltan`. En un `promedio` incompleto, `faltan` lista las actividades que faltan, no el componente.
+- **`extraordinaria` de Prog IV con el cuestionario sin corregir**: `entregada` es verdadera y `nota_min` falsa, así que un cuestionario entregado pero pendiente de corrección figuraría como extraordinaria. Se asume que el cuestionario del campus se corrige solo (la skill lo informa `entregada` y `corregida`); si no fuera así, la condición necesita un operador «corregida».
+- **Escalas de las plantillas**: las escalas de texto de cierres y TP de Prog I a III se sugieren con `nota_max 2` y las de TP de Prog IV con `nota_max 4`; el valor no interviene en ninguna regla y se corrige en el catálogo real.
+- **Esquema**: `clave` es cualquier texto no vacío y `id` de condición sigue `^[a-z][a-z0-9_]*$`. La prueba del esquema vive en `contrato/src/reglas.test.ts` porque `ajv` es dependencia de `@tablero/contrato` y no de la app.
+- **Rendimiento**: `normalizarTexto` guarda una memoria acotada (2 000 entradas) de textos normalizados; es solo un acelerador y no cambia ningún resultado.

@@ -1,0 +1,222 @@
+{
+  "id": "prog2-tupad",
+  "nombre": "Programación II (TUPaD)",
+  "descripcion": "Se habilita al 2.º parcial y al recuperatorio con tp_u1 a tp_u8 aprobados. Promociona con p1, p2 y tpi de 60 % o más; la nota final es 0,4 * promedio(p1, p2) + 0,6 * tpi sobre 10.",
+  "catalogo_sugerido": [
+    {
+      "clave": "tp_u1",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u2",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u3",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u4",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u5",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u6",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u7",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp_u8",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "p1",
+      "tipo": "parcial",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 100,
+      "aprobacion_min": 60,
+      "aprobacion_etiquetas": null
+    },
+    {
+      "clave": "p2",
+      "tipo": "parcial",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 100,
+      "aprobacion_min": 60,
+      "aprobacion_etiquetas": null
+    },
+    {
+      "clave": "tpi",
+      "tipo": "tpi",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 100,
+      "aprobacion_min": 60,
+      "aprobacion_etiquetas": null
+    }
+  ],
+  "reglas": {
+    "version": 1,
+    "condiciones": [
+      {
+        "id": "habilitado_2p",
+        "nombre": "Habilitado al 2.º parcial",
+        "si": {
+          "todas": [
+            {
+              "aprobada": "tp_u1"
+            },
+            {
+              "aprobada": "tp_u2"
+            },
+            {
+              "aprobada": "tp_u3"
+            },
+            {
+              "aprobada": "tp_u4"
+            },
+            {
+              "aprobada": "tp_u5"
+            },
+            {
+              "aprobada": "tp_u6"
+            },
+            {
+              "aprobada": "tp_u7"
+            },
+            {
+              "aprobada": "tp_u8"
+            }
+          ]
+        }
+      },
+      {
+        "id": "habilitado_recuperatorio",
+        "nombre": "Habilitado al recuperatorio",
+        "si": {
+          "condicion": "habilitado_2p"
+        }
+      },
+      {
+        "id": "promocion",
+        "nombre": "Promociona",
+        "si": {
+          "todas": [
+            {
+              "nota_min": [
+                "p1",
+                60
+              ]
+            },
+            {
+              "nota_min": [
+                "p2",
+                60
+              ]
+            },
+            {
+              "nota_min": [
+                "tpi",
+                60
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "nota_final": {
+      "ponderada": [
+        [
+          {
+            "promedio": [
+              "p1",
+              "p2"
+            ]
+          },
+          0.4
+        ],
+        [
+          "tpi",
+          0.6
+        ]
+      ],
+      "sobre": 10,
+      "redondeo": "ninguno",
+      "faltantes": "invalida"
+    },
+    "estado_final": [
+      [
+        "promocion",
+        "Promocionado"
+      ],
+      [
+        "*",
+        "No promociona"
+      ]
+    ]
+  }
+}

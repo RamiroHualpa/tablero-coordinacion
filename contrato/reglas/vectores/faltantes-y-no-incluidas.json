@@ -1,0 +1,366 @@
+{
+  "descripcion": "Resultados ausentes y actividades con incluida = false en todas, alguna, al_menos, no, cantidad_aprobadas y raíz descartada. tp5 está excluida.",
+  "catalogo": [
+    {
+      "clave": "tp1",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp2",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp3",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp4",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp5",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ],
+      "incluida": false,
+      "obligatoria": false
+    },
+    {
+      "clave": "extra",
+      "tipo": "otro",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    }
+  ],
+  "reglas": {
+    "version": 1,
+    "condiciones": [
+      {
+        "id": "todos_los_tp",
+        "nombre": "TP1 a TP5",
+        "si": {
+          "todas": [
+            {
+              "aprobada": "tp1"
+            },
+            {
+              "aprobada": "tp2"
+            },
+            {
+              "aprobada": "tp3"
+            },
+            {
+              "aprobada": "tp4"
+            },
+            {
+              "aprobada": "tp5"
+            }
+          ]
+        }
+      },
+      {
+        "id": "algun_tp",
+        "nombre": "Alguno de TP4 o TP5",
+        "si": {
+          "alguna": [
+            {
+              "aprobada": "tp4"
+            },
+            {
+              "aprobada": "tp5"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tres_de_tres",
+        "nombre": "Tres de TP3, TP4 y TP5",
+        "si": {
+          "al_menos": [
+            3,
+            [
+              {
+                "aprobada": "tp3"
+              },
+              {
+                "aprobada": "tp4"
+              },
+              {
+                "aprobada": "tp5"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dos_de_tres",
+        "nombre": "Dos de TP3, TP4 y TP5",
+        "si": {
+          "al_menos": [
+            2,
+            [
+              {
+                "aprobada": "tp3"
+              },
+              {
+                "aprobada": "tp4"
+              },
+              {
+                "aprobada": "tp5"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "id": "sin_tp5",
+        "nombre": "No TP5",
+        "si": {
+          "no": {
+            "aprobada": "tp5"
+          }
+        }
+      },
+      {
+        "id": "solo_tp5",
+        "nombre": "Solo TP5",
+        "si": {
+          "aprobada": "tp5"
+        }
+      },
+      {
+        "id": "solo_alguna_tp5",
+        "nombre": "Alguna: solo TP5",
+        "si": {
+          "alguna": [
+            {
+              "aprobada": "tp5"
+            }
+          ]
+        }
+      },
+      {
+        "id": "cinco_tp",
+        "nombre": "Cinco TP aprobados",
+        "si": {
+          "cantidad_aprobadas": {
+            "tipo": "tp",
+            "min": 5
+          }
+        }
+      },
+      {
+        "id": "anidada",
+        "nombre": "TP1 y (TP5)",
+        "si": {
+          "todas": [
+            {
+              "aprobada": "tp1"
+            },
+            {
+              "todas": [
+                {
+                  "aprobada": "tp5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "no_extra",
+        "nombre": "No extra",
+        "si": {
+          "no": {
+            "aprobada": "extra"
+          }
+        }
+      }
+    ]
+  },
+  "casos": [
+    {
+      "nombre": "Alumno sin ningún resultado",
+      "resultados": {},
+      "esperado": {
+        "condiciones": {
+          "todos_los_tp": false,
+          "algun_tp": false,
+          "dos_de_tres": false,
+          "cinco_tp": false,
+          "no_extra": true
+        },
+        "faltan": {
+          "todos_los_tp": [
+            {
+              "clave": "tp1",
+              "motivo": "sin_entrega"
+            },
+            {
+              "clave": "tp2",
+              "motivo": "sin_entrega"
+            },
+            {
+              "clave": "tp3",
+              "motivo": "sin_entrega"
+            },
+            {
+              "clave": "tp4",
+              "motivo": "sin_entrega"
+            }
+          ]
+        },
+        "texto": {
+          "todos_los_tp": "Le falta: tp1 (sin entrega), tp2 (sin entrega), tp3 (sin entrega), tp4 (sin entrega)"
+        }
+      }
+    },
+    {
+      "nombre": "Con tp1 a tp4 aprobados cumple aunque tp5 esté excluida",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "todos_los_tp": true,
+          "algun_tp": true,
+          "tres_de_tres": false,
+          "dos_de_tres": true,
+          "sin_tp5": true,
+          "solo_tp5": true,
+          "solo_alguna_tp5": false,
+          "cinco_tp": false,
+          "anidada": true
+        },
+        "texto": {
+          "todos_los_tp": "Cumple",
+          "tres_de_tres": "Quedan menos alternativas vigentes que las exigidas"
+        }
+      }
+    },
+    {
+      "nombre": "Raíz descartada: la condición es verdadera y dice que no hay requisitos",
+      "resultados": {},
+      "esperado": {
+        "condiciones": {
+          "solo_tp5": true,
+          "sin_tp5": true
+        },
+        "texto": {
+          "solo_tp5": "Sin requisitos vigentes",
+          "sin_tp5": "Sin requisitos vigentes"
+        },
+        "faltan": {
+          "solo_tp5": []
+        }
+      }
+    },
+    {
+      "nombre": "Una alguna que quedó vacía es falsa",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp4": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "solo_alguna_tp5": false
+        },
+        "texto": {
+          "solo_alguna_tp5": "No hay alternativas vigentes"
+        }
+      }
+    },
+    {
+      "nombre": "cantidad_aprobadas cuenta solo actividades incluidas",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "tp5": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "cinco_tp": false
+        },
+        "texto": {
+          "cinco_tp": "Tiene 4 de 5 tp aprobados; le faltan 1"
+        }
+      }
+    },
+    {
+      "nombre": "no sobre una nota que puede faltar es verdadero (por eso se protege con entregada)",
+      "resultados": {},
+      "esperado": {
+        "condiciones": {
+          "no_extra": true
+        }
+      }
+    },
+    {
+      "nombre": "Un resultado cargado de una actividad excluida no cambia nada",
+      "resultados": {
+        "tp5": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "solo_tp5": true,
+          "todos_los_tp": false
+        }
+      }
+    },
+    {
+      "nombre": "Modo tolerante: una clave desconocida evalúa falso con motivo sin_criterio",
+      "tolerante": true,
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "con_clave_rara",
+            "nombre": "Clave que no existe",
+            "si": {
+              "aprobada": "tp_inexistente"
+            }
+          }
+        ]
+      },
+      "resultados": {
+        "tp_inexistente": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "con_clave_rara": false
+        },
+        "faltan": {
+          "con_clave_rara": [
+            {
+              "clave": "tp_inexistente",
+              "motivo": "sin_criterio"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

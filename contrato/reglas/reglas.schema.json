@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tablero-coordinacion:reglas-academicas:1",
+  "title": "ReglasAcademicas",
+  "description": "Reglas académicas de un dictado (lenguaje declarativo v1): condiciones, nota final y estado final. Se guarda en dictado.reglas y la evalúa el tablero en el navegador.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "condiciones"],
+  "properties": {
+    "version": { "const": 1 },
+    "condiciones": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/condicion" }
+    },
+    "nota_final": { "$ref": "#/$defs/nota_final" },
+    "estado_final": { "$ref": "#/$defs/estado_final" }
+  },
+  "$defs": {
+    "identificador": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "clave": { "type": "string", "minLength": 1 },
+    "tipo_actividad": {
+      "enum": ["tp", "parcial", "recuperatorio", "tpi", "cierre_unidad", "cuestionario", "otro"]
+    },
+    "condicion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nombre", "si"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identificador" },
+        "nombre": { "type": "string", "minLength": 1 },
+        "si": { "$ref": "#/$defs/expr" }
+      }
+    },
+    "lista_de_expr": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/expr" }
+    },
+    "expr": {
+      "description": "Nodo de expresión: un objeto con exactamente una clave que nombra el operador.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["todas"],
+          "properties": { "todas": { "$ref": "#/$defs/lista_de_expr" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["alguna"],
+          "properties": { "alguna": { "$ref": "#/$defs/lista_de_expr" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["al_menos"],
+          "properties": {
+            "al_menos": {
+              "type": "array",
+              "prefixItems": [
+                { "type": "integer", "minimum": 1 },
+                { "$ref": "#/$defs/lista_de_expr" }
+              ],
+              "minItems": 2,
+              "items": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["no"],
+          "properties": { "no": { "$ref": "#/$defs/expr" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["aprobada"],
+          "properties": { "aprobada": { "$ref": "#/$defs/clave" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["desaprobada"],
+          "properties": { "desaprobada": { "$ref": "#/$defs/clave" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entregada"],
+          "properties": { "entregada": { "$ref": "#/$defs/clave" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nota_min"],
+          "properties": {
+            "nota_min": {
+              "type": "array",
+              "prefixItems": [
+                { "$ref": "#/$defs/clave" },
+                { "type": "number", "minimum": 0, "maximum": 100 }
+              ],
+              "minItems": 2,
+              "items": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cantidad_aprobadas"],
+          "properties": {
+            "cantidad_aprobadas": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tipo", "min"],
+              "properties": {
+                "tipo": { "$ref": "#/$defs/tipo_actividad" },
+                "min": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["condicion"],
+          "properties": { "condicion": { "$ref": "#/$defs/identificador" } }
+        }
+      ]
+    },
+    "componente": {
+      "oneOf": [
+        { "$ref": "#/$defs/clave" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["promedio"],
+          "properties": {
+            "promedio": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/clave" }
+            }
+          }
+        }
+      ]
+    },
+    "nota_final": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ponderada"],
+      "properties": {
+        "ponderada": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              { "$ref": "#/$defs/componente" },
+              { "type": "number", "minimum": 0, "maximum": 1 }
+            ],
+            "minItems": 2,
+            "items": false
+          }
+        },
+        "sobre": { "type": "number", "exclusiveMinimum": 0 },
+        "redondeo": { "enum": ["ninguno", "medio_arriba", "arriba", "abajo"] },
+        "faltantes": { "enum": ["invalida", "cero"] }
+      }
+    },
+    "estado_final": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          { "type": "string", "minLength": 1 },
+          { "type": "string", "minLength": 1 }
+        ],
+        "minItems": 2,
+        "items": false
+      }
+    }
+  }
+}

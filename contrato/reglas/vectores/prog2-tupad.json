@@ -1,0 +1,176 @@
+{
+  "descripcion": "Plantilla Prog II TUPaD: habilitación al 2.º parcial y al recuperatorio, promoción y nota final.",
+  "plantilla": "prog2-tupad",
+  "casos": [
+    {
+      "nombre": "Promoción con TPI justo: 60, 70 y 60 dan 6,2",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Aprobado",
+        "tp_u3": "Aprobado",
+        "tp_u4": "Aprobado",
+        "tp_u5": "Aprobado",
+        "tp_u6": "Aprobado",
+        "tp_u7": "Aprobado",
+        "tp_u8": "Aprobado",
+        "p1": 60,
+        "p2": 70,
+        "tpi": 60
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado_2p": true,
+          "habilitado_recuperatorio": true,
+          "promocion": true
+        },
+        "nota_final": 6.2,
+        "estado_final": "Promocionado"
+      }
+    },
+    {
+      "nombre": "Sin TPI: no hay nota final y no promociona",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Aprobado",
+        "tp_u3": "Aprobado",
+        "tp_u4": "Aprobado",
+        "tp_u5": "Aprobado",
+        "tp_u6": "Aprobado",
+        "tp_u7": "Aprobado",
+        "tp_u8": "Aprobado",
+        "p1": 60,
+        "p2": 70
+      },
+      "esperado": {
+        "condiciones": {
+          "promocion": false
+        },
+        "texto": {
+          "promocion": "Le falta: tpi (sin nota)"
+        },
+        "nota_final": null,
+        "nota_final_faltan": [
+          {
+            "clave": "tpi",
+            "motivo": "sin_nota"
+          }
+        ],
+        "estado_final": "No promociona"
+      }
+    },
+    {
+      "nombre": "TPI en 59: no promociona pero tiene nota final",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Aprobado",
+        "tp_u3": "Aprobado",
+        "tp_u4": "Aprobado",
+        "tp_u5": "Aprobado",
+        "tp_u6": "Aprobado",
+        "tp_u7": "Aprobado",
+        "tp_u8": "Aprobado",
+        "p1": 60,
+        "p2": 70,
+        "tpi": 59
+      },
+      "esperado": {
+        "condiciones": {
+          "promocion": false
+        },
+        "nota_final": 6.14,
+        "estado_final": "No promociona"
+      }
+    },
+    {
+      "nombre": "Segundo parcial en 59: no promociona",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Aprobado",
+        "tp_u3": "Aprobado",
+        "tp_u4": "Aprobado",
+        "tp_u5": "Aprobado",
+        "tp_u6": "Aprobado",
+        "tp_u7": "Aprobado",
+        "tp_u8": "Aprobado",
+        "p1": 90,
+        "p2": 59,
+        "tpi": 80
+      },
+      "esperado": {
+        "condiciones": {
+          "promocion": false
+        },
+        "texto": {
+          "promocion": "Le falta: p2 (nota insuficiente)"
+        },
+        "estado_final": "No promociona"
+      }
+    },
+    {
+      "nombre": "Todo en 100 da 10",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Aprobado",
+        "tp_u3": "Aprobado",
+        "tp_u4": "Aprobado",
+        "tp_u5": "Aprobado",
+        "tp_u6": "Aprobado",
+        "tp_u7": "Aprobado",
+        "tp_u8": "Aprobado",
+        "p1": 100,
+        "p2": 100,
+        "tpi": 100
+      },
+      "esperado": {
+        "condiciones": {
+          "promocion": true
+        },
+        "nota_final": 10,
+        "estado_final": "Promocionado"
+      }
+    },
+    {
+      "nombre": "Siete de ocho TP: no está habilitado al 2.º parcial ni al recuperatorio",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Aprobado",
+        "tp_u3": "Aprobado",
+        "tp_u4": "Aprobado",
+        "tp_u5": "Aprobado",
+        "tp_u6": "Aprobado",
+        "tp_u7": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado_2p": false,
+          "habilitado_recuperatorio": false
+        },
+        "texto": {
+          "habilitado_2p": "Le falta: tp_u8 (sin entrega)",
+          "habilitado_recuperatorio": "Le falta: tp_u8 (sin entrega)"
+        }
+      }
+    },
+    {
+      "nombre": "Un TP sin corregir tampoco habilita",
+      "resultados": {
+        "tp_u1": "Aprobado",
+        "tp_u2": "Aprobado",
+        "tp_u3": "Aprobado",
+        "tp_u4": "pendiente",
+        "tp_u5": "Aprobado",
+        "tp_u6": "Aprobado",
+        "tp_u7": "Aprobado",
+        "tp_u8": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado_2p": false
+        },
+        "texto": {
+          "habilitado_2p": "Le falta: tp_u4 (pendiente de corrección)"
+        }
+      }
+    }
+  ]
+}

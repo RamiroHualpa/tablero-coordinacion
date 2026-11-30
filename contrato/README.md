@@ -14,6 +14,7 @@ El snapshot es lo único que se dicen entre sí la skill de relevamiento (Python
 | Validador Python (`contrato_tablero`) | `python/` |
 | Datos sintéticos (conjunto `chico` versionado) | `ejemplos/sinteticos/` |
 | Generador de datos sintéticos | `../herramientas/generador_sintetico/` |
+| Reglas académicas: esquema, plantillas de Prog I a IV y vectores | `reglas/` (ver `reglas/README.md`) |
 
 ## Qué es un snapshot
 

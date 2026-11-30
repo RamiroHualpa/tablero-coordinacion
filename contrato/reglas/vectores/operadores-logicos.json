@@ -1,0 +1,239 @@
+{
+  "descripcion": "todas, alguna, al_menos, no y condicion (con referencia hacia adelante) sobre tres actividades numéricas con mínimo 60 sobre 100.",
+  "catalogo": [
+    {
+      "clave": "a",
+      "tipo": "tp",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "b",
+      "tipo": "tp",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "c",
+      "tipo": "tp",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    }
+  ],
+  "reglas": {
+    "version": 1,
+    "condiciones": [
+      {
+        "id": "ref",
+        "nombre": "Referencia a todas",
+        "si": {
+          "condicion": "c_todas"
+        }
+      },
+      {
+        "id": "c_todas",
+        "nombre": "a y b",
+        "si": {
+          "todas": [
+            {
+              "aprobada": "a"
+            },
+            {
+              "aprobada": "b"
+            }
+          ]
+        }
+      },
+      {
+        "id": "c_alguna",
+        "nombre": "a o b",
+        "si": {
+          "alguna": [
+            {
+              "aprobada": "a"
+            },
+            {
+              "aprobada": "b"
+            }
+          ]
+        }
+      },
+      {
+        "id": "dos_de_tres",
+        "nombre": "Dos de tres",
+        "si": {
+          "al_menos": [
+            2,
+            [
+              {
+                "aprobada": "a"
+              },
+              {
+                "aprobada": "b"
+              },
+              {
+                "aprobada": "c"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "id": "c_no",
+        "nombre": "No a",
+        "si": {
+          "no": {
+            "aprobada": "a"
+          }
+        }
+      },
+      {
+        "id": "anidada",
+        "nombre": "a y (b o c)",
+        "si": {
+          "todas": [
+            {
+              "aprobada": "a"
+            },
+            {
+              "alguna": [
+                {
+                  "aprobada": "b"
+                },
+                {
+                  "aprobada": "c"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "casos": [
+    {
+      "nombre": "Los tres aprobados",
+      "resultados": {
+        "a": 60,
+        "b": 70,
+        "c": 80
+      },
+      "esperado": {
+        "condiciones": {
+          "ref": true,
+          "c_todas": true,
+          "c_alguna": true,
+          "dos_de_tres": true,
+          "c_no": false,
+          "anidada": true
+        },
+        "texto": {
+          "ref": "Cumple",
+          "c_no": "Se cumple «a aprobada» y no debía cumplirse"
+        },
+        "faltan": {
+          "c_no": [
+            {
+              "clave": "a",
+              "motivo": "condicion_no_cumplida"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Sin ningún resultado",
+      "resultados": {},
+      "esperado": {
+        "condiciones": {
+          "ref": false,
+          "c_todas": false,
+          "c_alguna": false,
+          "dos_de_tres": false,
+          "c_no": true,
+          "anidada": false
+        },
+        "texto": {
+          "ref": "Le falta: a (sin entrega), b (sin entrega)",
+          "c_todas": "Le falta: a (sin entrega), b (sin entrega)",
+          "c_alguna": "Le falta al menos una de: a (sin entrega), b (sin entrega)",
+          "dos_de_tres": "Le faltan 2 de: a (sin entrega), b (sin entrega), c (sin entrega)",
+          "anidada": "Le falta: a (sin entrega), b (sin entrega), c (sin entrega)"
+        },
+        "faltan": {
+          "ref": [
+            {
+              "clave": "a",
+              "motivo": "sin_entrega"
+            },
+            {
+              "clave": "b",
+              "motivo": "sin_entrega"
+            }
+          ],
+          "c_no": []
+        }
+      }
+    },
+    {
+      "nombre": "Solo a aprobada",
+      "resultados": {
+        "a": 90
+      },
+      "esperado": {
+        "condiciones": {
+          "ref": false,
+          "c_todas": false,
+          "c_alguna": true,
+          "dos_de_tres": false,
+          "c_no": false,
+          "anidada": false
+        },
+        "texto": {
+          "c_todas": "Le falta: b (sin entrega)",
+          "dos_de_tres": "Le faltan 1 de: b (sin entrega), c (sin entrega)",
+          "anidada": "Le falta: b (sin entrega), c (sin entrega)"
+        }
+      }
+    },
+    {
+      "nombre": "Solo b y c aprobadas",
+      "resultados": {
+        "b": 60,
+        "c": 100
+      },
+      "esperado": {
+        "condiciones": {
+          "ref": false,
+          "c_todas": false,
+          "c_alguna": true,
+          "dos_de_tres": true,
+          "c_no": true,
+          "anidada": false
+        },
+        "texto": {
+          "anidada": "Le falta: a (sin entrega)"
+        }
+      }
+    },
+    {
+      "nombre": "a y c aprobadas, b desaprobada: dos de tres se cumple",
+      "resultados": {
+        "a": 60,
+        "b": 10,
+        "c": 60
+      },
+      "esperado": {
+        "condiciones": {
+          "c_todas": false,
+          "c_alguna": true,
+          "dos_de_tres": true,
+          "anidada": true
+        },
+        "texto": {
+          "c_todas": "Le falta: b (nota insuficiente)"
+        }
+      }
+    }
+  ]
+}

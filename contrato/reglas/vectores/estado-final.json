@@ -1,0 +1,243 @@
+{
+  "descripcion": "Primer par que se cumple, comodín y ausencia de coincidencia.",
+  "catalogo": [
+    {
+      "clave": "a",
+      "tipo": "tp",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "b",
+      "tipo": "tp",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    }
+  ],
+  "casos": [
+    {
+      "nombre": "Gana el primer par que se cumple aunque se cumplan varios",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "promocion",
+            "nombre": "Promoción",
+            "si": {
+              "todas": [
+                {
+                  "aprobada": "a"
+                },
+                {
+                  "aprobada": "b"
+                }
+              ]
+            }
+          },
+          {
+            "id": "regular",
+            "nombre": "Regular",
+            "si": {
+              "aprobada": "a"
+            }
+          }
+        ],
+        "estado_final": [
+          [
+            "promocion",
+            "Promocionado"
+          ],
+          [
+            "regular",
+            "Regular"
+          ],
+          [
+            "*",
+            "Libre"
+          ]
+        ]
+      },
+      "resultados": {
+        "a": 70,
+        "b": 70
+      },
+      "esperado": {
+        "estado_final": "Promocionado"
+      }
+    },
+    {
+      "nombre": "Cae al segundo par",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "promocion",
+            "nombre": "Promoción",
+            "si": {
+              "todas": [
+                {
+                  "aprobada": "a"
+                },
+                {
+                  "aprobada": "b"
+                }
+              ]
+            }
+          },
+          {
+            "id": "regular",
+            "nombre": "Regular",
+            "si": {
+              "aprobada": "a"
+            }
+          }
+        ],
+        "estado_final": [
+          [
+            "promocion",
+            "Promocionado"
+          ],
+          [
+            "regular",
+            "Regular"
+          ],
+          [
+            "*",
+            "Libre"
+          ]
+        ]
+      },
+      "resultados": {
+        "a": 70
+      },
+      "esperado": {
+        "estado_final": "Regular"
+      }
+    },
+    {
+      "nombre": "Cae al comodín",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "promocion",
+            "nombre": "Promoción",
+            "si": {
+              "todas": [
+                {
+                  "aprobada": "a"
+                },
+                {
+                  "aprobada": "b"
+                }
+              ]
+            }
+          },
+          {
+            "id": "regular",
+            "nombre": "Regular",
+            "si": {
+              "aprobada": "a"
+            }
+          }
+        ],
+        "estado_final": [
+          [
+            "promocion",
+            "Promocionado"
+          ],
+          [
+            "regular",
+            "Regular"
+          ],
+          [
+            "*",
+            "Libre"
+          ]
+        ]
+      },
+      "resultados": {},
+      "esperado": {
+        "estado_final": "Libre"
+      }
+    },
+    {
+      "nombre": "Sin coincidencia ni comodín el estado es nulo",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "promocion",
+            "nombre": "Promoción",
+            "si": {
+              "todas": [
+                {
+                  "aprobada": "a"
+                },
+                {
+                  "aprobada": "b"
+                }
+              ]
+            }
+          },
+          {
+            "id": "regular",
+            "nombre": "Regular",
+            "si": {
+              "aprobada": "a"
+            }
+          }
+        ],
+        "estado_final": [
+          [
+            "promocion",
+            "Promocionado"
+          ],
+          [
+            "regular",
+            "Regular"
+          ]
+        ]
+      },
+      "resultados": {},
+      "esperado": {
+        "estado_final": null
+      }
+    },
+    {
+      "nombre": "Sin estado_final en las reglas el estado es nulo",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "promocion",
+            "nombre": "Promoción",
+            "si": {
+              "todas": [
+                {
+                  "aprobada": "a"
+                },
+                {
+                  "aprobada": "b"
+                }
+              ]
+            }
+          },
+          {
+            "id": "regular",
+            "nombre": "Regular",
+            "si": {
+              "aprobada": "a"
+            }
+          }
+        ]
+      },
+      "resultados": {
+        "a": 70
+      },
+      "esperado": {
+        "estado_final": null
+      }
+    }
+  ]
+}
