@@ -40,7 +40,7 @@
 ## 7. Conformidad y rendimiento
 
 - [x] 7.1 Escribir la prueba que ingesta todos los ejemplos válidos del contrato y comprueba hechos esperados, y la que ingesta todos los inválidos y comprueba que ninguno produce `ERROR_INTERNO` ni excepción de PostgreSQL.
-- [ ] 7.2 Escribir las pruebas de rendimiento (25 × 30 en menos de 2 s; 500 × 100 en menos de 10 s en PGlite) y registrar los tiempos en la salida de la prueba; verificar en la CI.
+- [x] 7.2 Escribir las pruebas de rendimiento (25 × 30 en menos de 2 s; 500 × 100 en menos de 10 s en PGlite) y registrar los tiempos en la salida de la prueba; verificar en la CI. (CI de GitHub en 1faf82a: 25 × 30 en 0,35 s, 250 × 100 por la RPC en 1,9 s; los tres casos en 11,4 s.)
   - _Sin marcar: las pruebas de tiempo pasan en el arnés local (25×30 en ~0,3 s, 250×100 por la RPC en ~2 s y 500×100 en ~4 s, con holgura frente a los 2 s y 10 s del objetivo), pero «verificar en la CI» solo se puede hacer cuando el repositorio corra el flujo en GitHub Actions._
 - [x] 7.3 Verificar el todo o nada con un documento de dos comisiones donde la segunda es obsoleta.
 
