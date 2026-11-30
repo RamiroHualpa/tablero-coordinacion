@@ -29,8 +29,9 @@ jobs:
           cache-dependency-path: |
             skill/pyproject.toml
             herramientas/pyproject.toml
+            contrato/python/pyproject.toml
       - name: Instalar proyectos con dependencias de desarrollo
-        run: python -m pip install -e "skill[dev]" -e "herramientas[dev]"
+        run: python -m pip install -e "contrato/python[dev]" -e "skill[dev]" -e "herramientas[dev]"
       - name: ruff, mypy y pytest en cada proyecto
         run: python herramientas/verificar.py
 
@@ -47,6 +48,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Tipos generados al día (el esquema no cambió sin regenerar)
+        run: |
+          npm run generar -w contrato
+          git diff --exit-code -- contrato/src
 
   guardia-datos:
     runs-on: ubuntu-latest

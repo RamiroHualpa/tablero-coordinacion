@@ -1,0 +1,41 @@
+{
+  "contrato": "seguimiento.snapshot",
+  "version": "1.0.0",
+  "generado": {
+    "en": "2026-11-20T10:00:05-03:00",
+    "herramienta": "ejemplos-contrato 1.0.0",
+    "modo": "tutor",
+    "hash": "930eb98e722490738082e85566353c190f1b71dc77ad574449f69d98e8086869"
+  },
+  "fecha_corte": "2026-11-20T10:00:00-03:00",
+  "campus": {
+    "alias": "sede-a",
+    "url": "https://campus-a.example.edu"
+  },
+  "dictado": {
+    "moodle_course_id": 9001,
+    "nombre_curso": "Programación I (ejemplo)",
+    "materia_codigo": "PROG1",
+    "periodo": "2026-2C"
+  },
+  "actividades": [
+    {
+      "cmid": 90001,
+      "modulo": "assign",
+      "titulo": "TP 1: Variables",
+      "seccion": "Unidad 1",
+      "vence": "2026-09-01T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    }
+  ],
+  "comisiones": [
+    {
+      "moodle_group_id": 9101,
+      "nombre": "Comisión ejemplo 1",
+      "docentes": [],
+      "alumnos": []
+    }
+  ]
+}

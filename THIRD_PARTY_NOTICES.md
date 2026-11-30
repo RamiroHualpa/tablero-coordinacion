@@ -30,3 +30,16 @@ Cada change completa esta tabla al agregar una dependencia directa. Las versione
 | mypy | pip | MIT | Tipos de Python |
 | pytest | pip | MIT | Pruebas de Python |
 | hatchling | pip | MIT | Empaquetado de Python |
+| jsonschema | pip | MIT | Validación del esquema del contrato en Python (`contrato_tablero`) |
+| ajv | npm | MIT | Validación del esquema del contrato en TypeScript (`@tablero/contrato`) |
+| json-schema-to-typescript | npm | MIT | Generación de los tipos TypeScript del contrato (solo desarrollo) |
+
+### Licencias de las dependencias del contrato
+
+Las tres dependencias que suma el change `contrato-de-datos` se distribuyen con la licencia MIT:
+
+- **jsonschema** — Copyright (c) 2013 Julian Berman. <https://github.com/python-jsonschema/jsonschema>
+- **ajv** — Copyright (c) 2015-2017 Evgeny Poberezkin. <https://github.com/ajv-validator/ajv>
+- **json-schema-to-typescript** — Copyright 2022 Boris Cherny. <https://github.com/bcherny/json-schema-to-typescript>
+
+Texto de la licencia MIT (el mismo de cada uno de los tres proyectos, con su titular): permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: the above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. The Software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement.

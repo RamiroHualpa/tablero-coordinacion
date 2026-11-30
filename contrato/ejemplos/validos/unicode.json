@@ -1,0 +1,178 @@
+{
+  "contrato": "seguimiento.snapshot",
+  "version": "1.0.0",
+  "generado": {
+    "en": "2026-11-20T10:00:05-03:00",
+    "herramienta": "ejemplos-contrato 1.0.0",
+    "modo": "tutor",
+    "hash": "d3abe9d5fcec2148f4188af57c554d43e243db503f25ca46431fd6b168ebd5af"
+  },
+  "fecha_corte": "2026-11-20T10:00:00-03:00",
+  "campus": {
+    "alias": "sede-a",
+    "url": "https://campus-a.example.edu"
+  },
+  "dictado": {
+    "moodle_course_id": 9001,
+    "nombre_curso": "Programación I (ejemplo)",
+    "materia_codigo": "PROG1",
+    "periodo": "2026-2C"
+  },
+  "actividades": [
+    {
+      "cmid": 90001,
+      "modulo": "assign",
+      "titulo": "Introducción: ¿qué es un algoritmo? 😀",
+      "seccion": "Unidad 1 – Conceptos básicos",
+      "vence": "2026-09-01T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 90002,
+      "modulo": "assign",
+      "titulo": "Práctica de texto\ncon salto de línea y\ttabulación",
+      "seccion": null,
+      "vence": "2026-09-01T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    }
+  ],
+  "comisiones": [
+    {
+      "moodle_group_id": 9101,
+      "nombre": "Comisión «ñandú» 😀",
+      "docentes": [
+        {
+          "moodle_user_id": 900001,
+          "nombre": "Docente Ficticia, Ángela",
+          "rol": "tutor"
+        }
+      ],
+      "alumnos": [
+        {
+          "moodle_user_id": 900101,
+          "apellido": "Ñandú-Müller",
+          "nombres": "José María Ñoño",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-19T21:10:00-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-20T08:00:00-03:00",
+          "resultados": [
+            {
+              "cmid": 90001,
+              "entrega": "entregada",
+              "entregada_en": "2026-08-30T20:00:00-03:00",
+              "correccion": "corregida",
+              "nota": 80,
+              "nota_texto": "80,00 ✓",
+              "calificada_en": "2026-09-03T10:00:00-03:00"
+            },
+            {
+              "cmid": 90002,
+              "entrega": "entregada",
+              "entregada_en": "2026-08-30T20:00:00-03:00",
+              "correccion": "corregida",
+              "nota": 80,
+              "nota_texto": "80,00",
+              "calificada_en": "2026-09-03T10:00:00-03:00"
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 900102,
+          "apellido": "Çelik",
+          "nombres": "Ángel Üne",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-19T21:10:00-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-20T08:00:00-03:00",
+          "resultados": [
+            {
+              "cmid": 90001,
+              "entrega": "entregada",
+              "entregada_en": "2026-08-30T20:00:00-03:00",
+              "correccion": "corregida",
+              "nota": 80,
+              "nota_texto": "80,00",
+              "calificada_en": "2026-09-03T10:00:00-03:00"
+            },
+            {
+              "cmid": 90002,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 900103,
+          "apellido": "山田",
+          "nombres": "花子",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-19T21:10:00-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-20T08:00:00-03:00",
+          "resultados": [
+            {
+              "cmid": 90001,
+              "entrega": "entregada",
+              "entregada_en": "2026-08-30T20:00:00-03:00",
+              "correccion": "corregida",
+              "nota": 80,
+              "nota_texto": "80,00",
+              "calificada_en": "2026-09-03T10:00:00-03:00"
+            },
+            {
+              "cmid": 90002,
+              "entrega": "entregada",
+              "entregada_en": "2026-08-30T20:00:00-03:00",
+              "correccion": "corregida",
+              "nota": 80,
+              "nota_texto": "80,00",
+              "calificada_en": "2026-09-03T10:00:00-03:00"
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 900104,
+          "apellido": "O'Brien \"Ejemplo\"",
+          "nombres": "Ana \\ Barra",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-19T21:10:00-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-20T08:00:00-03:00",
+          "resultados": [
+            {
+              "cmid": 90001,
+              "entrega": "entregada",
+              "entregada_en": "2026-08-30T20:00:00-03:00",
+              "correccion": "corregida",
+              "nota": 80,
+              "nota_texto": "80,00",
+              "calificada_en": "2026-09-03T10:00:00-03:00"
+            },
+            {
+              "cmid": 90002,
+              "entrega": "entregada",
+              "entregada_en": "2026-08-30T20:00:00-03:00",
+              "correccion": "corregida",
+              "nota": 80,
+              "nota_texto": "80,00",
+              "calificada_en": "2026-09-03T10:00:00-03:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

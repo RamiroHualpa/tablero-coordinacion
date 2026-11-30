@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "contrato-tablero"
+version = "0.1.0"
+description = "Validador y hash canónico del contrato de datos seguimiento.snapshot (Python)"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.26,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hatchling==1.33.0",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contrato_tablero"]
+dev-mode-dirs = ["src"]
+
+# El esquema vive una sola vez, en contrato/schema/. La rueda lleva una copia generada al construir.
+[tool.hatch.build.targets.wheel.force-include]
+"../schema" = "contrato_tablero/_esquemas"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+python_version = "3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+module = ["jsonschema", "jsonschema.*"]
+ignore_missing_imports = true

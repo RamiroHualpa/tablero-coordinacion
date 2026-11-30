@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "herramientas-tablero"
 version = "0.1.0"
-description = "Herramientas del repositorio: guardia de datos personales (y, más adelante, generador sintético)"
+description = "Herramientas del repositorio: guardia de datos personales y datos sintéticos del contrato"
 license = "MIT"
 requires-python = ">=3.11"
 dependencies = []
@@ -21,7 +21,7 @@ dev = [
 guardia-datos = "guardia_datos.cli:principal"
 
 [tool.hatch.build.targets.wheel]
-packages = ["guardia_datos"]
+packages = ["guardia_datos", "generador_sintetico"]
 
 [tool.ruff]
 line-length = 100
@@ -31,9 +31,13 @@ src = ["."]
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
 
+[tool.ruff.lint.per-file-ignores]
+# Tabla de casos del corpus: una línea por caso es más legible que partir cada descripción.
+"generador_sintetico/construir_ejemplos.py" = ["E501"]
+
 [tool.mypy]
 strict = true
-files = ["guardia_datos", "tests", "verificar.py"]
+files = ["guardia_datos", "generador_sintetico", "tests", "verificar.py"]
 python_version = "3.11"
 
 [tool.pytest.ini_options]

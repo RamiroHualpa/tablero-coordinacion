@@ -9,13 +9,13 @@ Dos piezas:
 
 El documento rector es [`docs/arquitectura.md`](docs/arquitectura.md). Los cambios se desarrollan con OpenSpec en [`openspec/`](openspec/).
 
-> Estado: change 1 (`base-del-proyecto`). Hay armazones, herramientas de calidad, CI y la guardia de datos personales; todavía no hay lógica de negocio.
+> Estado: changes 1 (`base-del-proyecto`) y 2 (`contrato-de-datos`, en curso). Hay armazones, herramientas de calidad, CI, la guardia de datos personales y el contrato `seguimiento.snapshot` con sus validadores en Python y TypeScript (ver [`contrato/README.md`](contrato/README.md)); todavía no hay lógica de negocio.
 
 ## Carpetas
 
 ```
 tablero-coordinacion/
-├─ contrato/            JSON Schema del snapshot, ejemplos sintéticos, vectores de reglas  (@tablero/contrato)
+├─ contrato/            JSON Schema del snapshot, ejemplos, vectores, validadores TS y Python (@tablero/contrato, contrato_tablero)
 ├─ skill/               paquete Python `relevamiento` + SKILL.md + pruebas
 ├─ supabase/            migraciones SQL, funciones, seed sintético, pruebas con PGlite     (@tablero/supabase)
 ├─ app/                 tablero React                                                      (@tablero/app)
@@ -55,7 +55,7 @@ Desde la raíz del repositorio, con un entorno virtual propio:
 
 ```bash
 python -m venv .venv
-.venv/Scripts/python -m pip install -e "skill[dev]" -e "herramientas[dev]"   # en Linux o macOS: .venv/bin/python
+.venv/Scripts/python -m pip install -e "contrato/python[dev]" -e "skill[dev]" -e "herramientas[dev]"   # en Linux o macOS: .venv/bin/python
 .venv/Scripts/python herramientas/verificar.py
 ```
 

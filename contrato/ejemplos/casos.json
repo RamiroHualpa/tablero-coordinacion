@@ -1,0 +1,609 @@
+{
+  "version": 1,
+  "casos": [
+    {
+      "archivo": "invalidos/acceso_incoherente_nunca_con_fecha.json",
+      "descripcion": "nunca con fecha de último acceso.",
+      "valido": false,
+      "codigos": [
+        "ACCESO_INCOHERENTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/acceso_incoherente_registrado_sin_fecha.json",
+      "descripcion": "registrado sin fecha de último acceso.",
+      "valido": false,
+      "codigos": [
+        "ACCESO_INCOHERENTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/acceso_incoherente_sin_dato_con_fecha.json",
+      "descripcion": "sin_dato con fecha de último acceso.",
+      "valido": false,
+      "codigos": [
+        "ACCESO_INCOHERENTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/actividad_duplicada.json",
+      "descripcion": "Una actividad repite el cmid de otra.",
+      "valido": false,
+      "codigos": [
+        "ACTIVIDAD_DUPLICADA"
+      ],
+      "rutas": [
+        "/actividades/3"
+      ]
+    },
+    {
+      "archivo": "invalidos/alumno_duplicado.json",
+      "descripcion": "Un alumno figura dos veces en la misma comisión.",
+      "valido": false,
+      "codigos": [
+        "ALUMNO_DUPLICADO"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/5"
+      ]
+    },
+    {
+      "archivo": "invalidos/comision_duplicada.json",
+      "descripcion": "Dos comisiones comparten moodle_group_id.",
+      "valido": false,
+      "codigos": [
+        "COMISION_DUPLICADA"
+      ],
+      "rutas": [
+        "/comisiones/1"
+      ]
+    },
+    {
+      "archivo": "invalidos/docente_duplicado.json",
+      "descripcion": "Un docente figura dos veces en la misma comisión.",
+      "valido": false,
+      "codigos": [
+        "DOCENTE_DUPLICADO"
+      ],
+      "rutas": [
+        "/comisiones/0/docentes/2"
+      ]
+    },
+    {
+      "archivo": "invalidos/escala_incoherente.json",
+      "descripcion": "nota_max 4 con una escala de tres valores.",
+      "valido": false,
+      "codigos": [
+        "ESCALA_INCOHERENTE"
+      ],
+      "rutas": [
+        "/actividades/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_acceso_fuera_de_enumeracion.json",
+      "descripcion": "acceso_campus vale desconocido.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/acceso_campus"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_acceso_omitido.json",
+      "descripcion": "Un alumno omite acceso_materia.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_alias_invalido.json",
+      "descripcion": "campus.alias con mayúsculas y espacio.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/campus/alias"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_condicion_derivada.json",
+      "descripcion": "Un alumno trae una condición derivada (en_riesgo).",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_contrato_equivocado.json",
+      "descripcion": "El campo contrato vale otro nombre.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/contrato"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_email_en_alumno.json",
+      "descripcion": "Un alumno trae la propiedad email (dato personal prohibido).",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_extension_no_objeto.json",
+      "descripcion": "Una clave de extensiones tiene valor numérico.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/extensiones/fuente_x"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_fecha_sin_zona.json",
+      "descripcion": "fecha_corte sin zona horaria.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/fecha_corte"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_hash_mal_formado.json",
+      "descripcion": "generado.hash de 63 caracteres.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/generado/hash"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_modo_desconocido.json",
+      "descripcion": "generado.modo fuera de la enumeración.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/generado/modo"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_modulo_fuera_de_enumeracion.json",
+      "descripcion": "modulo scorm no pertenece a la enumeración.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/actividades/0/modulo"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_propiedad_desconocida.json",
+      "descripcion": "Propiedad adicional en la raíz.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        ""
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_propiedad_omitida.json",
+      "descripcion": "Un resultado omite nota_texto en lugar de enviarla nula.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/esquema_sin_comisiones.json",
+      "descripcion": "La lista de comisiones está vacía.",
+      "valido": false,
+      "codigos": [
+        "ESQUEMA"
+      ],
+      "rutas": [
+        "/comisiones"
+      ]
+    },
+    {
+      "archivo": "invalidos/extensiones_demasiado_grandes.json",
+      "descripcion": "Un bloque de extensiones de unos 270 KB.",
+      "valido": false,
+      "codigos": [
+        "EXTENSIONES_DEMASIADO_GRANDES"
+      ],
+      "rutas": [
+        ""
+      ]
+    },
+    {
+      "archivo": "invalidos/fecha_invalida_hora_25.json",
+      "descripcion": "Hora 25.",
+      "valido": false,
+      "codigos": [
+        "FECHA_INVALIDA"
+      ],
+      "rutas": [
+        "/actividades/0/vence"
+      ]
+    },
+    {
+      "archivo": "invalidos/fecha_invalida_mes_inexistente.json",
+      "descripcion": "31 de febrero.",
+      "valido": false,
+      "codigos": [
+        "FECHA_INVALIDA"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/0/entregada_en"
+      ]
+    },
+    {
+      "archivo": "invalidos/fecha_posterior_al_corte_acceso.json",
+      "descripcion": "Último acceso posterior al corte.",
+      "valido": false,
+      "codigos": [
+        "FECHA_POSTERIOR_AL_CORTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/ultimo_acceso_materia"
+      ]
+    },
+    {
+      "archivo": "invalidos/fecha_posterior_al_corte_entrega.json",
+      "descripcion": "Entrega un día posterior al corte.",
+      "valido": false,
+      "codigos": [
+        "FECHA_POSTERIOR_AL_CORTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/0/entregada_en"
+      ]
+    },
+    {
+      "archivo": "invalidos/fecha_posterior_al_corte_generacion.json",
+      "descripcion": "El corte es un día posterior a la generación.",
+      "valido": false,
+      "codigos": [
+        "FECHA_POSTERIOR_AL_CORTE"
+      ],
+      "rutas": [
+        "/fecha_corte"
+      ]
+    },
+    {
+      "archivo": "invalidos/hash_no_coincide.json",
+      "descripcion": "Se cambió una nota después de calcular el hash.",
+      "valido": false,
+      "codigos": [
+        "HASH_NO_COINCIDE"
+      ],
+      "rutas": [
+        "/generado/hash"
+      ]
+    },
+    {
+      "archivo": "invalidos/json_invalido.json",
+      "descripcion": "Texto truncado que no es JSON.",
+      "valido": false,
+      "codigos": [
+        "JSON_INVALIDO"
+      ],
+      "rutas": [
+        ""
+      ]
+    },
+    {
+      "archivo": "invalidos/matriz_incompleta.json",
+      "descripcion": "Un alumno no tiene el resultado de la última actividad.",
+      "valido": false,
+      "codigos": [
+        "MATRIZ_INCOMPLETA"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/nota_fuera_de_rango_escala.json",
+      "descripcion": "Posición 4 en una escala de tres valores.",
+      "valido": false,
+      "codigos": [
+        "NOTA_FUERA_DE_RANGO"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/0/nota"
+      ]
+    },
+    {
+      "archivo": "invalidos/nota_fuera_de_rango_maxima.json",
+      "descripcion": "Nota 120 en una actividad de máximo 100.",
+      "valido": false,
+      "codigos": [
+        "NOTA_FUERA_DE_RANGO"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/0/nota"
+      ]
+    },
+    {
+      "archivo": "invalidos/nota_fuera_de_rango_negativa.json",
+      "descripcion": "Nota negativa.",
+      "valido": false,
+      "codigos": [
+        "NOTA_FUERA_DE_RANGO"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/0/nota"
+      ]
+    },
+    {
+      "archivo": "invalidos/numero_no_soportado_decimales.json",
+      "descripcion": "Nota con cinco decimales.",
+      "valido": false,
+      "codigos": [
+        "NUMERO_NO_SOPORTADO"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/0/nota"
+      ]
+    },
+    {
+      "archivo": "invalidos/numero_no_soportado_en_extensiones.json",
+      "descripcion": "Número mayor que 10^9 dentro de extensiones.",
+      "valido": false,
+      "codigos": [
+        "NUMERO_NO_SOPORTADO"
+      ],
+      "rutas": [
+        "/extensiones/fuente_x/total"
+      ]
+    },
+    {
+      "archivo": "invalidos/resultado_actividad_inexistente.json",
+      "descripcion": "Un resultado referencia un cmid ausente de actividades.",
+      "valido": false,
+      "codigos": [
+        "RESULTADO_ACTIVIDAD_INEXISTENTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/3"
+      ]
+    },
+    {
+      "archivo": "invalidos/resultado_duplicado.json",
+      "descripcion": "Un alumno tiene dos resultados para la misma actividad.",
+      "valido": false,
+      "codigos": [
+        "RESULTADO_DUPLICADO"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/3"
+      ]
+    },
+    {
+      "archivo": "invalidos/resultado_incoherente_corregida_sin_nota.json",
+      "descripcion": "Corregida sin nota.",
+      "valido": false,
+      "codigos": [
+        "RESULTADO_INCOHERENTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/resultado_incoherente_no_aplica_con_correccion.json",
+      "descripcion": "Entrega no_aplica con corrección pendiente.",
+      "valido": false,
+      "codigos": [
+        "RESULTADO_INCOHERENTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/2"
+      ]
+    },
+    {
+      "archivo": "invalidos/resultado_incoherente_nota_sin_correccion.json",
+      "descripcion": "Corrección pendiente con nota.",
+      "valido": false,
+      "codigos": [
+        "RESULTADO_INCOHERENTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/resultados/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/resultado_incoherente_sin_entrega_con_fecha.json",
+      "descripcion": "Sin entrega pero con fecha de entrega.",
+      "valido": false,
+      "codigos": [
+        "RESULTADO_INCOHERENTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/2/resultados/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/resultado_incoherente_texto_sin_nota.json",
+      "descripcion": "nota_texto sin nota.",
+      "valido": false,
+      "codigos": [
+        "RESULTADO_INCOHERENTE"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/1/resultados/0"
+      ]
+    },
+    {
+      "archivo": "invalidos/texto_no_normalizado_acento_combinante.json",
+      "descripcion": "Apellido con la e y el acento combinante en lugar de é.",
+      "valido": false,
+      "codigos": [
+        "TEXTO_NO_NORMALIZADO"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/apellido"
+      ]
+    },
+    {
+      "archivo": "invalidos/texto_no_normalizado_caracter_de_control.json",
+      "descripcion": "Nombre con un carácter de control (campana).",
+      "valido": false,
+      "codigos": [
+        "TEXTO_NO_NORMALIZADO"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/nombres"
+      ]
+    },
+    {
+      "archivo": "invalidos/texto_no_normalizado_sustituto_suelto.json",
+      "descripcion": "Nombre con un sustituto Unicode suelto.",
+      "valido": false,
+      "codigos": [
+        "TEXTO_NO_NORMALIZADO"
+      ],
+      "rutas": [
+        "/comisiones/0/alumnos/0/nombres"
+      ]
+    },
+    {
+      "archivo": "invalidos/version_no_soportada_malformada.json",
+      "descripcion": "Versión sin parche.",
+      "valido": false,
+      "codigos": [
+        "VERSION_NO_SOPORTADA"
+      ],
+      "rutas": [
+        "/version"
+      ]
+    },
+    {
+      "archivo": "invalidos/version_no_soportada_mayor.json",
+      "descripcion": "Versión mayor 2 en un receptor que solo conoce la 1.",
+      "valido": false,
+      "codigos": [
+        "VERSION_NO_SOPORTADA"
+      ],
+      "rutas": [
+        "/version"
+      ]
+    },
+    {
+      "archivo": "invalidos/version_no_soportada_menor_nueva.json",
+      "descripcion": "Menor 1.1.0 posterior a la máxima conocida (1.0.x).",
+      "valido": false,
+      "codigos": [
+        "VERSION_NO_SOPORTADA"
+      ],
+      "rutas": [
+        "/version"
+      ]
+    },
+    {
+      "id": "snapshot_demasiado_grande",
+      "construccion": {
+        "tipo": "volumen",
+        "alumnos": 1500,
+        "actividades": 100
+      },
+      "descripcion": "Una comisión de 1500 alumnos por 100 actividades: el JSON canónico supera 5 MiB. No se versiona; cada prueba lo arma en memoria con la misma receta.",
+      "valido": false,
+      "codigos": [
+        "SNAPSHOT_DEMASIADO_GRANDE"
+      ],
+      "rutas": [
+        ""
+      ]
+    },
+    {
+      "archivo": "validos/completo.json",
+      "descripcion": "Cinco alumnos con entregas, borradores, sin entrega, no aplica y los tres estados de acceso.",
+      "valido": true,
+      "codigos": [],
+      "rutas": []
+    },
+    {
+      "archivo": "validos/con_extensiones.json",
+      "descripcion": "Bloques de extensiones en la raíz y en un alumno.",
+      "valido": true,
+      "codigos": [],
+      "rutas": []
+    },
+    {
+      "archivo": "validos/escala_no_numerica.json",
+      "descripcion": "Una actividad con escala no numérica: la nota es la posición del valor.",
+      "valido": true,
+      "codigos": [],
+      "rutas": []
+    },
+    {
+      "archivo": "validos/fechas_limite.json",
+      "descripcion": "Zonas horarias distintas, fracciones de segundo, 29 de febrero y tolerancia de 300 s.",
+      "valido": true,
+      "codigos": [],
+      "rutas": []
+    },
+    {
+      "archivo": "validos/minimo.json",
+      "descripcion": "Un dictado con una actividad y una comisión sin alumnos.",
+      "valido": true,
+      "codigos": [],
+      "rutas": []
+    },
+    {
+      "archivo": "validos/unicode.json",
+      "descripcion": "Tildes, eñes, ideogramas, símbolos fuera del plano básico, comillas, barra invertida, saltos de línea.",
+      "valido": true,
+      "codigos": [],
+      "rutas": []
+    },
+    {
+      "archivo": "validos/varias_comisiones.json",
+      "descripcion": "Tres comisiones en modo materia; un alumno cursa en dos comisiones.",
+      "valido": true,
+      "codigos": [],
+      "rutas": []
+    }
+  ]
+}

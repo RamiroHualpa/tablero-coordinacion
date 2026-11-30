@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "codigos": [
+    {
+      "codigo": "VERSION_NO_SOPORTADA",
+      "fase": "version",
+      "descripcion": "La versión declarada está mal formada, es de una mayor que el receptor no soporta o tiene una menor superior a la máxima que conoce."
+    },
+    {
+      "codigo": "JSON_INVALIDO",
+      "fase": "entrada",
+      "descripcion": "El texto recibido no es JSON válido (o contiene NaN o Infinity)."
+    },
+    {
+      "codigo": "ESQUEMA",
+      "fase": "esquema",
+      "descripcion": "El documento incumple el JSON Schema de su versión mayor (propiedad faltante, adicional, de otro tipo o fuera de patrón o límite)."
+    },
+    {
+      "codigo": "ACTIVIDAD_DUPLICADA",
+      "fase": "coherencia",
+      "descripcion": "Dos actividades comparten cmid."
+    },
+    {
+      "codigo": "COMISION_DUPLICADA",
+      "fase": "coherencia",
+      "descripcion": "Dos comisiones comparten moodle_group_id."
+    },
+    {
+      "codigo": "ALUMNO_DUPLICADO",
+      "fase": "coherencia",
+      "descripcion": "Dos alumnos de una misma comisión comparten moodle_user_id."
+    },
+    {
+      "codigo": "DOCENTE_DUPLICADO",
+      "fase": "coherencia",
+      "descripcion": "Dos docentes de una misma comisión comparten moodle_user_id."
+    },
+    {
+      "codigo": "RESULTADO_DUPLICADO",
+      "fase": "coherencia",
+      "descripcion": "Un alumno tiene dos resultados para la misma actividad."
+    },
+    {
+      "codigo": "RESULTADO_ACTIVIDAD_INEXISTENTE",
+      "fase": "coherencia",
+      "descripcion": "Un resultado referencia un cmid que no está en actividades."
+    },
+    {
+      "codigo": "MATRIZ_INCOMPLETA",
+      "fase": "coherencia",
+      "descripcion": "Un alumno no tiene resultado para alguna de las actividades."
+    },
+    {
+      "codigo": "RESULTADO_INCOHERENTE",
+      "fase": "coherencia",
+      "descripcion": "Las propiedades de un resultado se contradicen (por ejemplo, nota sin corrección o fecha de entrega sin entrega)."
+    },
+    {
+      "codigo": "NOTA_FUERA_DE_RANGO",
+      "fase": "coherencia",
+      "descripcion": "Una nota es negativa, supera el máximo de la actividad o, en una escala, no es una posición válida."
+    },
+    {
+      "codigo": "ESCALA_INCOHERENTE",
+      "fase": "coherencia",
+      "descripcion": "Una actividad con escala declara un nota_max distinto de la cantidad de valores de la escala."
+    },
+    {
+      "codigo": "FECHA_INVALIDA",
+      "fase": "coherencia",
+      "descripcion": "Una fecha tiene el formato correcto pero no existe en el calendario."
+    },
+    {
+      "codigo": "FECHA_POSTERIOR_AL_CORTE",
+      "fase": "coherencia",
+      "descripcion": "Una entrega, calificación o acceso es posterior a la fecha de corte, o la fecha de corte es posterior a la generación, por más de 300 segundos."
+    },
+    {
+      "codigo": "ACCESO_INCOHERENTE",
+      "fase": "coherencia",
+      "descripcion": "El estado de acceso y la fecha del último acceso se contradicen: la fecha solo existe con estado registrado."
+    },
+    {
+      "codigo": "NUMERO_NO_SOPORTADO",
+      "fase": "coherencia",
+      "descripcion": "Un número tiene valor absoluto mayor que 1 000 000 000 o más de 4 decimales."
+    },
+    {
+      "codigo": "TEXTO_NO_NORMALIZADO",
+      "fase": "coherencia",
+      "descripcion": "Un texto o una clave no está en forma NFC, contiene caracteres de control o sustitutos Unicode sueltos."
+    },
+    {
+      "codigo": "HASH_NO_COINCIDE",
+      "fase": "coherencia",
+      "descripcion": "generado.hash difiere del hash canónico recalculado del documento."
+    },
+    {
+      "codigo": "SNAPSHOT_DEMASIADO_GRANDE",
+      "fase": "coherencia",
+      "descripcion": "El JSON canónico del documento supera 5 MiB."
+    },
+    {
+      "codigo": "EXTENSIONES_DEMASIADO_GRANDES",
+      "fase": "coherencia",
+      "descripcion": "El JSON canónico de todos los bloques extensiones supera 256 KiB."
+    }
+  ]
+}

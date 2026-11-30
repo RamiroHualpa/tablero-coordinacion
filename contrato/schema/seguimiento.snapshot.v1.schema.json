@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tablero-coordinacion:seguimiento.snapshot:1",
+  "title": "SeguimientoSnapshot",
+  "description": "Snapshot de seguimiento de una o más comisiones de un dictado (contrato seguimiento.snapshot, versión mayor 1). Solo hechos: nunca condiciones derivadas ni datos de contacto.",
+  "x-version-esquema": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contrato",
+    "version",
+    "generado",
+    "fecha_corte",
+    "campus",
+    "dictado",
+    "actividades",
+    "comisiones"
+  ],
+  "properties": {
+    "contrato": { "const": "seguimiento.snapshot" },
+    "version": {
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "generado": { "$ref": "#/$defs/generado" },
+    "fecha_corte": { "$ref": "#/$defs/fecha_hora" },
+    "campus": { "$ref": "#/$defs/campus" },
+    "dictado": { "$ref": "#/$defs/dictado" },
+    "actividades": {
+      "type": "array",
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/actividad" }
+    },
+    "comisiones": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/comision" }
+    },
+    "extensiones": { "$ref": "#/$defs/extensiones" }
+  },
+  "$defs": {
+    "fecha_hora": {
+      "description": "Fecha y hora ISO 8601 con zona (Z o ±hh:mm). La existencia real de la fecha la revisa la fase de coherencia (FECHA_INVALIDA).",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "fecha_hora_o_nulo": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "extensiones": {
+      "description": "Espacio libre para fuentes futuras. Cada clave nombra una fuente y su valor es un objeto de contenido libre. El receptor v1 lo ignora; entra en el hash.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]{1,31}$" },
+      "additionalProperties": { "type": "object" }
+    },
+    "generado": {
+      "title": "Generado",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "herramienta", "modo", "hash"],
+      "properties": {
+        "en": { "$ref": "#/$defs/fecha_hora" },
+        "herramienta": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "modo": { "enum": ["tutor", "materia", "coordinacion"] },
+        "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "campus": {
+      "title": "Campus",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alias", "url"],
+      "properties": {
+        "alias": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,31}$" },
+        "url": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[!-~]*)?$"
+        }
+      }
+    },
+    "dictado": {
+      "title": "Dictado",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["moodle_course_id", "nombre_curso", "materia_codigo", "periodo"],
+      "properties": {
+        "moodle_course_id": { "type": "integer", "minimum": 1 },
+        "nombre_curso": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "materia_codigo": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,15}$" },
+        "periodo": { "type": "string", "pattern": "^[0-9]{4}-[0-9A-Z]{1,4}$" },
+        "carrera_codigo": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,15}$" }
+      }
+    },
+    "escala": {
+      "title": "Escala",
+      "description": "Escala no numérica de calificación. Los valores van de peor a mejor y la nota de un resultado es la posición (desde 1) del valor elegido.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["nombre", "valores"],
+      "properties": {
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "valores": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 100,
+          "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+        }
+      }
+    },
+    "actividad": {
+      "title": "Actividad",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cmid", "modulo", "titulo", "seccion", "vence", "nota_max", "escala", "visible"],
+      "properties": {
+        "cmid": { "type": "integer", "minimum": 1 },
+        "modulo": { "enum": ["assign", "quiz", "forum", "lesson", "workshop", "otro"] },
+        "titulo": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "seccion": { "type": ["string", "null"], "maxLength": 200 },
+        "vence": { "$ref": "#/$defs/fecha_hora_o_nulo" },
+        "nota_max": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "escala": { "$ref": "#/$defs/escala" },
+        "visible": { "type": "boolean" }
+      }
+    },
+    "docente": {
+      "title": "Docente",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["moodle_user_id", "nombre", "rol"],
+      "properties": {
+        "moodle_user_id": { "type": "integer", "minimum": 1 },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rol": { "enum": ["tutor", "profesor", "coordinador", "otro"] }
+      }
+    },
+    "resultado": {
+      "title": "Resultado",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cmid",
+        "entrega",
+        "entregada_en",
+        "correccion",
+        "nota",
+        "nota_texto",
+        "calificada_en"
+      ],
+      "properties": {
+        "cmid": { "type": "integer", "minimum": 1 },
+        "entrega": { "enum": ["entregada", "borrador", "sin_entrega", "no_aplica"] },
+        "entregada_en": { "$ref": "#/$defs/fecha_hora_o_nulo" },
+        "correccion": { "enum": ["corregida", "pendiente", "no_aplica"] },
+        "nota": { "type": ["number", "null"] },
+        "nota_texto": { "type": ["string", "null"], "maxLength": 100 },
+        "calificada_en": { "$ref": "#/$defs/fecha_hora_o_nulo" }
+      }
+    },
+    "alumno": {
+      "title": "Alumno",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "moodle_user_id",
+        "apellido",
+        "nombres",
+        "activo_en_moodle",
+        "acceso_materia",
+        "ultimo_acceso_materia",
+        "acceso_campus",
+        "ultimo_acceso_campus",
+        "resultados"
+      ],
+      "properties": {
+        "moodle_user_id": { "type": "integer", "minimum": 1 },
+        "apellido": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nombres": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "activo_en_moodle": { "type": "boolean" },
+        "acceso_materia": { "enum": ["registrado", "nunca", "sin_dato"] },
+        "ultimo_acceso_materia": { "$ref": "#/$defs/fecha_hora_o_nulo" },
+        "acceso_campus": { "enum": ["registrado", "nunca", "sin_dato"] },
+        "ultimo_acceso_campus": { "$ref": "#/$defs/fecha_hora_o_nulo" },
+        "resultados": {
+          "type": "array",
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/resultado" }
+        },
+        "extensiones": { "$ref": "#/$defs/extensiones" }
+      }
+    },
+    "comision": {
+      "title": "Comision",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["moodle_group_id", "nombre", "docentes", "alumnos"],
+      "properties": {
+        "moodle_group_id": { "type": "integer", "minimum": 1 },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "docentes": {
+          "type": "array",
+          "maxItems": 50,
+          "items": { "$ref": "#/$defs/docente" }
+        },
+        "alumnos": {
+          "type": "array",
+          "maxItems": 1500,
+          "items": { "$ref": "#/$defs/alumno" }
+        }
+      }
+    }
+  }
+}

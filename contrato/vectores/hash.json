@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "descripcion": "Vectores compartidos por contrato_tablero (Python) y @tablero/contrato (TypeScript). canonizacion: la entrada, su forma canónica RFC 8785 y el SHA-256 de esa forma. documentos: la forma canónica y el hash se calculan sin la propiedad raíz generado. Las formas canónicas están escritas a mano, no generadas por ninguna de las dos implementaciones.",
+  "canonizacion": [
+    {
+      "nombre": "objeto_vacio",
+      "entrada": {},
+      "canonica": "{}",
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "nombre": "listas_vacias",
+      "entrada": {"a":[],"b":{}},
+      "canonica": "{\"a\":[],\"b\":{}}",
+      "hash": "9959f7ea5ff37e0cf81634a894845a335eb6e26fbad0877944e9bc009b4f0644"
+    },
+    {
+      "nombre": "orden_ascii_mayusculas_antes",
+      "entrada": {"b":1,"a":2,"B":3},
+      "canonica": "{\"B\":3,\"a\":2,\"b\":1}",
+      "hash": "dc90221191d2b22a8989ea4861ef4e166dbadb94b59c1275c1a5bf361475ce17"
+    },
+    {
+      "nombre": "tildes_orden_utf16",
+      "entrada": {"ñ":"é","título":"Programación"},
+      "canonica": "{\"título\":\"Programación\",\"ñ\":\"é\"}",
+      "hash": "e8119d2b2240272f7810c55a92cbc0bbe6a0d9c7ce3618510adcea41005d4ac6"
+    },
+    {
+      "nombre": "plano_no_basico_orden",
+      "entrada": {"\uffff":1,"\ud83d\ude00":2},
+      "canonica": "{\"😀\":2,\"￿\":1}",
+      "hash": "48c5d098713870a7b88be7fc0ffc0a79e912d20f80ea8a4a5604426f49add103"
+    },
+    {
+      "nombre": "plano_no_basico_valor",
+      "entrada": ["\ud83d\ude00","日本語","ñandú"],
+      "canonica": "[\"😀\",\"日本語\",\"ñandú\"]",
+      "hash": "d251929f58e56ffd80f924615a17eacde1513a372ded220fb46e9384496970b3"
+    },
+    {
+      "nombre": "numeros_del_contrato",
+      "entrada": [80.0,0.5,-0,0.0001,-0.0,1.5,100,12345.6789,1000000000,-1000000000,0],
+      "canonica": "[80,0.5,0,0.0001,0,1.5,100,12345.6789,1000000000,-1000000000,0]",
+      "hash": "59c04fa128f070302f506e5d142273baecd291f7952b39495966db52fe173e83"
+    },
+    {
+      "nombre": "numeros_extremos",
+      "entrada": [1e21,1e-7,0.000001,123456789012345680000,1.5e300,9007199254740993,1E2,5e-324],
+      "canonica": "[1e+21,1e-7,0.000001,123456789012345680000,1.5e+300,9007199254740992,100,5e-324]",
+      "hash": "10b180039c0de0d956ba3efc5271d2b5eca19c7e2648e372151e233c0598aa94"
+    },
+    {
+      "nombre": "escapes_basicos",
+      "entrada": ["a\"b\\c","tab\there","nl\nx"],
+      "canonica": "[\"a\\\"b\\\\c\",\"tab\\there\",\"nl\\nx\"]",
+      "hash": "3e865a55655f55a8b482ab1ec1494613f0ea8a0ca1b43f96d6cc3c3d4dc1f995"
+    },
+    {
+      "nombre": "escapes_control",
+      "entrada": ["\b\f\r","\u0001\u001f\u000b","\u007f","\/","\u2028<>&"],
+      "canonica": "[\"\\b\\f\\r\",\"\\u0001\\u001f\\u000b\",\"\",\"/\",\" <>&\"]",
+      "hash": "a03b3480c60338f95ee6e99d594154f33902208145b78f819f0979a4f1fe98cc"
+    },
+    {
+      "nombre": "anidacion_profunda",
+      "entrada": {"a":{"b":{"c":{"d":{"e":[1,[2,[3,[]]]]}}}}},
+      "canonica": "{\"a\":{\"b\":{\"c\":{\"d\":{\"e\":[1,[2,[3,[]]]]}}}}}",
+      "hash": "2a18998579fb7949ac60eb3ba4e8beaa3460cb0245a3ad0965e7ce719f5fdb52"
+    },
+    {
+      "nombre": "valores_simples",
+      "entrada": {"x":null,"t":true,"f":false,"s":""},
+      "canonica": "{\"f\":false,\"s\":\"\",\"t\":true,\"x\":null}",
+      "hash": "8ac15bcad0b718ae8520bdbef26122d83eb61e14833de3bd4fa7794f80dfcc49"
+    },
+    {
+      "nombre": "espacios_ignorados",
+      "entrada": {
+  "b" : [ 1 , 2 ] ,
+  "a" : "x y"
+},
+      "canonica": "{\"a\":\"x y\",\"b\":[1,2]}",
+      "hash": "3645f1556f06ff05be17f5c75a973ad2272eec11d7f51b3c61c9bce89f8d42d8"
+    },
+    {
+      "nombre": "claves_con_escapes",
+      "entrada": {"a\"b":1,"a\\b":2,"a\nb":3},
+      "canonica": "{\"a\\nb\":3,\"a\\\"b\":1,\"a\\\\b\":2}",
+      "hash": "430eae322cde748993384e89a5fa265bbce01db9f6007e322a270f5b648550a0"
+    }
+  ],
+  "documentos": [
+    {
+      "nombre": "sin_generado",
+      "entrada": {"version":"1.0.0","a":1},
+      "canonica": "{\"a\":1,\"version\":\"1.0.0\"}",
+      "hash": "2eaad54e21e4195f6081fa4f5d7893a06334b2fd04ffa95a10bcf5c2bfa7c7c3"
+    },
+    {
+      "nombre": "con_generado_uno",
+      "entrada": {"version":"1.0.0","a":1,"generado":{"en":"2026-11-20T10:00:05-03:00","herramienta":"x","modo":"tutor","hash":"0000000000000000000000000000000000000000000000000000000000000000"}},
+      "canonica": "{\"a\":1,\"version\":\"1.0.0\"}",
+      "hash": "2eaad54e21e4195f6081fa4f5d7893a06334b2fd04ffa95a10bcf5c2bfa7c7c3"
+    },
+    {
+      "nombre": "con_generado_otro",
+      "entrada": {"generado":{"en":"2030-01-01T00:00:00Z","herramienta":"otra","modo":"materia","hash":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"},"a":1.0,"version":"1.0.0"},
+      "canonica": "{\"a\":1,\"version\":\"1.0.0\"}",
+      "hash": "2eaad54e21e4195f6081fa4f5d7893a06334b2fd04ffa95a10bcf5c2bfa7c7c3"
+    },
+    {
+      "nombre": "extensiones_cuentan",
+      "entrada": {"version":"1.0.0","a":1,"extensiones":{"fuente_x":{"k":[1,2]}}},
+      "canonica": "{\"a\":1,\"extensiones\":{\"fuente_x\":{\"k\":[1,2]}},\"version\":\"1.0.0\"}",
+      "hash": "bb079fd1543dcc1c56f0650f815673ac5981a4e3112a822348fce8dbe0906d59"
+    },
+    {
+      "nombre": "otra_nota",
+      "entrada": {"version":"1.0.0","a":2},
+      "canonica": "{\"a\":2,\"version\":\"1.0.0\"}",
+      "hash": "7a74e2d821a62e8d64641efcdab5964c217f52bba5a743e4f4d911c587ccf800"
+    }
+  ]
+}
