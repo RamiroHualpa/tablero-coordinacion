@@ -163,7 +163,7 @@ describe('dictado', () => {
     await conRol('coordinacionCarrera', async (c) => {
       expect(
         await c.afectadas(
-          `UPDATE public.dictado SET reglas = '{"version": 1}', umbrales = '{"riesgo": 7}', estado = 'cerrado' WHERE id = $1`,
+          `UPDATE public.dictado SET reglas = '{"version": 1}', umbrales = '{"riesgo_racha": 7}', estado = 'cerrado' WHERE id = $1`,
           [dictadoA],
         ),
       ).toBe(1);
@@ -307,6 +307,8 @@ describe('hechos escritos solo por funciones definidoras', () => {
     'snapshot',
     'docente_comision',
     'indicador_comision',
+    'indicador_dictado',
+    'indicador_carrera',
   ];
 
   it.each(TABLAS_DE_HECHOS)('%s: ningún rol del tablero, ni admin, inserta, actualiza o borra', async (tabla) => {

@@ -48,10 +48,24 @@ const PRIVILEGIOS_ESPERADOS: Record<string, { tabla: string[]; columnaInsert: bo
   resultado_historial: { tabla: ['SELECT'], columnaInsert: false, columnaUpdate: false },
   estado_alumno: { tabla: ['SELECT'], columnaInsert: false, columnaUpdate: false },
   indicador_comision: { tabla: ['SELECT'], columnaInsert: false, columnaUpdate: false },
+  indicador_dictado: { tabla: ['SELECT'], columnaInsert: false, columnaUpdate: false },
+  indicador_carrera: { tabla: ['SELECT'], columnaInsert: false, columnaUpdate: false },
   alerta: { tabla: ['SELECT'], columnaInsert: false, columnaUpdate: false },
   bitacora: { tabla: ['SELECT'], columnaInsert: true, columnaUpdate: false },
   vista_guardada: { tabla: ['DELETE', 'SELECT'], columnaInsert: true, columnaUpdate: true },
 };
+
+const FUNCIONES_DE_ALCANCE = [
+  'id_usuario', 'perfil_activo', 'rol_usuario', 'es_admin', 'tiene_capacidad', 'carreras_alcanzadas',
+  'dictados_alcanzados', 'comisiones_alcanzadas', 'dictados_visibles', 'carreras_visibles', 'alumnos_visibles',
+  'tiene_alcance', 'perfiles_del_alcance', 'usuarios_sin_perfil',
+];
+
+/** Funciones de `public` que el change 7 abre a `authenticated`. */
+const FUNCIONES_DEL_CHANGE_7 = [
+  'umbrales_por_defecto', 'validar_umbrales', 'umbrales_efectivos', 'recalcular_dictado', 'gestionar_alerta',
+  'gestionar_alertas',
+];
 
 describe('toda tabla de public tiene RLS', () => {
   it('no hay tablas con relrowsecurity falso', async () => {
@@ -236,11 +250,59 @@ describe('privilegios de authenticated por tabla', () => {
             AND has_function_privilege('authenticated', p.oid, 'EXECUTE')`,
       ),
     );
-    // 14 funciones de alcance (change 3) y la RPC `ingestar_snapshot` (change 4).
-    expect(filas).toHaveLength(15);
+    // 14 funciones de alcance (change 3), la RPC `ingestar_snapshot` (change 4) y las seis del change 7:
+    // umbrales_por_defecto, validar_umbrales, umbrales_efectivos, recalcular_dictado, gestionar_alerta y
+    // gestionar_alertas (ver FUNCIONES_DEL_CHANGE_7).
+    expect(filas.map((f) => f.proname).sort()).toEqual([...FUNCIONES_DE_ALCANCE, 'ingestar_snapshot', ...FUNCIONES_DEL_CHANGE_7].sort());
     for (const fila of filas) {
       expect(fila.definer, fila.proname).toBe(true);
-      expect(fila.config, fila.proname).toContain('search_path=public, pg_temp');
+      expect(fila.config?.some((c) => /^search_path=public, (calculo, )?pg_temp$/.test(c)), fila.proname).toBe(true);
     }
+  });
+});
+
+describe('funciones del change 7 (indicadores y alertas)', () => {
+  it('las dos tablas nuevas y las seis funciones públicas figuran en la auditoría', async () => {
+    const tablas = await comoDueno(db, tablasPublicas);
+    expect(tablas).toEqual(expect.arrayContaining(['indicador_dictado', 'indicador_carrera']));
+    expect(Object.keys(MATRIZ_DE_LECTURA)).toEqual(expect.arrayContaining(['indicador_dictado', 'indicador_carrera']));
+    expect(Object.keys(PRIVILEGIOS_ESPERADOS)).toEqual(expect.arrayContaining(['indicador_dictado', 'indicador_carrera']));
+    const existentes = await comoDueno(db, (c) =>
+      c.query<{ proname: string }>(
+        `SELECT proname FROM pg_proc WHERE pronamespace = 'public'::regnamespace AND proname = ANY ($1::text[]) ORDER BY proname`,
+        [FUNCIONES_DEL_CHANGE_7],
+      ),
+    );
+    expect(existentes.map((f) => f.proname)).toEqual([...FUNCIONES_DEL_CHANGE_7].sort());
+  });
+
+  it('toda función security definer de public y de calculo fija su search_path', async () => {
+    const sin = await comoDueno(db, (c) =>
+      c.query<{ esquema: string; proname: string }>(
+        `SELECT n.nspname AS esquema, p.proname
+           FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+          WHERE n.nspname IN ('public', 'calculo') AND p.prosecdef
+            AND NOT EXISTS (SELECT 1 FROM unnest(coalesce(p.proconfig, '{}')) cfg WHERE cfg LIKE 'search_path=%')`,
+      ),
+    );
+    expect(sin).toEqual([]);
+  });
+
+  it('anon y PUBLIC no ejecutan ninguna función de public ni de calculo; authenticated, solo las previstas', async () => {
+    await comoDueno(db, async (c) => {
+      const abiertas = await c.query<{ esquema: string; proname: string }>(
+        `SELECT n.nspname AS esquema, p.proname
+           FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+          WHERE n.nspname IN ('public', 'calculo')
+            AND (has_function_privilege('anon', p.oid, 'EXECUTE')
+                 OR EXISTS (SELECT 1 FROM aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a WHERE a.grantee = 0))`,
+      );
+      // El disparador común (tocar_actualizado_en) y las auxiliares de pruebas de otros changes no cuentan.
+      expect(abiertas).toEqual([]);
+      const deCalculo = await c.query<{ proname: string }>(
+        `SELECT p.proname FROM pg_proc p WHERE p.pronamespace = 'calculo'::regnamespace AND has_function_privilege('authenticated', p.oid, 'EXECUTE')`,
+      );
+      expect(deCalculo).toEqual([]);
+    });
   });
 });

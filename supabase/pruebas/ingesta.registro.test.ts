@@ -271,6 +271,13 @@ describe('último snapshot aplicado por comisión', () => {
 // ---------------------------------------------------------------------------------------------
 // Enganche con el cálculo de indicadores (change 7). Funciones falsas con las firmas del change 7.
 
+/** Quita las funciones reales del cálculo para probar el enganche con falsas o sin ellas. */
+async function quitarFuncionesDelCalculo(c: Cliente): Promise<void> {
+  await c.exec(`
+    DROP FUNCTION IF EXISTS public.recalcular_indicadores(uuid, timestamptz);
+    DROP FUNCTION IF EXISTS public.evaluar_frescura(timestamptz);`);
+}
+
 const TABLA_REGISTRO = `
   CREATE TABLE public.zz_registro (id serial PRIMARY KEY, funcion text NOT NULL, comision uuid, estado_alumno integer);
 `;
@@ -278,6 +285,9 @@ const TABLA_REGISTRO = `
 function instalarFalsas(opciones: { falla?: 'recalcular' | 'frescura' | 'recalcular_tras_escribir' | null; sinFrescura?: boolean } = {}): (c: Cliente) => Promise<void> {
   return async (c) => {
     await c.exec(TABLA_REGISTRO);
+    // Las funciones reales del change 7 existen en la base: se reemplazan (dentro de la transacción de la
+    // prueba, que se revierte) por falsas que registran la llamada o fallan a pedido.
+    await quitarFuncionesDelCalculo(c);
     const falla = opciones.falla ?? null;
     await c.exec(`
       CREATE FUNCTION public.recalcular_indicadores(p_comision uuid, p_ahora timestamptz DEFAULT now())
@@ -313,6 +323,16 @@ describe('enganche de indicadores', () => {
       const r = await ingestar(c, completo);
       expect(r).toMatchObject({ ok: true, avisos: [] });
       expect(r.snapshots?.[0]?.resumen.avisos).toEqual([]);
+    }, quitarFuncionesDelCalculo);
+  });
+
+  it('con las funciones reales del change 7 la carga se aplica sin avisos y deja la fila de indicadores', async () => {
+    await ejecutar(completo, { alcance: 'comision' }, async (c) => {
+      const r = await ingestar(c, completo);
+      expect(r).toMatchObject({ ok: true, avisos: [] });
+      expect(r.snapshots?.[0]?.resumen.avisos).toEqual([]);
+      await c.cambiarA('dueno');
+      expect(await c.cuenta('public.indicador_comision')).toBe(1);
     });
   });
 

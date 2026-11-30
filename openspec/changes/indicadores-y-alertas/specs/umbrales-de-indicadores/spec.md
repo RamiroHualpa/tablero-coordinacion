@@ -20,8 +20,8 @@ La base SHALL ofrecer `umbrales_por_defecto()` (inmutable) que devuelve exactame
 `umbrales_efectivos(p_dictado uuid)` SHALL devolver los valores por defecto sobrescritos clave por clave con `dictado.umbrales`. Una clave ausente en el dictado MUST conservar su valor por defecto y el cálculo MUST usar siempre `umbrales_efectivos`, nunca leer `dictado.umbrales` directamente.
 
 #### Scenario: Sobrescribir un solo umbral
-- **WHEN** `dictado.umbrales` es `{"desercion_aviso": 0.2}`
-- **THEN** `desercion_aviso` es 0,2 y todas las demás claves valen lo mismo que por defecto
+- **WHEN** `dictado.umbrales` es `{"desercion_aviso": 0.12}`
+- **THEN** `desercion_aviso` es 0,12 y todas las demás claves valen lo mismo que por defecto
 
 ### Requirement: Validación de los umbrales
 `validar_umbrales(jsonb)` SHALL devolver la lista de problemas y `dictado.umbrales` SHALL quedar protegido por una restricción CHECK que exige lista vacía. Son problemas: clave desconocida, valor que no es número (o lista de textos para `tipos_cadencia`), número negativo, `desercion_aviso` mayor que `desercion_critica` (y lo mismo en frescura y corrección) y `entrega_baja_critica_pct` mayor que `entrega_baja_pct`.
@@ -42,5 +42,5 @@ La base SHALL exponer a usuarios autenticados la función `recalcular_dictado(p_
 - **THEN** la función falla por falta de capacidad y no modifica nada
 
 #### Scenario: Coordinación cambia un umbral
-- **WHEN** coordinación de carrera guarda `desercion_aviso: 0.2` y llama a `recalcular_dictado`
+- **WHEN** coordinación de carrera guarda `desercion_aviso: 0.2` y `desercion_critica: 0.3` y llama a `recalcular_dictado`
 - **THEN** una comisión con 12 % de deserción pierde su alerta de aviso al recalcular

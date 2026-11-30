@@ -5,7 +5,7 @@
  *
  * Conjunto de datos (todo ficticio): carrera TUP con 4 materias, 8 dictados (2 sedes), 19 comisiones
  * y 38 docentes del catálogo sintético; carrera ajena OTR con 1 dictado, 1 comisión y 1 docente;
- * hechos solo en PROG3 de la sede A, comisiones 1 (A) y 2 (B); 5 alertas; 3 notas de bitácora y 3
+ * hechos solo en PROG3 de la sede A, comisiones 1 (A) y 2 (B); un agregado de dictado, dos de carrera (una ajena), 5 alertas; 3 notas de bitácora y 3
  * vistas guardadas (una compartida).
  */
 
@@ -66,6 +66,8 @@ export const MATRIZ_DE_LECTURA: Record<string, Fila> = {
   resultado_historial: [1, 1, 1, 1, 1, 0, 0, 0, 0],
   estado_alumno: [6, 6, 6, 3, 6, 0, 0, 0, 0],
   indicador_comision: [2, 2, 2, 1, 2, 0, 0, 0, 0],
+  indicador_dictado: [1, 1, 1, 0, 1, 0, 0, 0, 0],
+  indicador_carrera: [2, 1, 0, 0, 1, 0, 0, 0, 1],
   alerta: [5, 4, 3, 1, 4, 0, 0, 0, 1],
   bitacora: [3, 3, 2, 1, 3, 0, 0, 0, 0],
   vista_guardada: [1, 2, 1, 2, 1, 1, 0, 0, 1],

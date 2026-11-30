@@ -77,7 +77,7 @@ describe('rol anónimo sin acceso', () => {
     });
   });
 
-  it('authenticated tampoco ejecuta nada de public salvo las funciones de alcance y la RPC de ingesta', async () => {
+  it('authenticated tampoco ejecuta nada de public salvo las funciones de alcance, la RPC de ingesta y las del change 7', async () => {
     await como(db, usuarioDe('admin'), async (c) => {
       const ejecutables = await c.query<{ proname: string }>(
         `SELECT p.proname FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
@@ -92,14 +92,20 @@ describe('rol anónimo sin acceso', () => {
         'dictados_alcanzados',
         'dictados_visibles',
         'es_admin',
+        'gestionar_alerta',
+        'gestionar_alertas',
         'id_usuario',
         'ingestar_snapshot',
         'perfil_activo',
         'perfiles_del_alcance',
+        'recalcular_dictado',
         'rol_usuario',
         'tiene_alcance',
         'tiene_capacidad',
+        'umbrales_efectivos',
+        'umbrales_por_defecto',
         'usuarios_sin_perfil',
+        'validar_umbrales',
       ]);
     });
   });
@@ -202,16 +208,16 @@ describe('lectura del catálogo por contexto', () => {
     await conRol(
       'tutor',
       async (c) => {
-        const filas = await c.query<{ id: string; reglas: { version: number }; umbrales: { riesgo: number } }>(
+        const filas = await c.query<{ id: string; reglas: { version: number }; umbrales: { riesgo_racha: number } }>(
           'SELECT id::text, reglas, umbrales FROM public.dictado',
         );
         expect(filas).toHaveLength(1);
         expect(filas[0]?.id).toBe(dictado);
         expect(filas[0]?.reglas.version).toBe(1);
-        expect(filas[0]?.umbrales.riesgo).toBe(7);
+        expect(filas[0]?.umbrales.riesgo_racha).toBe(7);
       },
       async (c) => {
-        await c.query(`UPDATE public.dictado SET reglas = '{"version": 1}', umbrales = '{"riesgo": 7}' WHERE id = $1`, [dictado]);
+        await c.query(`UPDATE public.dictado SET reglas = '{"version": 1}', umbrales = '{"riesgo_racha": 7}' WHERE id = $1`, [dictado]);
       },
     );
   });

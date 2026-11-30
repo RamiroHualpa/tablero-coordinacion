@@ -27,6 +27,8 @@ export const CANTIDADES_HECHOS = {
 /** Cantidades de filas que deja `cargarGestionMinima`. */
 export const CANTIDADES_GESTION = {
   indicador_comision: 2,
+  indicador_dictado: 1,
+  indicador_carrera: 2,
   alerta: 5,
   bitacora: 3,
   vista_guardada: 3,
@@ -141,6 +143,19 @@ export async function cargarGestionMinima(db: Cliente): Promise<void> {
          (id, comision_id, fecha, snapshot_id, matriculados, activos, en_riesgo, inactivos, bajas, tasa_desercion)
        VALUES ($1, $2, '2026-11-20', $3, 3, 2, 1, 0, 0, 0)`,
       [uuidDeterminista(`indicador/${comision}`), comision, uuidDeterminista(`snapshot/${comision}`)],
+    );
+  }
+
+  await db.query(
+    `INSERT INTO public.indicador_dictado (id, dictado_id, fecha, matriculados, activos, en_riesgo, inactivos, bajas, comisiones_con_datos, comisiones_totales)
+     VALUES ($1, $2, '2026-11-20', 6, 4, 2, 0, 0, 2, 2)`,
+    [uuidDeterminista(`indicador-dictado/${dictado}`), dictado],
+  );
+  for (const carrera of [carreraTup, ids.carrera(CARRERA_AJENA.codigo)]) {
+    await db.query(
+      `INSERT INTO public.indicador_carrera (id, carrera_id, fecha, matriculados, activos, en_riesgo, inactivos, bajas, comisiones_con_datos, comisiones_totales)
+       VALUES ($1, $2, '2026-11-20', 6, 4, 2, 0, 0, 2, 2)`,
+      [uuidDeterminista(`indicador-carrera/${carrera}`), carrera],
     );
   }
 

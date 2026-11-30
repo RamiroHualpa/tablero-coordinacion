@@ -30,6 +30,13 @@ const TUTOR = ids.usuario('tutor.a1c1@example.edu');
 beforeAll(async () => {
   db = await crearBaseConCatalogo();
   limpia = await crearBase();
+  // Estas pruebas miden lo que escribe la ingesta por sí sola: se quita el cálculo del change 7 (que
+  // completa clasificación y días sin abrir). La ingesta con el cálculo real se prueba en indicadores.integracion.test.ts.
+  for (const base of [db, limpia]) {
+    await base.exec(`
+      DROP FUNCTION public.recalcular_indicadores(uuid, timestamptz);
+      DROP FUNCTION public.evaluar_frescura(timestamptz);`);
+  }
   serie = FECHAS.map((f) => leerEjemplo(`sinteticos/serie/${f}/sede-a-prog1-c1.json`));
 }, 120_000);
 
@@ -441,7 +448,9 @@ describe('estado_alumno', () => {
         `SELECT column_name FROM information_schema.columns
           WHERE table_schema = 'public'
             AND table_name IN ('alumno', 'inscripcion', 'resultado', 'resultado_historial', 'estado_alumno', 'snapshot', 'actividad', 'comision', 'docente_comision')
-            AND column_name ~ '(habilitad|regular|promocion|riesgo|desercion)'`,
+            AND column_name ~ '(habilitad|regular|promocion|riesgo|desercion)'
+            -- Banderas que completa el cálculo de indicadores (change 7), nunca la ingesta (ver arriba).
+            AND column_name NOT IN ('es_en_riesgo')`,
       );
       expect(columnas).toEqual([]);
     });

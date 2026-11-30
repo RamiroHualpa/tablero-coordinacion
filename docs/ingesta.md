@@ -235,7 +235,7 @@ PGlite tiene una sola conexión: la simultaneidad real de dos sesiones, el `stat
 
 ## Enganche con el cálculo de indicadores
 
-Al terminar de escribir una comisión aplicada (nunca en un duplicado ni en un rechazo) la función invoca, si existen, `public.recalcular_indicadores(p_comision uuid, p_ahora timestamptz DEFAULT now())` y después `public.evaluar_frescura(p_ahora timestamptz DEFAULT now())`, cada una en su propio sub-bloque. Si alguna falla, la carga queda aplicada y se agrega un aviso `INDICADORES_NO_ACTUALIZADOS` con el SQLSTATE (nunca el mensaje) en `snapshot.resumen.avisos` y en la respuesta. Mientras el change 7 no esté instalado no pasa nada y no hay aviso. Las funciones de recálculo pueden asumir que el último snapshot aplicado de la comisión y sus filas de `estado_alumno` ya existen y deben ser idempotentes.
+Al terminar de escribir una comisión aplicada (nunca en un duplicado ni en un rechazo) la función invoca, si existen, `public.recalcular_indicadores(p_comision uuid, p_ahora timestamptz DEFAULT now())` y después `public.evaluar_frescura(p_ahora timestamptz DEFAULT now())`, cada una en su propio sub-bloque. Si alguna falla, la carga queda aplicada y se agrega un aviso `INDICADORES_NO_ACTUALIZADOS` con el SQLSTATE (nunca el mensaje) en `snapshot.resumen.avisos` y en la respuesta. Con el change 7 instalado son las funciones reales (ver [`indicadores.md`](indicadores.md)); sin ellas no pasa nada y no hay aviso. Las funciones de recálculo pueden asumir que el último snapshot aplicado de la comisión y sus filas de `estado_alumno` ya existen y deben ser idempotentes.
 
 ## Migraciones
 

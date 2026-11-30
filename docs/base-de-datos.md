@@ -24,7 +24,9 @@ En `supabase/migrations/`, con el prefijo `20261201` de este change. Se aplican 
 | `20261201000600_funciones_de_alcance.sql` | las 14 funciones de alcance |
 | `20261201000700_rls_y_permisos.sql` | RLS, políticas, `GRANT` y permisos de columna |
 
-El change 4 (`20261202`) agrega la RPC `ingestar_snapshot` y sus funciones internas: ver [`ingesta.md`](ingesta.md). `ingestar_snapshot` es la única función con `EXECUTE` para `authenticated` fuera de las 14 de alcance.
+El change 4 (`20261202`) agrega la RPC `ingestar_snapshot` y sus funciones internas: ver [`ingesta.md`](ingesta.md). `ingestar_snapshot` es la única función con `EXECUTE` para `authenticated` fuera de las 14 de alcance y las seis del change 7.
+
+El change 7 (`20261203`) agrega los umbrales, el esquema interno `calculo`, el cálculo de indicadores y alertas y la gestión de alertas: ver [`indicadores.md`](indicadores.md). Agrega `indicador_dictado` e `indicador_carrera` (lectura por alcance de dictado y de carrera; nadie escribe por la API), columnas a `estado_alumno`, `indicador_comision` y `alerta`, una restricción CHECK en `dictado.umbrales` y seis funciones para `authenticated`: `umbrales_por_defecto`, `validar_umbrales`, `umbrales_efectivos`, `recalcular_dictado`, `gestionar_alerta` y `gestionar_alertas`.
 
 Prefijos reservados para el resto: change 4 `20261202`, change 7 `20261203`, changes 9 a 12 `20261209` a `20261212`, change 13 `20261213`.
 
@@ -97,6 +99,8 @@ Un perfil ausente o inactivo no tiene rol, capacidades ni conjuntos de alcance.
 | `actividad` | dictados visibles | `UPDATE` solo `clave`, `tipo`, `obligatoria`, `aprobacion_min`, `aprobacion_etiquetas`, `incluida`, `clasificada`; sin `INSERT` ni `DELETE` |
 | `alumno` | alumnos visibles | ninguna |
 | `inscripcion`, `resultado`, `resultado_historial`, `estado_alumno`, `indicador_comision` | comisiones alcanzadas | ninguna |
+| `indicador_dictado` | dictados alcanzados (un tutor no los ve) | ninguna |
+| `indicador_carrera` | carreras alcanzadas | ninguna |
 | `snapshot` | comisiones alcanzadas, y las cargas propias con perfil activo | ninguna |
 | `alerta` | `tiene_alcance(ambito, ambito_id)` | **ninguna** (funciones definidoras) |
 | `bitacora` | `tiene_alcance(ambito, ambito_id)` | solo `INSERT` con `gestion_escribir`, alcance y `autor_id = id_usuario()`; sin `UPDATE` ni `DELETE` |
