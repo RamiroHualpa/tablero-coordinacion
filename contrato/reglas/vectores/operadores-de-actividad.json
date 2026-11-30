@@ -1,0 +1,509 @@
+{
+  "descripcion": "aprobada, entregada, desaprobada, nota_min y cantidad_aprobadas: límites inclusivos, escala por texto, borrador, pendiente y sin resultado.",
+  "catalogo": [
+    {
+      "clave": "esc",
+      "tipo": "otro",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "Aprobado"
+      ]
+    },
+    {
+      "clave": "num",
+      "tipo": "otro",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "p10",
+      "tipo": "parcial",
+      "nota_max": 10,
+      "aprobacion_min": 6
+    },
+    {
+      "clave": "tpi",
+      "tipo": "tpi",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "quiz",
+      "tipo": "cuestionario",
+      "nota_max": 100,
+      "aprobacion_min": null
+    },
+    {
+      "clave": "tp1",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp2",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp3",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp4",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp5",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp6",
+      "tipo": "tp",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    }
+  ],
+  "reglas": {
+    "version": 1,
+    "condiciones": [
+      {
+        "id": "ap_esc",
+        "nombre": "Escala aprobada",
+        "si": {
+          "aprobada": "esc"
+        }
+      },
+      {
+        "id": "ap_num",
+        "nombre": "Numérica aprobada",
+        "si": {
+          "aprobada": "num"
+        }
+      },
+      {
+        "id": "des_tpi",
+        "nombre": "TPI desaprobado",
+        "si": {
+          "desaprobada": "tpi"
+        }
+      },
+      {
+        "id": "ap_tpi",
+        "nombre": "TPI aprobado",
+        "si": {
+          "aprobada": "tpi"
+        }
+      },
+      {
+        "id": "ent_tpi",
+        "nombre": "TPI entregado",
+        "si": {
+          "entregada": "tpi"
+        }
+      },
+      {
+        "id": "min_p10",
+        "nombre": "Parcial con 60 %",
+        "si": {
+          "nota_min": [
+            "p10",
+            60
+          ]
+        }
+      },
+      {
+        "id": "min_quiz",
+        "nombre": "Cuestionario con 40 %",
+        "si": {
+          "nota_min": [
+            "quiz",
+            40
+          ]
+        }
+      },
+      {
+        "id": "cinco_tp",
+        "nombre": "Cinco TP",
+        "si": {
+          "cantidad_aprobadas": {
+            "tipo": "tp",
+            "min": 5
+          }
+        }
+      },
+      {
+        "id": "seis_tp",
+        "nombre": "Seis TP",
+        "si": {
+          "cantidad_aprobadas": {
+            "tipo": "tp",
+            "min": 6
+          }
+        }
+      }
+    ]
+  },
+  "casos": [
+    {
+      "nombre": "Escala por texto: se ignoran mayúsculas y espacios",
+      "resultados": {
+        "esc": "aprobado "
+      },
+      "esperado": {
+        "condiciones": {
+          "ap_esc": true
+        }
+      }
+    },
+    {
+      "nombre": "Escala por texto: se ignoran los acentos",
+      "resultados": {
+        "esc": "APROBÁDO"
+      },
+      "esperado": {
+        "condiciones": {
+          "ap_esc": true
+        }
+      }
+    },
+    {
+      "nombre": "Escala por texto: otra etiqueta no aprueba",
+      "resultados": {
+        "esc": "No aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "ap_esc": false
+        },
+        "faltan": {
+          "ap_esc": [
+            {
+              "clave": "esc",
+              "motivo": "nota_insuficiente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Numérica en el límite: 60 aprueba",
+      "resultados": {
+        "num": 60
+      },
+      "esperado": {
+        "condiciones": {
+          "ap_num": true
+        }
+      }
+    },
+    {
+      "nombre": "Numérica en el límite: 59,99 no aprueba",
+      "resultados": {
+        "num": 59.99
+      },
+      "esperado": {
+        "condiciones": {
+          "ap_num": false
+        },
+        "faltan": {
+          "ap_num": [
+            {
+              "clave": "num",
+              "motivo": "nota_insuficiente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Nota presente pero sin corregir",
+      "resultados": {
+        "num": {
+          "nota": 90,
+          "correccion": "pendiente"
+        }
+      },
+      "esperado": {
+        "condiciones": {
+          "ap_num": false
+        },
+        "faltan": {
+          "ap_num": [
+            {
+              "clave": "num",
+              "motivo": "pendiente_de_correccion"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Borrador: no está aprobada ni entregada",
+      "resultados": {
+        "num": "borrador",
+        "tpi": "borrador"
+      },
+      "esperado": {
+        "condiciones": {
+          "ap_num": false,
+          "ent_tpi": false,
+          "des_tpi": false
+        },
+        "faltan": {
+          "ap_num": [
+            {
+              "clave": "num",
+              "motivo": "borrador"
+            }
+          ],
+          "ent_tpi": [
+            {
+              "clave": "tpi",
+              "motivo": "borrador"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Sin resultado: aprobada y entregada dan falso con motivo sin_entrega",
+      "resultados": {},
+      "esperado": {
+        "condiciones": {
+          "ap_esc": false,
+          "ap_tpi": false,
+          "ent_tpi": false,
+          "des_tpi": false
+        },
+        "faltan": {
+          "ap_tpi": [
+            {
+              "clave": "tpi",
+              "motivo": "sin_entrega"
+            }
+          ],
+          "ent_tpi": [
+            {
+              "clave": "tpi",
+              "motivo": "sin_entrega"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "TPI corregido bajo el mínimo: desaprobada verdadera, aprobada falsa",
+      "resultados": {
+        "tpi": 45
+      },
+      "esperado": {
+        "condiciones": {
+          "des_tpi": true,
+          "ap_tpi": false,
+          "ent_tpi": true
+        }
+      }
+    },
+    {
+      "nombre": "TPI aprobado: desaprobada falsa",
+      "resultados": {
+        "tpi": 60
+      },
+      "esperado": {
+        "condiciones": {
+          "des_tpi": false,
+          "ap_tpi": true
+        },
+        "faltan": {
+          "des_tpi": [
+            {
+              "clave": "tpi",
+              "motivo": "condicion_no_cumplida"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "TPI sin corregir: ni aprobada ni desaprobada",
+      "resultados": {
+        "tpi": {
+          "nota": 45,
+          "correccion": "pendiente"
+        }
+      },
+      "esperado": {
+        "condiciones": {
+          "des_tpi": false,
+          "ap_tpi": false,
+          "ent_tpi": true
+        },
+        "faltan": {
+          "des_tpi": [
+            {
+              "clave": "tpi",
+              "motivo": "pendiente_de_correccion"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "nota_min con máximo distinto de 100: 6 sobre 10 es 60 %",
+      "resultados": {
+        "p10": 6
+      },
+      "esperado": {
+        "condiciones": {
+          "min_p10": true
+        }
+      }
+    },
+    {
+      "nombre": "nota_min con máximo distinto de 100: 5,99 sobre 10 no llega",
+      "resultados": {
+        "p10": 5.99
+      },
+      "esperado": {
+        "condiciones": {
+          "min_p10": false
+        },
+        "faltan": {
+          "min_p10": [
+            {
+              "clave": "p10",
+              "motivo": "nota_insuficiente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "nota_min sin resultado",
+      "resultados": {},
+      "esperado": {
+        "condiciones": {
+          "min_p10": false,
+          "min_quiz": false
+        },
+        "faltan": {
+          "min_p10": [
+            {
+              "clave": "p10",
+              "motivo": "sin_nota"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "nota_min sobre una actividad sin criterio de aprobación (cuestionario): el límite 40 es inclusivo",
+      "resultados": {
+        "quiz": 40
+      },
+      "esperado": {
+        "condiciones": {
+          "min_quiz": true
+        }
+      }
+    },
+    {
+      "nombre": "nota_min con la nota pendiente de corrección",
+      "resultados": {
+        "quiz": {
+          "nota": 90,
+          "correccion": "pendiente"
+        }
+      },
+      "esperado": {
+        "condiciones": {
+          "min_quiz": false
+        },
+        "faltan": {
+          "min_quiz": [
+            {
+              "clave": "quiz",
+              "motivo": "pendiente_de_correccion"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Cinco de seis TP: con min 5 se cumple y con min 6 no",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "tp5": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "cinco_tp": true,
+          "seis_tp": false
+        },
+        "texto": {
+          "seis_tp": "Tiene 5 de 6 tp aprobados; le faltan 1"
+        },
+        "faltan": {
+          "seis_tp": [
+            {
+              "clave": "tp6",
+              "motivo": "sin_entrega"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Cantidad aprobadas: un TP sin corregir no cuenta",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "tp5": "pendiente"
+      },
+      "esperado": {
+        "condiciones": {
+          "cinco_tp": false
+        },
+        "texto": {
+          "cinco_tp": "Tiene 4 de 5 tp aprobados; le faltan 1"
+        },
+        "faltan": {
+          "cinco_tp": [
+            {
+              "clave": "tp5",
+              "motivo": "pendiente_de_correccion"
+            },
+            {
+              "clave": "tp6",
+              "motivo": "sin_entrega"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

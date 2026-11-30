@@ -1,0 +1,190 @@
+{
+  "descripcion": "Plantilla Prog III: habilitación al P2 y al TPI, tp5 opcional y nota final con redondeo medio hacia arriba.",
+  "plantilla": "prog3-rivadavia",
+  "casos": [
+    {
+      "nombre": "Habilitado al TPI sin TP5",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "p1": 7,
+        "p2": 6
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado_p2": true,
+          "habilitado_tpi": true
+        },
+        "estado_final": "Habilitado al TPI",
+        "nota_final": null,
+        "nota_final_faltan": [
+          {
+            "clave": "tpi",
+            "motivo": "sin_nota"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Un TP5 desaprobado no cambia nada: no figura en ninguna condición",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "tp5": "No aprobado",
+        "p1": 7,
+        "p2": 6
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado_tpi": true
+        },
+        "estado_final": "Habilitado al TPI"
+      }
+    },
+    {
+      "nombre": "Solo TP1 a TP3: habilitado al P2",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado_p2": true,
+          "habilitado_tpi": false
+        },
+        "texto": {
+          "habilitado_tpi": "Le falta: tp4 (sin entrega), p1 (sin entrega), p2 (sin entrega)"
+        },
+        "estado_final": "Habilitado al P2"
+      }
+    },
+    {
+      "nombre": "Sin resultados: En curso",
+      "resultados": {},
+      "esperado": {
+        "condiciones": {
+          "habilitado_p2": false,
+          "habilitado_tpi": false
+        },
+        "estado_final": "En curso"
+      }
+    },
+    {
+      "nombre": "P1 en 5 no alcanza para el TPI",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "p1": 5,
+        "p2": 8
+      },
+      "esperado": {
+        "condiciones": {
+          "habilitado_tpi": false,
+          "habilitado_p2": true
+        },
+        "texto": {
+          "habilitado_tpi": "Le falta: p1 (nota insuficiente)"
+        },
+        "estado_final": "Habilitado al P2"
+      }
+    },
+    {
+      "nombre": "Nota final sobre 10 con tpi 8, p1 7 y p2 9",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "p1": 7,
+        "p2": 9,
+        "tpi": 8
+      },
+      "esperado": {
+        "nota_final": 8
+      }
+    },
+    {
+      "nombre": "Redondeo en la mitad: la ponderada da 6,5 y la nota final es 7",
+      "catalogo_cambios": {
+        "tpi": {
+          "nota_max": 100
+        },
+        "p1": {
+          "nota_max": 100
+        },
+        "p2": {
+          "nota_max": 100
+        }
+      },
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "p1": 60,
+        "p2": 55,
+        "tpi": 70
+      },
+      "esperado": {
+        "nota_final": 7
+      }
+    },
+    {
+      "nombre": "Redondeo: 6,4 pasa a 6",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "p1": 7,
+        "p2": 7,
+        "tpi": 6
+      },
+      "esperado": {
+        "nota_final": 6
+      }
+    },
+    {
+      "nombre": "Redondeo: 6,6 pasa a 7",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "p1": 6,
+        "p2": 6,
+        "tpi": 7
+      },
+      "esperado": {
+        "nota_final": 7
+      }
+    },
+    {
+      "nombre": "Falta el segundo parcial: no hay nota final",
+      "resultados": {
+        "tp1": "Aprobado",
+        "tp2": "Aprobado",
+        "tp3": "Aprobado",
+        "tp4": "Aprobado",
+        "p1": 7,
+        "tpi": 8
+      },
+      "esperado": {
+        "nota_final": null,
+        "nota_final_faltan": [
+          {
+            "clave": "p2",
+            "motivo": "sin_nota"
+          }
+        ]
+      }
+    }
+  ]
+}

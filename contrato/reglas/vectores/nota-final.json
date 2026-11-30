@@ -1,0 +1,778 @@
+{
+  "descripcion": "Ponderada, promedio, sobre, faltantes en ambos modos y los cuatro redondeos. Cada caso trae sus reglas.",
+  "catalogo": [
+    {
+      "clave": "tpi",
+      "tipo": "tpi",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "p1",
+      "tipo": "parcial",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "p2",
+      "tipo": "parcial",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "p10",
+      "tipo": "parcial",
+      "nota_max": 10,
+      "aprobacion_min": 6
+    },
+    {
+      "clave": "a",
+      "tipo": "otro",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "b",
+      "tipo": "otro",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    },
+    {
+      "clave": "esc",
+      "tipo": "otro",
+      "nota_max": 2,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "zz",
+      "tipo": "otro",
+      "nota_max": 100,
+      "aprobacion_min": 60
+    }
+  ],
+  "casos": [
+    {
+      "nombre": "Máximos distintos: tpi 80/100, p10 7/10 y p2 90/100 sobre 10 dan 8",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "tpi",
+              0.6
+            ],
+            [
+              "p10",
+              0.2
+            ],
+            [
+              "p2",
+              0.2
+            ]
+          ],
+          "sobre": 10,
+          "redondeo": "ninguno"
+        }
+      },
+      "resultados": {
+        "tpi": 80,
+        "p10": 7,
+        "p2": 90
+      },
+      "esperado": {
+        "nota_final": 8
+      }
+    },
+    {
+      "nombre": "Sin sobre la nota es un porcentaje",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "tpi",
+              0.5
+            ],
+            [
+              "p1",
+              0.5
+            ]
+          ]
+        }
+      },
+      "resultados": {
+        "tpi": 80,
+        "p1": 60
+      },
+      "esperado": {
+        "nota_final": 70
+      }
+    },
+    {
+      "nombre": "Promedio de dos parciales: 70 y 50 dan 60",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              {
+                "promedio": [
+                  "p1",
+                  "p2"
+                ]
+              },
+              1
+            ]
+          ]
+        }
+      },
+      "resultados": {
+        "p1": 70,
+        "p2": 50
+      },
+      "esperado": {
+        "nota_final": 60
+      }
+    },
+    {
+      "nombre": "Promedio con máximos distintos: 70/100 y 5/10 dan 60",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              {
+                "promedio": [
+                  "p1",
+                  "p10"
+                ]
+              },
+              1
+            ]
+          ]
+        }
+      },
+      "resultados": {
+        "p1": 70,
+        "p10": 5
+      },
+      "esperado": {
+        "nota_final": 60
+      }
+    },
+    {
+      "nombre": "Sin TPI no hay nota final (faltantes invalida)",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "tpi",
+              0.6
+            ],
+            [
+              "p1",
+              0.4
+            ]
+          ],
+          "faltantes": "invalida"
+        }
+      },
+      "resultados": {
+        "p1": 80
+      },
+      "esperado": {
+        "nota_final": null,
+        "nota_final_faltan": [
+          {
+            "clave": "tpi",
+            "motivo": "sin_nota"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Por defecto los faltantes invalidan",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "tpi",
+              0.6
+            ],
+            [
+              "p1",
+              0.4
+            ]
+          ]
+        }
+      },
+      "resultados": {},
+      "esperado": {
+        "nota_final": null,
+        "nota_final_faltan": [
+          {
+            "clave": "tpi",
+            "motivo": "sin_nota"
+          },
+          {
+            "clave": "p1",
+            "motivo": "sin_nota"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Un componente sin corregir es faltante con su motivo",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "tpi",
+              0.6
+            ],
+            [
+              "p1",
+              0.4
+            ]
+          ]
+        }
+      },
+      "resultados": {
+        "tpi": {
+          "nota": 90,
+          "correccion": "pendiente"
+        },
+        "p1": 70
+      },
+      "esperado": {
+        "nota_final": null,
+        "nota_final_faltan": [
+          {
+            "clave": "tpi",
+            "motivo": "pendiente_de_correccion"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Faltante como cero: p2 aporta 0",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "p1",
+              0.5
+            ],
+            [
+              "p2",
+              0.5
+            ]
+          ],
+          "faltantes": "cero"
+        }
+      },
+      "resultados": {
+        "p1": 80
+      },
+      "esperado": {
+        "nota_final": 40,
+        "nota_final_faltan": [
+          {
+            "clave": "p2",
+            "motivo": "sin_nota"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "En un promedio, la falta de una actividad anula el componente completo (modo invalida)",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              {
+                "promedio": [
+                  "p1",
+                  "p2"
+                ]
+              },
+              0.4
+            ],
+            [
+              "tpi",
+              0.6
+            ]
+          ]
+        }
+      },
+      "resultados": {
+        "p1": 70,
+        "tpi": 90
+      },
+      "esperado": {
+        "nota_final": null,
+        "nota_final_faltan": [
+          {
+            "clave": "p2",
+            "motivo": "sin_nota"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "En un promedio, la falta de una actividad anula el componente completo (modo cero)",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              {
+                "promedio": [
+                  "p1",
+                  "p2"
+                ]
+              },
+              0.4
+            ],
+            [
+              "tpi",
+              0.6
+            ]
+          ],
+          "faltantes": "cero"
+        }
+      },
+      "resultados": {
+        "p1": 70,
+        "tpi": 90
+      },
+      "esperado": {
+        "nota_final": 54
+      }
+    },
+    {
+      "nombre": "Redondeo medio_arriba: 6,5 pasa a 7",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "a",
+              1
+            ]
+          ],
+          "sobre": 10,
+          "redondeo": "medio_arriba"
+        }
+      },
+      "resultados": {
+        "a": 65
+      },
+      "esperado": {
+        "nota_final": 7
+      }
+    },
+    {
+      "nombre": "Redondeo medio_arriba: 6,49 pasa a 6",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "a",
+              1
+            ]
+          ],
+          "sobre": 10,
+          "redondeo": "medio_arriba"
+        }
+      },
+      "resultados": {
+        "a": 64.9
+      },
+      "esperado": {
+        "nota_final": 6
+      }
+    },
+    {
+      "nombre": "Redondeo medio_arriba inmune al error de coma flotante (la suma da 6,499999999999999)",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "a",
+              0.3
+            ],
+            [
+              "b",
+              0.7
+            ]
+          ],
+          "sobre": 10,
+          "redondeo": "medio_arriba"
+        }
+      },
+      "resultados": {
+        "a": 2,
+        "b": 92
+      },
+      "esperado": {
+        "nota_final": 7
+      }
+    },
+    {
+      "nombre": "Redondeo ninguno informa el valor limpio",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "a",
+              0.3
+            ],
+            [
+              "b",
+              0.7
+            ]
+          ],
+          "sobre": 10,
+          "redondeo": "ninguno"
+        }
+      },
+      "resultados": {
+        "a": 2,
+        "b": 92
+      },
+      "esperado": {
+        "nota_final": 6.5
+      }
+    },
+    {
+      "nombre": "Redondeo abajo: 6,9 pasa a 6",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "a",
+              1
+            ]
+          ],
+          "sobre": 10,
+          "redondeo": "abajo"
+        }
+      },
+      "resultados": {
+        "a": 69
+      },
+      "esperado": {
+        "nota_final": 6
+      }
+    },
+    {
+      "nombre": "Redondeo abajo: 7 exacto se queda en 7",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "a",
+              0.3
+            ],
+            [
+              "b",
+              0.7
+            ]
+          ],
+          "sobre": 10,
+          "redondeo": "abajo"
+        }
+      },
+      "resultados": {
+        "a": 70,
+        "b": 70
+      },
+      "esperado": {
+        "nota_final": 7
+      }
+    },
+    {
+      "nombre": "Redondeo arriba: 6,1 pasa a 7",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "a",
+              1
+            ]
+          ],
+          "sobre": 10,
+          "redondeo": "arriba"
+        }
+      },
+      "resultados": {
+        "a": 61
+      },
+      "esperado": {
+        "nota_final": 7
+      }
+    },
+    {
+      "nombre": "Redondeo arriba: 6 exacto se queda en 6",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ],
+        "nota_final": {
+          "ponderada": [
+            [
+              "a",
+              0.3
+            ],
+            [
+              "b",
+              0.7
+            ]
+          ],
+          "sobre": 10,
+          "redondeo": "arriba"
+        }
+      },
+      "resultados": {
+        "a": 60,
+        "b": 60
+      },
+      "esperado": {
+        "nota_final": 6
+      }
+    },
+    {
+      "nombre": "Las reglas sin nota_final devuelven nota_final nula",
+      "reglas": {
+        "version": 1,
+        "condiciones": [
+          {
+            "id": "x",
+            "nombre": "Siempre",
+            "si": {
+              "no": {
+                "entregada": "zz"
+              }
+            }
+          }
+        ]
+      },
+      "resultados": {
+        "a": 60
+      },
+      "esperado": {
+        "nota_final": null
+      }
+    }
+  ]
+}

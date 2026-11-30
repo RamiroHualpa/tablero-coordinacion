@@ -1,0 +1,380 @@
+{
+  "id": "prog4-tupad",
+  "nombre": "Programación IV (TUPaD)",
+  "descripcion": "Habilitado al 2.º parcial con tp_u1 a tp_u5 aprobados por escala y tp_u6 de 60 % o más. Promoción, regular y extraordinaria según el cuestionario, las dos orales y el TPI. Los casos que la norma no contempla quedan en la condición a_definir_por_coordinacion.",
+  "catalogo_sugerido": [
+    {
+      "clave": "tp_u1",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 4,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado",
+        "satisfactorio",
+        "supera lo esperado"
+      ]
+    },
+    {
+      "clave": "tp_u2",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 4,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado",
+        "satisfactorio",
+        "supera lo esperado"
+      ]
+    },
+    {
+      "clave": "tp_u3",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 4,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado",
+        "satisfactorio",
+        "supera lo esperado"
+      ]
+    },
+    {
+      "clave": "tp_u4",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 4,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado",
+        "satisfactorio",
+        "supera lo esperado"
+      ]
+    },
+    {
+      "clave": "tp_u5",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 4,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado",
+        "satisfactorio",
+        "supera lo esperado"
+      ]
+    },
+    {
+      "clave": "tp_u6",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 100,
+      "aprobacion_min": 60,
+      "aprobacion_etiquetas": null
+    },
+    {
+      "clave": "cuestionario",
+      "tipo": "cuestionario",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 100,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": null
+    },
+    {
+      "clave": "oral1",
+      "tipo": "otro",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "correcta"
+      ]
+    },
+    {
+      "clave": "oral2",
+      "tipo": "otro",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "correcta"
+      ]
+    },
+    {
+      "clave": "tpi",
+      "tipo": "tpi",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 100,
+      "aprobacion_min": 60,
+      "aprobacion_etiquetas": null
+    }
+  ],
+  "reglas": {
+    "version": 1,
+    "condiciones": [
+      {
+        "id": "habilitado_2p",
+        "nombre": "Habilitado al 2.º parcial",
+        "si": {
+          "todas": [
+            {
+              "aprobada": "tp_u1"
+            },
+            {
+              "aprobada": "tp_u2"
+            },
+            {
+              "aprobada": "tp_u3"
+            },
+            {
+              "aprobada": "tp_u4"
+            },
+            {
+              "aprobada": "tp_u5"
+            },
+            {
+              "nota_min": [
+                "tp_u6",
+                60
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "promocion",
+        "nombre": "Promociona",
+        "si": {
+          "todas": [
+            {
+              "nota_min": [
+                "cuestionario",
+                60
+              ]
+            },
+            {
+              "aprobada": "oral1"
+            },
+            {
+              "aprobada": "oral2"
+            },
+            {
+              "aprobada": "tpi"
+            }
+          ]
+        }
+      },
+      {
+        "id": "regular_con_oral_incorrecta",
+        "nombre": "60 % o más con una oral incorrecta",
+        "si": {
+          "todas": [
+            {
+              "nota_min": [
+                "cuestionario",
+                60
+              ]
+            },
+            {
+              "alguna": [
+                {
+                  "desaprobada": "oral1"
+                },
+                {
+                  "desaprobada": "oral2"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "regular_40_a_59",
+        "nombre": "40 a 59 % con las dos orales correctas",
+        "si": {
+          "todas": [
+            {
+              "nota_min": [
+                "cuestionario",
+                40
+              ]
+            },
+            {
+              "no": {
+                "nota_min": [
+                  "cuestionario",
+                  60
+                ]
+              }
+            },
+            {
+              "aprobada": "oral1"
+            },
+            {
+              "aprobada": "oral2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "regular",
+        "nombre": "Regular",
+        "si": {
+          "alguna": [
+            {
+              "condicion": "regular_con_oral_incorrecta"
+            },
+            {
+              "condicion": "regular_40_a_59"
+            }
+          ]
+        }
+      },
+      {
+        "id": "extraordinaria",
+        "nombre": "Extraordinaria",
+        "si": {
+          "todas": [
+            {
+              "entregada": "cuestionario"
+            },
+            {
+              "alguna": [
+                {
+                  "no": {
+                    "nota_min": [
+                      "cuestionario",
+                      40
+                    ]
+                  }
+                },
+                {
+                  "todas": [
+                    {
+                      "desaprobada": "oral1"
+                    },
+                    {
+                      "desaprobada": "oral2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "a_definir_una_oral_correcta",
+        "nombre": "A definir por coordinación: 40 a 59 % con una sola oral correcta",
+        "si": {
+          "todas": [
+            {
+              "nota_min": [
+                "cuestionario",
+                40
+              ]
+            },
+            {
+              "no": {
+                "nota_min": [
+                  "cuestionario",
+                  60
+                ]
+              }
+            },
+            {
+              "alguna": [
+                {
+                  "aprobada": "oral1"
+                },
+                {
+                  "aprobada": "oral2"
+                }
+              ]
+            },
+            {
+              "no": {
+                "todas": [
+                  {
+                    "aprobada": "oral1"
+                  },
+                  {
+                    "aprobada": "oral2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "a_definir_tpi_desaprobado",
+        "nombre": "A definir por coordinación: 60 % o más con las dos orales correctas y el TPI desaprobado",
+        "si": {
+          "todas": [
+            {
+              "nota_min": [
+                "cuestionario",
+                60
+              ]
+            },
+            {
+              "aprobada": "oral1"
+            },
+            {
+              "aprobada": "oral2"
+            },
+            {
+              "desaprobada": "tpi"
+            }
+          ]
+        }
+      },
+      {
+        "id": "a_definir_por_coordinacion",
+        "nombre": "Caso que la norma no contempla (a definir por coordinación)",
+        "si": {
+          "alguna": [
+            {
+              "condicion": "a_definir_una_oral_correcta"
+            },
+            {
+              "condicion": "a_definir_tpi_desaprobado"
+            }
+          ]
+        }
+      }
+    ],
+    "estado_final": [
+      [
+        "promocion",
+        "Promocionado"
+      ],
+      [
+        "extraordinaria",
+        "Extraordinaria"
+      ],
+      [
+        "regular",
+        "Regular"
+      ],
+      [
+        "a_definir_por_coordinacion",
+        "Sin definir"
+      ],
+      [
+        "*",
+        "Sin definir"
+      ]
+    ]
+  }
+}

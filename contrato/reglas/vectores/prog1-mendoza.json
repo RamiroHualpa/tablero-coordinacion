@@ -1,0 +1,202 @@
+{
+  "descripcion": "Plantilla Prog I Mendoza: cierres obligatorios, TPI y RTPI.",
+  "plantilla": "prog1-mendoza",
+  "casos": [
+    {
+      "nombre": "Cumple los obligatorios: seis cierres y TPI aprobados",
+      "resultados": {
+        "cierre_u1": "Aprobado",
+        "cierre_u2": "Aprobado",
+        "cierre_u3": "Aprobado",
+        "cierre_u4": "Aprobado",
+        "cierre_u5": "Aprobado",
+        "cierre_u9": "Aprobado",
+        "tpi": 70
+      },
+      "esperado": {
+        "condiciones": {
+          "cierres_obligatorios": true,
+          "tpi_aprobado": true,
+          "cumple_obligatorios": true,
+          "va_a_rtpi": false,
+          "tpi_sin_entregar": false
+        },
+        "estado_final": "Cumple obligatorios",
+        "texto": {
+          "cumple_obligatorios": "Cumple"
+        }
+      }
+    },
+    {
+      "nombre": "Cierre U3 sin aprobar: En curso",
+      "resultados": {
+        "cierre_u1": "Aprobado",
+        "cierre_u2": "Aprobado",
+        "cierre_u4": "Aprobado",
+        "cierre_u5": "Aprobado",
+        "cierre_u9": "Aprobado",
+        "tpi": 80
+      },
+      "esperado": {
+        "condiciones": {
+          "cierres_obligatorios": false,
+          "cumple_obligatorios": false,
+          "va_a_rtpi": false
+        },
+        "texto": {
+          "cierres_obligatorios": "Le falta: cierre_u3 (sin entrega)"
+        },
+        "estado_final": "En curso"
+      }
+    },
+    {
+      "nombre": "TPI desaprobado: va al RTPI",
+      "resultados": {
+        "cierre_u1": "Aprobado",
+        "cierre_u2": "Aprobado",
+        "cierre_u3": "Aprobado",
+        "cierre_u4": "Aprobado",
+        "cierre_u5": "Aprobado",
+        "cierre_u9": "Aprobado",
+        "tpi": 45
+      },
+      "esperado": {
+        "condiciones": {
+          "va_a_rtpi": true,
+          "cumple_obligatorios": false
+        },
+        "estado_final": "Va al RTPI"
+      }
+    },
+    {
+      "nombre": "TPI desaprobado y un cierre pendiente: igual va al RTPI",
+      "resultados": {
+        "cierre_u1": "Aprobado",
+        "cierre_u2": "Aprobado",
+        "cierre_u4": "Aprobado",
+        "cierre_u5": "Aprobado",
+        "cierre_u9": "Aprobado",
+        "tpi": 10
+      },
+      "esperado": {
+        "condiciones": {
+          "va_a_rtpi": true
+        },
+        "estado_final": "Va al RTPI"
+      }
+    },
+    {
+      "nombre": "Vacío de la norma: TPI sin entregar queda En curso (coordinación debe definir si va al RTPI)",
+      "resultados": {
+        "cierre_u1": "Aprobado",
+        "cierre_u2": "Aprobado",
+        "cierre_u3": "Aprobado",
+        "cierre_u4": "Aprobado",
+        "cierre_u5": "Aprobado",
+        "cierre_u9": "Aprobado"
+      },
+      "esperado": {
+        "condiciones": {
+          "va_a_rtpi": false,
+          "tpi_sin_entregar": true,
+          "cumple_obligatorios": false
+        },
+        "texto": {
+          "tpi_aprobado": "Le falta: tpi (sin entrega)"
+        },
+        "estado_final": "En curso"
+      }
+    },
+    {
+      "nombre": "TPI entregado y sin corregir: En curso",
+      "resultados": {
+        "cierre_u1": "Aprobado",
+        "cierre_u2": "Aprobado",
+        "cierre_u3": "Aprobado",
+        "cierre_u4": "Aprobado",
+        "cierre_u5": "Aprobado",
+        "cierre_u9": "Aprobado",
+        "tpi": {
+          "nota": 80,
+          "correccion": "pendiente"
+        }
+      },
+      "esperado": {
+        "condiciones": {
+          "va_a_rtpi": false,
+          "tpi_sin_entregar": false
+        },
+        "texto": {
+          "tpi_aprobado": "Le falta: tpi (pendiente de corrección)"
+        },
+        "estado_final": "En curso"
+      }
+    },
+    {
+      "nombre": "TPI en el límite de 60 aprueba",
+      "resultados": {
+        "cierre_u1": "Aprobado",
+        "cierre_u2": "Aprobado",
+        "cierre_u3": "Aprobado",
+        "cierre_u4": "Aprobado",
+        "cierre_u5": "Aprobado",
+        "cierre_u9": "Aprobado",
+        "tpi": 60
+      },
+      "esperado": {
+        "condiciones": {
+          "tpi_aprobado": true
+        },
+        "estado_final": "Cumple obligatorios"
+      }
+    },
+    {
+      "nombre": "Un cierre con la etiqueta equivocada no aprueba",
+      "resultados": {
+        "cierre_u1": "No aprobado",
+        "cierre_u2": "Aprobado",
+        "cierre_u3": "Aprobado",
+        "cierre_u4": "Aprobado",
+        "cierre_u5": "Aprobado",
+        "cierre_u9": "Aprobado",
+        "tpi": 90
+      },
+      "esperado": {
+        "texto": {
+          "cierres_obligatorios": "Le falta: cierre_u1 (nota insuficiente)"
+        },
+        "estado_final": "En curso"
+      }
+    },
+    {
+      "nombre": "Un cierre en borrador no cuenta",
+      "resultados": {
+        "cierre_u1": "Aprobado",
+        "cierre_u2": "Aprobado",
+        "cierre_u3": "Aprobado",
+        "cierre_u4": "Aprobado",
+        "cierre_u5": "Aprobado",
+        "cierre_u9": "borrador",
+        "tpi": 90
+      },
+      "esperado": {
+        "texto": {
+          "cierres_obligatorios": "Le falta: cierre_u9 (borrador)"
+        },
+        "estado_final": "En curso"
+      }
+    },
+    {
+      "nombre": "Alumno sin ningún resultado",
+      "resultados": {},
+      "esperado": {
+        "condiciones": {
+          "cierres_obligatorios": false,
+          "va_a_rtpi": false,
+          "tpi_sin_entregar": true
+        },
+        "estado_final": "En curso"
+      }
+    }
+  ]
+}

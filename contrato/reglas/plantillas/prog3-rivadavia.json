@@ -1,0 +1,170 @@
+{
+  "id": "prog3-rivadavia",
+  "nombre": "Programación III (Rivadavia)",
+  "descripcion": "Habilitado al P2 con tp1 a tp3 aprobados; habilitado al TPI con tp1 a tp4, p1 y p2 aprobados. tp5 es opcional. Nota final sobre 10: 0,6 * tpi + 0,2 * p1 + 0,2 * p2, redondeo medio hacia arriba.",
+  "catalogo_sugerido": [
+    {
+      "clave": "tp1",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp2",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp3",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp4",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "tp5",
+      "tipo": "tp",
+      "incluida": true,
+      "obligatoria": false,
+      "nota_max": 2,
+      "aprobacion_min": null,
+      "aprobacion_etiquetas": [
+        "aprobado"
+      ]
+    },
+    {
+      "clave": "p1",
+      "tipo": "parcial",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 10,
+      "aprobacion_min": 6,
+      "aprobacion_etiquetas": null
+    },
+    {
+      "clave": "p2",
+      "tipo": "parcial",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 10,
+      "aprobacion_min": 6,
+      "aprobacion_etiquetas": null
+    },
+    {
+      "clave": "tpi",
+      "tipo": "tpi",
+      "incluida": true,
+      "obligatoria": true,
+      "nota_max": 10,
+      "aprobacion_min": 6,
+      "aprobacion_etiquetas": null
+    }
+  ],
+  "reglas": {
+    "version": 1,
+    "condiciones": [
+      {
+        "id": "habilitado_p2",
+        "nombre": "Habilitado al P2",
+        "si": {
+          "todas": [
+            {
+              "aprobada": "tp1"
+            },
+            {
+              "aprobada": "tp2"
+            },
+            {
+              "aprobada": "tp3"
+            }
+          ]
+        }
+      },
+      {
+        "id": "habilitado_tpi",
+        "nombre": "Habilitado al TPI",
+        "si": {
+          "todas": [
+            {
+              "aprobada": "tp1"
+            },
+            {
+              "aprobada": "tp2"
+            },
+            {
+              "aprobada": "tp3"
+            },
+            {
+              "aprobada": "tp4"
+            },
+            {
+              "aprobada": "p1"
+            },
+            {
+              "aprobada": "p2"
+            }
+          ]
+        }
+      }
+    ],
+    "nota_final": {
+      "ponderada": [
+        [
+          "tpi",
+          0.6
+        ],
+        [
+          "p1",
+          0.2
+        ],
+        [
+          "p2",
+          0.2
+        ]
+      ],
+      "sobre": 10,
+      "redondeo": "medio_arriba",
+      "faltantes": "invalida"
+    },
+    "estado_final": [
+      [
+        "habilitado_tpi",
+        "Habilitado al TPI"
+      ],
+      [
+        "habilitado_p2",
+        "Habilitado al P2"
+      ],
+      [
+        "*",
+        "En curso"
+      ]
+    ]
+  }
+}
