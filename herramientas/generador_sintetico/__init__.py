@@ -1,8 +1,8 @@
 """Datos sintéticos del contrato `seguimiento.snapshot`.
 
-Por ahora solo contiene `construir_ejemplos`, que arma el corpus de ejemplos válidos e inválidos de
-`contrato/ejemplos/`. El generador de snapshots sintéticos con perfiles de alumnos llega con la
-tarea 6 del change `contrato-de-datos`.
+- `construir_ejemplos`: el corpus de ejemplos válidos e inválidos de `contrato/ejemplos/`.
+- `python -m generador_sintetico`: una carrera ficticia completa (campus, materias, comisiones y
+  alumnos con perfiles conocidos) en formato snapshot, determinista con semilla.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"

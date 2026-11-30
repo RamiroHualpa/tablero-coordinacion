@@ -1,0 +1,2261 @@
+{
+  "contrato": "seguimiento.snapshot",
+  "version": "1.0.0",
+  "generado": {
+    "en": "2026-11-20T10:00:05-03:00",
+    "herramienta": "generador-sintetico 1.0.0",
+    "modo": "tutor",
+    "hash": "83a3edcb51f3ec22fc1bf274c32ee4e0b39f3b3989d05e53ce9d7c6442e8ee20"
+  },
+  "fecha_corte": "2026-11-20T10:00:00-03:00",
+  "campus": {
+    "alias": "sede-b",
+    "url": "https://campus-b.example.edu"
+  },
+  "dictado": {
+    "moodle_course_id": 9013,
+    "nombre_curso": "Programación IV (Sede B, ficticia)",
+    "materia_codigo": "PROG4",
+    "periodo": "2026-2C",
+    "carrera_codigo": "TUP"
+  },
+  "actividades": [
+    {
+      "cmid": 713000,
+      "modulo": "assign",
+      "titulo": "TP 1: Componentes",
+      "seccion": "Unidad 1",
+      "vence": "2026-09-17T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713001,
+      "modulo": "quiz",
+      "titulo": "Cuestionario 1",
+      "seccion": "Unidad 1",
+      "vence": "2026-09-24T23:59:00-03:00",
+      "nota_max": 10,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713002,
+      "modulo": "assign",
+      "titulo": "TP 2: Estado",
+      "seccion": "Unidad 2",
+      "vence": "2026-10-01T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713003,
+      "modulo": "forum",
+      "titulo": "Foro de consultas 1",
+      "seccion": "Unidad 2",
+      "vence": "2026-10-08T23:59:00-03:00",
+      "nota_max": null,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713004,
+      "modulo": "assign",
+      "titulo": "TP 3: Formularios",
+      "seccion": "Unidad 3",
+      "vence": "2026-10-15T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713005,
+      "modulo": "assign",
+      "titulo": "Parcial 1",
+      "seccion": "Evaluaciones",
+      "vence": "2026-10-22T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713006,
+      "modulo": "assign",
+      "titulo": "TP 4: Rutas",
+      "seccion": "Unidad 4",
+      "vence": "2026-10-29T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713007,
+      "modulo": "forum",
+      "titulo": "Foro de consultas 2",
+      "seccion": "Unidad 5",
+      "vence": "2026-11-05T23:59:00-03:00",
+      "nota_max": null,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713008,
+      "modulo": "assign",
+      "titulo": "TP 5: Consumo de API",
+      "seccion": "Unidad 5",
+      "vence": "2026-11-12T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713009,
+      "modulo": "quiz",
+      "titulo": "Cuestionario 2",
+      "seccion": "Unidad 6",
+      "vence": "2026-11-19T23:59:00-03:00",
+      "nota_max": 10,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713010,
+      "modulo": "assign",
+      "titulo": "Parcial 2",
+      "seccion": "Evaluaciones",
+      "vence": "2026-11-26T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713011,
+      "modulo": "assign",
+      "titulo": "Recuperatorio",
+      "seccion": "Evaluaciones",
+      "vence": "2026-12-03T23:59:00-03:00",
+      "nota_max": 100,
+      "escala": null,
+      "visible": true
+    },
+    {
+      "cmid": 713012,
+      "modulo": "assign",
+      "titulo": "Trabajo integrador",
+      "seccion": "Evaluaciones",
+      "vence": "2026-12-10T23:59:00-03:00",
+      "nota_max": 3,
+      "escala": {
+        "nombre": "Concepto",
+        "valores": [
+          "Desaprobado",
+          "Aprobado",
+          "Destacado"
+        ]
+      },
+      "visible": true
+    },
+    {
+      "cmid": 713013,
+      "modulo": "quiz",
+      "titulo": "Cuestionario 3",
+      "seccion": "Unidad 8",
+      "vence": "2026-12-17T23:59:00-03:00",
+      "nota_max": 10,
+      "escala": null,
+      "visible": true
+    }
+  ],
+  "comisiones": [
+    {
+      "moodle_group_id": 91301,
+      "nombre": "Comisión 1",
+      "docentes": [
+        {
+          "moodle_user_id": 913001,
+          "nombre": "Ibarvel, Calixa",
+          "rol": "tutor"
+        },
+        {
+          "moodle_user_id": 913500,
+          "nombre": "Salvedra, Vendelio",
+          "rol": "profesor"
+        }
+      ],
+      "alumnos": [
+        {
+          "moodle_user_id": 670003,
+          "apellido": "Almonacid-Ficticio",
+          "nombres": "Helvecia",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-18T21:41:21-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-18T21:41:21-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-16T17:00:01-03:00",
+              "correccion": "corregida",
+              "nota": 87,
+              "nota_texto": "87,00",
+              "calificada_en": "2026-09-19T18:32:26-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-24T17:55:04-03:00",
+              "correccion": "corregida",
+              "nota": 8,
+              "nota_texto": "8,00",
+              "calificada_en": "2026-09-24T18:18:35-03:00"
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-30T08:06:46-03:00",
+              "correccion": "corregida",
+              "nota": 97,
+              "nota_texto": "97,00",
+              "calificada_en": "2026-10-04T08:22:58-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-05T21:56:06-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-13T01:08:11-03:00",
+              "correccion": "corregida",
+              "nota": 78,
+              "nota_texto": "78,00",
+              "calificada_en": "2026-10-18T06:53:59-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-18T23:50:19-03:00",
+              "correccion": "corregida",
+              "nota": 93,
+              "nota_texto": "93,00",
+              "calificada_en": "2026-10-24T11:32:26-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-27T14:26:12-03:00",
+              "correccion": "corregida",
+              "nota": 89,
+              "nota_texto": "89,00",
+              "calificada_en": "2026-11-01T04:44:29-03:00"
+            },
+            {
+              "cmid": 713007,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-11T02:36:27-03:00",
+              "correccion": "corregida",
+              "nota": 90,
+              "nota_texto": "90,00",
+              "calificada_en": "2026-11-13T18:02:22-03:00"
+            },
+            {
+              "cmid": 713009,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-18T21:31:21-03:00",
+              "correccion": "corregida",
+              "nota": 9.5,
+              "nota_texto": "9,50",
+              "calificada_en": "2026-11-18T21:57:56-03:00"
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "no_aplica",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630000,
+          "apellido": "Almonacid-Ficticio",
+          "nombres": "Sabrenia",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-17T00:39:32-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-19T15:46:28-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-15T12:31:32-03:00",
+              "correccion": "corregida",
+              "nota": 95,
+              "nota_texto": "95,00",
+              "calificada_en": "2026-09-20T09:08:12-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-24T16:45:06-03:00",
+              "correccion": "corregida",
+              "nota": 9.5,
+              "nota_texto": "9,50",
+              "calificada_en": "2026-09-24T17:05:48-03:00"
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-28T14:53:35-03:00",
+              "correccion": "corregida",
+              "nota": 91,
+              "nota_texto": "91,00",
+              "calificada_en": "2026-10-02T03:01:30-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-14T09:57:37-03:00",
+              "correccion": "corregida",
+              "nota": 87,
+              "nota_texto": "87,00",
+              "calificada_en": "2026-10-18T01:39:37-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-19T00:35:31-03:00",
+              "correccion": "corregida",
+              "nota": 87,
+              "nota_texto": "87,00",
+              "calificada_en": "2026-10-22T04:40:04-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-26T11:04:54-03:00",
+              "correccion": "corregida",
+              "nota": 85,
+              "nota_texto": "85,00",
+              "calificada_en": "2026-10-31T05:23:57-03:00"
+            },
+            {
+              "cmid": 713007,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-06T22:52:58-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-09T01:00:08-03:00",
+              "correccion": "corregida",
+              "nota": 87,
+              "nota_texto": "87,00",
+              "calificada_en": "2026-11-14T14:22:32-03:00"
+            },
+            {
+              "cmid": 713009,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "no_aplica",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630002,
+          "apellido": "Barquedo",
+          "nombres": "Vendelio",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-16T21:36:00-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-17T17:02:35-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-17T10:19:33-03:00",
+              "correccion": "corregida",
+              "nota": 83,
+              "nota_texto": "83,00",
+              "calificada_en": "2026-09-21T10:10:09-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-23T09:23:27-03:00",
+              "correccion": "corregida",
+              "nota": 7,
+              "nota_texto": "7,00",
+              "calificada_en": "2026-09-23T09:40:10-03:00"
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-28T19:36:19-03:00",
+              "correccion": "corregida",
+              "nota": 76,
+              "nota_texto": "76,00",
+              "calificada_en": "2026-10-02T15:44:15-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-13T09:26:33-03:00",
+              "correccion": "corregida",
+              "nota": 74,
+              "nota_texto": "74,00",
+              "calificada_en": "2026-10-15T16:13:33-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-20T11:14:57-03:00",
+              "correccion": "corregida",
+              "nota": 88,
+              "nota_texto": "88,00",
+              "calificada_en": "2026-10-24T07:05:05-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-27T14:11:32-03:00",
+              "correccion": "corregida",
+              "nota": 88,
+              "nota_texto": "88,00",
+              "calificada_en": "2026-10-30T15:38:09-03:00"
+            },
+            {
+              "cmid": 713007,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-04T10:43:33-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-12T06:35:29-03:00",
+              "correccion": "corregida",
+              "nota": 76,
+              "nota_texto": "76,00",
+              "calificada_en": "2026-11-14T10:00:33-03:00"
+            },
+            {
+              "cmid": 713009,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-16T09:37:17-03:00",
+              "correccion": "corregida",
+              "nota": 8,
+              "nota_texto": "8,00",
+              "calificada_en": "2026-11-16T09:48:07-03:00"
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "no_aplica",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630003,
+          "apellido": "Calderán",
+          "nombres": "Tirsé",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-20T00:58:12-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-20T00:58:12-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-16T08:22:30-03:00",
+              "correccion": "corregida",
+              "nota": 82,
+              "nota_texto": "82,00",
+              "calificada_en": "2026-09-18T17:10:13-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-20T12:13:58-03:00",
+              "correccion": "corregida",
+              "nota": 7.5,
+              "nota_texto": "7,50",
+              "calificada_en": "2026-09-20T12:37:29-03:00"
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-01T06:50:00-03:00",
+              "correccion": "corregida",
+              "nota": 85,
+              "nota_texto": "85,00",
+              "calificada_en": "2026-10-04T19:43:41-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-08T06:06:15-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-15T01:28:29-03:00",
+              "correccion": "corregida",
+              "nota": 75,
+              "nota_texto": "75,00",
+              "calificada_en": "2026-10-18T23:09:36-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-20T23:51:15-03:00",
+              "correccion": "corregida",
+              "nota": 84,
+              "nota_texto": "84,00",
+              "calificada_en": "2026-10-23T19:32:49-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-26T03:59:45-03:00",
+              "correccion": "corregida",
+              "nota": 98,
+              "nota_texto": "98,00",
+              "calificada_en": "2026-10-29T18:51:55-03:00"
+            },
+            {
+              "cmid": 713007,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-03T04:39:35-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-13T16:36:52-03:00",
+              "correccion": "corregida",
+              "nota": 85,
+              "nota_texto": "85,00",
+              "calificada_en": "2026-11-18T10:24:09-03:00"
+            },
+            {
+              "cmid": 713009,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-15T16:12:15-03:00",
+              "correccion": "corregida",
+              "nota": 8,
+              "nota_texto": "8,00",
+              "calificada_en": "2026-11-15T16:22:02-03:00"
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "no_aplica",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630004,
+          "apellido": "Castañel",
+          "nombres": "Ónix",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-20T08:10:00-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-20T08:10:00-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-13T13:14:38-03:00",
+              "correccion": "corregida",
+              "nota": 86,
+              "nota_texto": "86,00",
+              "calificada_en": "2026-09-17T18:07:15-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-29T19:03:29-03:00",
+              "correccion": "corregida",
+              "nota": 86,
+              "nota_texto": "86,00",
+              "calificada_en": "2026-10-02T12:06:13-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-09T22:47:38-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-15T11:50:57-03:00",
+              "correccion": "corregida",
+              "nota": 89,
+              "nota_texto": "89,00",
+              "calificada_en": "2026-10-17T18:25:03-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-22T18:06:20-03:00",
+              "correccion": "corregida",
+              "nota": 84,
+              "nota_texto": "84,00",
+              "calificada_en": "2026-10-25T00:03:20-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-28T21:05:06-03:00",
+              "correccion": "corregida",
+              "nota": 78,
+              "nota_texto": "78,00",
+              "calificada_en": "2026-11-02T12:52:19-03:00"
+            },
+            {
+              "cmid": 713007,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-06T20:51:15-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-14T11:14:47-03:00",
+              "correccion": "corregida",
+              "nota": 78,
+              "nota_texto": "78,00",
+              "calificada_en": "2026-11-19T12:56:30-03:00"
+            },
+            {
+              "cmid": 713009,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-20T08:00:00-03:00",
+              "correccion": "corregida",
+              "nota": 8.5,
+              "nota_texto": "8,50",
+              "calificada_en": "2026-11-20T08:23:48-03:00"
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "no_aplica",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 670000,
+          "apellido": "Dorimar",
+          "nombres": "Helvecia",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-07T14:12:17-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-15T03:44:45-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-17T09:46:11-03:00",
+              "correccion": "corregida",
+              "nota": 31,
+              "nota_texto": "31,00",
+              "calificada_en": "2026-09-21T09:33:34-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-29T16:12:50-03:00",
+              "correccion": "corregida",
+              "nota": 39,
+              "nota_texto": "39,00",
+              "calificada_en": "2026-10-04T14:13:43-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-07T19:46:06-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-14T09:28:15-03:00",
+              "correccion": "corregida",
+              "nota": 42,
+              "nota_texto": "42,00",
+              "calificada_en": "2026-10-18T13:01:12-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-21T14:37:34-03:00",
+              "correccion": "corregida",
+              "nota": 26,
+              "nota_texto": "26,00",
+              "calificada_en": "2026-10-25T01:12:18-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713007,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713009,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630010,
+          "apellido": "Farigüel",
+          "nombres": "Orlanda",
+          "activo_en_moodle": true,
+          "acceso_materia": "nunca",
+          "ultimo_acceso_materia": null,
+          "acceso_campus": "nunca",
+          "ultimo_acceso_campus": null,
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713001,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713002,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713003,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713005,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713006,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713007,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713009,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630006,
+          "apellido": "Galdrez",
+          "nombres": "Dalmira Ulmara",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-16T07:56:11-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-17T20:24:19-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-13T15:40:35-03:00",
+              "correccion": "corregida",
+              "nota": 84,
+              "nota_texto": "84,00",
+              "calificada_en": "2026-09-19T04:05:43-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-02T06:19:30-03:00",
+              "correccion": "corregida",
+              "nota": 90,
+              "nota_texto": "90,00",
+              "calificada_en": "2026-10-05T18:53:40-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-11T14:48:48-03:00",
+              "correccion": "corregida",
+              "nota": 96,
+              "nota_texto": "96,00",
+              "calificada_en": "2026-10-14T07:46:44-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-21T13:36:15-03:00",
+              "correccion": "corregida",
+              "nota": 86,
+              "nota_texto": "86,00",
+              "calificada_en": "2026-10-27T08:33:31-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-29T03:22:44-03:00",
+              "correccion": "corregida",
+              "nota": 85,
+              "nota_texto": "85,00",
+              "calificada_en": "2026-10-31T13:26:56-03:00"
+            },
+            {
+              "cmid": 713007,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-04T08:07:57-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-10T12:10:48-03:00",
+              "correccion": "corregida",
+              "nota": 83,
+              "nota_texto": "83,00",
+              "calificada_en": "2026-11-15T19:35:02-03:00"
+            },
+            {
+              "cmid": 713009,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "no_aplica",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 670001,
+          "apellido": "Hermoseda",
+          "nombres": "Jarilda",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-18T09:52:26-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-18T09:52:26-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-17T09:47:21-03:00",
+              "correccion": "corregida",
+              "nota": 95,
+              "nota_texto": "95,00",
+              "calificada_en": "2026-09-19T12:56:16-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-21T16:07:40-03:00",
+              "correccion": "corregida",
+              "nota": 8.5,
+              "nota_texto": "8,50",
+              "calificada_en": "2026-09-21T16:24:21-03:00"
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-01T15:04:25-03:00",
+              "correccion": "corregida",
+              "nota": 86,
+              "nota_texto": "86,00",
+              "calificada_en": "2026-10-04T01:20:46-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-06T19:46:59-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-12T09:59:21-03:00",
+              "correccion": "corregida",
+              "nota": 85,
+              "nota_texto": "85,00",
+              "calificada_en": "2026-10-14T10:32:57-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-24T11:20:29-03:00",
+              "correccion": "corregida",
+              "nota": 72,
+              "nota_texto": "72,00",
+              "calificada_en": "2026-10-28T14:47:20-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-27T21:51:40-03:00",
+              "correccion": "corregida",
+              "nota": 92,
+              "nota_texto": "92,00",
+              "calificada_en": "2026-11-02T15:04:13-03:00"
+            },
+            {
+              "cmid": 713007,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-03T05:15:19-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-12T17:08:22-03:00",
+              "correccion": "corregida",
+              "nota": 76,
+              "nota_texto": "76,00",
+              "calificada_en": "2026-11-17T07:56:32-03:00"
+            },
+            {
+              "cmid": 713009,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-16T09:55:07-03:00",
+              "correccion": "corregida",
+              "nota": 8.5,
+              "nota_texto": "8,50",
+              "calificada_en": "2026-11-16T10:18:14-03:00"
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "no_aplica",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 670002,
+          "apellido": "Iturraval",
+          "nombres": "Kendra",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-19T12:49:58-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-20T01:00:07-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-14T18:15:09-03:00",
+              "correccion": "corregida",
+              "nota": 95,
+              "nota_texto": "95,00",
+              "calificada_en": "2026-09-19T04:32:58-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-22T17:17:03-03:00",
+              "correccion": "corregida",
+              "nota": 8.5,
+              "nota_texto": "8,50",
+              "calificada_en": "2026-09-22T17:46:40-03:00"
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-01T12:58:33-03:00",
+              "correccion": "corregida",
+              "nota": 90,
+              "nota_texto": "90,00",
+              "calificada_en": "2026-10-04T06:32:51-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-08T13:45:27-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-14T00:13:45-03:00",
+              "correccion": "corregida",
+              "nota": 83,
+              "nota_texto": "83,00",
+              "calificada_en": "2026-10-18T21:50:04-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-22T08:03:42-03:00",
+              "correccion": "corregida",
+              "nota": 80,
+              "nota_texto": "80,00",
+              "calificada_en": "2026-10-27T22:08:18-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-30T04:59:06-03:00",
+              "correccion": "corregida",
+              "nota": 94,
+              "nota_texto": "94,00",
+              "calificada_en": "2026-11-03T21:29:00-03:00"
+            },
+            {
+              "cmid": 713007,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-02T16:42:00-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-12T07:09:08-03:00",
+              "correccion": "corregida",
+              "nota": 93,
+              "nota_texto": "93,00",
+              "calificada_en": "2026-11-17T09:22:50-03:00"
+            },
+            {
+              "cmid": 713009,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-19T12:39:58-03:00",
+              "correccion": "corregida",
+              "nota": 8.5,
+              "nota_texto": "8,50",
+              "calificada_en": "2026-11-19T12:51:33-03:00"
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "no_aplica",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630009,
+          "apellido": "Velasquel",
+          "nombres": "Belmira",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-07T01:22:17-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-13T21:49:47-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-16T10:20:27-03:00",
+              "correccion": "corregida",
+              "nota": 27,
+              "nota_texto": "27,00",
+              "calificada_en": "2026-09-18T11:55:13-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713002,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713003,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-14T23:36:32-03:00",
+              "correccion": "corregida",
+              "nota": 19,
+              "nota_texto": "19,00",
+              "calificada_en": "2026-10-17T16:21:31-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-20T14:01:00-03:00",
+              "correccion": "corregida",
+              "nota": 41,
+              "nota_texto": "41,00",
+              "calificada_en": "2026-10-23T07:23:22-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713007,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713009,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630007,
+          "apellido": "Velasquel",
+          "nombres": "Ulmara Elbira",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-10-02T00:09:36-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-10-08T07:13:32-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-19T01:51:24-03:00",
+              "correccion": "corregida",
+              "nota": 55,
+              "nota_texto": "55,00",
+              "calificada_en": "2026-09-21T04:45:13-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-01T16:38:43-03:00",
+              "correccion": "corregida",
+              "nota": 51,
+              "nota_texto": "51,00",
+              "calificada_en": "2026-10-06T06:57:59-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713005,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713006,
+              "entrega": "borrador",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713007,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713009,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630005,
+          "apellido": "Wenzelio",
+          "nombres": "Pimenta",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-19T09:46:40-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-20T01:54:00-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-17T19:50:06-03:00",
+              "correccion": "corregida",
+              "nota": 73,
+              "nota_texto": "73,00",
+              "calificada_en": "2026-09-22T16:33:14-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-20T16:18:28-03:00",
+              "correccion": "corregida",
+              "nota": 6.5,
+              "nota_texto": "6,50",
+              "calificada_en": "2026-09-20T16:21:04-03:00"
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-29T17:28:35-03:00",
+              "correccion": "corregida",
+              "nota": 54,
+              "nota_texto": "54,00",
+              "calificada_en": "2026-10-04T13:59:31-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-05T21:01:51-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-12T20:02:13-03:00",
+              "correccion": "corregida",
+              "nota": 57,
+              "nota_texto": "57,00",
+              "calificada_en": "2026-10-14T22:00:22-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-24T03:27:18-03:00",
+              "correccion": "corregida",
+              "nota": 70,
+              "nota_texto": "70,00",
+              "calificada_en": "2026-10-29T06:20:36-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-28T01:53:42-03:00",
+              "correccion": "corregida",
+              "nota": 75,
+              "nota_texto": "75,00",
+              "calificada_en": "2026-10-30T07:23:06-03:00"
+            },
+            {
+              "cmid": 713007,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-03T19:38:55-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-09T23:16:29-03:00",
+              "correccion": "corregida",
+              "nota": 74,
+              "nota_texto": "74,00",
+              "calificada_en": "2026-11-12T06:13:53-03:00"
+            },
+            {
+              "cmid": 713009,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-16T11:08:51-03:00",
+              "correccion": "corregida",
+              "nota": 6.5,
+              "nota_texto": "6,50",
+              "calificada_en": "2026-11-16T11:32:15-03:00"
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "no_aplica",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630001,
+          "apellido": "Zabaleta-Ejemplo",
+          "nombres": "Ónix Nubiel",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-10T15:57:22-03:00",
+          "acceso_campus": "registrado",
+          "ultimo_acceso_campus": "2026-11-10T15:57:22-03:00",
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-16T06:52:48-03:00",
+              "correccion": "corregida",
+              "nota": 58,
+              "nota_texto": "58,00",
+              "calificada_en": "2026-09-19T07:24:22-03:00"
+            },
+            {
+              "cmid": 713001,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-09-29T13:34:11-03:00",
+              "correccion": "corregida",
+              "nota": 72,
+              "nota_texto": "72,00",
+              "calificada_en": "2026-10-01T21:32:49-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-08T06:01:54-03:00",
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-15T09:41:34-03:00",
+              "correccion": "corregida",
+              "nota": 74,
+              "nota_texto": "74,00",
+              "calificada_en": "2026-10-18T22:48:21-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-22T05:48:40-03:00",
+              "correccion": "corregida",
+              "nota": 73,
+              "nota_texto": "73,00",
+              "calificada_en": "2026-10-27T20:51:56-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713007,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713009,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        },
+        {
+          "moodle_user_id": 630008,
+          "apellido": "Zumarrán",
+          "nombres": "Helvecia",
+          "activo_en_moodle": true,
+          "acceso_materia": "registrado",
+          "ultimo_acceso_materia": "2026-11-19T16:30:05-03:00",
+          "acceso_campus": "sin_dato",
+          "ultimo_acceso_campus": null,
+          "resultados": [
+            {
+              "cmid": 713000,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713001,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713002,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-02T04:49:38-03:00",
+              "correccion": "corregida",
+              "nota": 62,
+              "nota_texto": "62,00",
+              "calificada_en": "2026-10-04T05:51:41-03:00"
+            },
+            {
+              "cmid": 713003,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713004,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-13T05:05:38-03:00",
+              "correccion": "corregida",
+              "nota": 61,
+              "nota_texto": "61,00",
+              "calificada_en": "2026-10-17T00:06:39-03:00"
+            },
+            {
+              "cmid": 713005,
+              "entrega": "entregada",
+              "entregada_en": "2026-10-25T18:48:58-03:00",
+              "correccion": "corregida",
+              "nota": 80,
+              "nota_texto": "80,00",
+              "calificada_en": "2026-10-30T12:40:24-03:00"
+            },
+            {
+              "cmid": 713006,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-01T21:23:00-03:00",
+              "correccion": "corregida",
+              "nota": 70,
+              "nota_texto": "70,00",
+              "calificada_en": "2026-11-05T14:46:07-03:00"
+            },
+            {
+              "cmid": 713007,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "no_aplica",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713008,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-11T00:15:20-03:00",
+              "correccion": "corregida",
+              "nota": 72,
+              "nota_texto": "72,00",
+              "calificada_en": "2026-11-13T08:24:39-03:00"
+            },
+            {
+              "cmid": 713009,
+              "entrega": "entregada",
+              "entregada_en": "2026-11-19T16:20:05-03:00",
+              "correccion": "corregida",
+              "nota": 6,
+              "nota_texto": "6,00",
+              "calificada_en": "2026-11-19T16:31:50-03:00"
+            },
+            {
+              "cmid": 713010,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713011,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713012,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            },
+            {
+              "cmid": 713013,
+              "entrega": "sin_entrega",
+              "entregada_en": null,
+              "correccion": "pendiente",
+              "nota": null,
+              "nota_texto": null,
+              "calificada_en": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

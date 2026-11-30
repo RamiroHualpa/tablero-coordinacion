@@ -1,0 +1,1678 @@
+{
+  "version": 1,
+  "generador": "generador-sintetico 1.0.0",
+  "semilla": 20261129,
+  "perfil": "chico",
+  "carrera": {
+    "codigo": "TUP",
+    "nombre": "Tecnicatura Universitaria en Programación (carrera ficticia)"
+  },
+  "periodo": "2026-2C",
+  "fecha_corte_final": "2026-11-20T10:00:00-03:00",
+  "campus": [
+    {
+      "alias": "sede-a",
+      "url": "https://campus-a.example.edu",
+      "nombre": "Sede A"
+    },
+    {
+      "alias": "sede-b",
+      "url": "https://campus-b.example.edu",
+      "nombre": "Sede B"
+    }
+  ],
+  "materias": [
+    {
+      "codigo": "PROG1",
+      "nombre": "Programación I",
+      "orden": 1
+    },
+    {
+      "codigo": "PROG2",
+      "nombre": "Programación II",
+      "orden": 2
+    },
+    {
+      "codigo": "PROG3",
+      "nombre": "Programación III",
+      "orden": 3
+    },
+    {
+      "codigo": "PROG4",
+      "nombre": "Programación IV",
+      "orden": 4
+    }
+  ],
+  "dictados": [
+    {
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG1",
+      "moodle_course_id": 9000,
+      "nombre_curso": "Programación I (Sede A, ficticia)",
+      "periodo": "2026-2C",
+      "carrera_codigo": "TUP",
+      "actividades": [
+        {
+          "cmid": 700000,
+          "titulo": "TP 1: Variables y tipos",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-09-17T23:59:00-03:00"
+        },
+        {
+          "cmid": 700001,
+          "titulo": "Cuestionario 1",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-09-24T23:59:00-03:00"
+        },
+        {
+          "cmid": 700002,
+          "titulo": "TP 2: Condicionales",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-01T23:59:00-03:00"
+        },
+        {
+          "cmid": 700003,
+          "titulo": "Foro de consultas 1",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-10-08T23:59:00-03:00"
+        },
+        {
+          "cmid": 700004,
+          "titulo": "TP 3: Ciclos",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-15T23:59:00-03:00"
+        },
+        {
+          "cmid": 700005,
+          "titulo": "Parcial 1",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-10-22T23:59:00-03:00"
+        },
+        {
+          "cmid": 700006,
+          "titulo": "TP 4: Funciones",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-29T23:59:00-03:00"
+        },
+        {
+          "cmid": 700007,
+          "titulo": "Foro de consultas 2",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-11-05T23:59:00-03:00"
+        },
+        {
+          "cmid": 700008,
+          "titulo": "TP 5: Listas",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-11-12T23:59:00-03:00"
+        },
+        {
+          "cmid": 700009,
+          "titulo": "Cuestionario 2",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-11-19T23:59:00-03:00"
+        },
+        {
+          "cmid": 700010,
+          "titulo": "Parcial 2",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-11-26T23:59:00-03:00"
+        },
+        {
+          "cmid": 700011,
+          "titulo": "Recuperatorio",
+          "tipo": "recuperatorio",
+          "obligatoria": false,
+          "vence": "2026-12-03T23:59:00-03:00"
+        },
+        {
+          "cmid": 700012,
+          "titulo": "Trabajo integrador",
+          "tipo": "tpi",
+          "obligatoria": true,
+          "vence": "2026-12-10T23:59:00-03:00"
+        },
+        {
+          "cmid": 700013,
+          "titulo": "Cuestionario 3",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-12-17T23:59:00-03:00"
+        }
+      ]
+    },
+    {
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG2",
+      "moodle_course_id": 9001,
+      "nombre_curso": "Programación II (Sede A, ficticia)",
+      "periodo": "2026-2C",
+      "carrera_codigo": "TUP",
+      "actividades": [
+        {
+          "cmid": 701000,
+          "titulo": "TP 1: Clases y objetos",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-09-17T23:59:00-03:00"
+        },
+        {
+          "cmid": 701001,
+          "titulo": "Cuestionario 1",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-09-24T23:59:00-03:00"
+        },
+        {
+          "cmid": 701002,
+          "titulo": "TP 2: Encapsulamiento",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-01T23:59:00-03:00"
+        },
+        {
+          "cmid": 701003,
+          "titulo": "Foro de consultas 1",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-10-08T23:59:00-03:00"
+        },
+        {
+          "cmid": 701004,
+          "titulo": "TP 3: Herencia",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-15T23:59:00-03:00"
+        },
+        {
+          "cmid": 701005,
+          "titulo": "Parcial 1",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-10-22T23:59:00-03:00"
+        },
+        {
+          "cmid": 701006,
+          "titulo": "TP 4: Colecciones",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-29T23:59:00-03:00"
+        },
+        {
+          "cmid": 701007,
+          "titulo": "Foro de consultas 2",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-11-05T23:59:00-03:00"
+        },
+        {
+          "cmid": 701008,
+          "titulo": "TP 5: Excepciones",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-11-12T23:59:00-03:00"
+        },
+        {
+          "cmid": 701009,
+          "titulo": "Cuestionario 2",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-11-19T23:59:00-03:00"
+        },
+        {
+          "cmid": 701010,
+          "titulo": "Parcial 2",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-11-26T23:59:00-03:00"
+        },
+        {
+          "cmid": 701011,
+          "titulo": "Recuperatorio",
+          "tipo": "recuperatorio",
+          "obligatoria": false,
+          "vence": "2026-12-03T23:59:00-03:00"
+        },
+        {
+          "cmid": 701012,
+          "titulo": "Trabajo integrador",
+          "tipo": "tpi",
+          "obligatoria": true,
+          "vence": "2026-12-10T23:59:00-03:00"
+        },
+        {
+          "cmid": 701013,
+          "titulo": "Cuestionario 3",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-12-17T23:59:00-03:00"
+        }
+      ]
+    },
+    {
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG3",
+      "moodle_course_id": 9002,
+      "nombre_curso": "Programación III (Sede A, ficticia)",
+      "periodo": "2026-2C",
+      "carrera_codigo": "TUP",
+      "actividades": [
+        {
+          "cmid": 702000,
+          "titulo": "TP 1: API REST",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-09-17T23:59:00-03:00"
+        },
+        {
+          "cmid": 702001,
+          "titulo": "Cuestionario 1",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-09-24T23:59:00-03:00"
+        },
+        {
+          "cmid": 702002,
+          "titulo": "TP 2: Modelos y validación",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-01T23:59:00-03:00"
+        },
+        {
+          "cmid": 702003,
+          "titulo": "Foro de consultas 1",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-10-08T23:59:00-03:00"
+        },
+        {
+          "cmid": 702004,
+          "titulo": "TP 3: Persistencia",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-15T23:59:00-03:00"
+        },
+        {
+          "cmid": 702005,
+          "titulo": "Parcial 1",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-10-22T23:59:00-03:00"
+        },
+        {
+          "cmid": 702006,
+          "titulo": "TP 4: Relaciones",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-29T23:59:00-03:00"
+        },
+        {
+          "cmid": 702007,
+          "titulo": "Foro de consultas 2",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-11-05T23:59:00-03:00"
+        },
+        {
+          "cmid": 702008,
+          "titulo": "TP 5: Autenticación",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-11-12T23:59:00-03:00"
+        },
+        {
+          "cmid": 702009,
+          "titulo": "Cuestionario 2",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-11-19T23:59:00-03:00"
+        },
+        {
+          "cmid": 702010,
+          "titulo": "Parcial 2",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-11-26T23:59:00-03:00"
+        },
+        {
+          "cmid": 702011,
+          "titulo": "Recuperatorio",
+          "tipo": "recuperatorio",
+          "obligatoria": false,
+          "vence": "2026-12-03T23:59:00-03:00"
+        },
+        {
+          "cmid": 702012,
+          "titulo": "Trabajo integrador",
+          "tipo": "tpi",
+          "obligatoria": true,
+          "vence": "2026-12-10T23:59:00-03:00"
+        },
+        {
+          "cmid": 702013,
+          "titulo": "Cuestionario 3",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-12-17T23:59:00-03:00"
+        }
+      ]
+    },
+    {
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG4",
+      "moodle_course_id": 9003,
+      "nombre_curso": "Programación IV (Sede A, ficticia)",
+      "periodo": "2026-2C",
+      "carrera_codigo": "TUP",
+      "actividades": [
+        {
+          "cmid": 703000,
+          "titulo": "TP 1: Componentes",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-09-17T23:59:00-03:00"
+        },
+        {
+          "cmid": 703001,
+          "titulo": "Cuestionario 1",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-09-24T23:59:00-03:00"
+        },
+        {
+          "cmid": 703002,
+          "titulo": "TP 2: Estado",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-01T23:59:00-03:00"
+        },
+        {
+          "cmid": 703003,
+          "titulo": "Foro de consultas 1",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-10-08T23:59:00-03:00"
+        },
+        {
+          "cmid": 703004,
+          "titulo": "TP 3: Formularios",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-15T23:59:00-03:00"
+        },
+        {
+          "cmid": 703005,
+          "titulo": "Parcial 1",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-10-22T23:59:00-03:00"
+        },
+        {
+          "cmid": 703006,
+          "titulo": "TP 4: Rutas",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-29T23:59:00-03:00"
+        },
+        {
+          "cmid": 703007,
+          "titulo": "Foro de consultas 2",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-11-05T23:59:00-03:00"
+        },
+        {
+          "cmid": 703008,
+          "titulo": "TP 5: Consumo de API",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-11-12T23:59:00-03:00"
+        },
+        {
+          "cmid": 703009,
+          "titulo": "Cuestionario 2",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-11-19T23:59:00-03:00"
+        },
+        {
+          "cmid": 703010,
+          "titulo": "Parcial 2",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-11-26T23:59:00-03:00"
+        },
+        {
+          "cmid": 703011,
+          "titulo": "Recuperatorio",
+          "tipo": "recuperatorio",
+          "obligatoria": false,
+          "vence": "2026-12-03T23:59:00-03:00"
+        },
+        {
+          "cmid": 703012,
+          "titulo": "Trabajo integrador",
+          "tipo": "tpi",
+          "obligatoria": true,
+          "vence": "2026-12-10T23:59:00-03:00"
+        },
+        {
+          "cmid": 703013,
+          "titulo": "Cuestionario 3",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-12-17T23:59:00-03:00"
+        }
+      ]
+    },
+    {
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG1",
+      "moodle_course_id": 9010,
+      "nombre_curso": "Programación I (Sede B, ficticia)",
+      "periodo": "2026-2C",
+      "carrera_codigo": "TUP",
+      "actividades": [
+        {
+          "cmid": 710000,
+          "titulo": "TP 1: Variables y tipos",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-09-17T23:59:00-03:00"
+        },
+        {
+          "cmid": 710001,
+          "titulo": "Cuestionario 1",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-09-24T23:59:00-03:00"
+        },
+        {
+          "cmid": 710002,
+          "titulo": "TP 2: Condicionales",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-01T23:59:00-03:00"
+        },
+        {
+          "cmid": 710003,
+          "titulo": "Foro de consultas 1",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-10-08T23:59:00-03:00"
+        },
+        {
+          "cmid": 710004,
+          "titulo": "TP 3: Ciclos",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-15T23:59:00-03:00"
+        },
+        {
+          "cmid": 710005,
+          "titulo": "Parcial 1",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-10-22T23:59:00-03:00"
+        },
+        {
+          "cmid": 710006,
+          "titulo": "TP 4: Funciones",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-29T23:59:00-03:00"
+        },
+        {
+          "cmid": 710007,
+          "titulo": "Foro de consultas 2",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-11-05T23:59:00-03:00"
+        },
+        {
+          "cmid": 710008,
+          "titulo": "TP 5: Listas",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-11-12T23:59:00-03:00"
+        },
+        {
+          "cmid": 710009,
+          "titulo": "Cuestionario 2",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-11-19T23:59:00-03:00"
+        },
+        {
+          "cmid": 710010,
+          "titulo": "Parcial 2",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-11-26T23:59:00-03:00"
+        },
+        {
+          "cmid": 710011,
+          "titulo": "Recuperatorio",
+          "tipo": "recuperatorio",
+          "obligatoria": false,
+          "vence": "2026-12-03T23:59:00-03:00"
+        },
+        {
+          "cmid": 710012,
+          "titulo": "Trabajo integrador",
+          "tipo": "tpi",
+          "obligatoria": true,
+          "vence": "2026-12-10T23:59:00-03:00"
+        },
+        {
+          "cmid": 710013,
+          "titulo": "Cuestionario 3",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-12-17T23:59:00-03:00"
+        }
+      ]
+    },
+    {
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG2",
+      "moodle_course_id": 9011,
+      "nombre_curso": "Programación II (Sede B, ficticia)",
+      "periodo": "2026-2C",
+      "carrera_codigo": "TUP",
+      "actividades": [
+        {
+          "cmid": 711000,
+          "titulo": "TP 1: Clases y objetos",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-09-17T23:59:00-03:00"
+        },
+        {
+          "cmid": 711001,
+          "titulo": "Cuestionario 1",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-09-24T23:59:00-03:00"
+        },
+        {
+          "cmid": 711002,
+          "titulo": "TP 2: Encapsulamiento",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-01T23:59:00-03:00"
+        },
+        {
+          "cmid": 711003,
+          "titulo": "Foro de consultas 1",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-10-08T23:59:00-03:00"
+        },
+        {
+          "cmid": 711004,
+          "titulo": "TP 3: Herencia",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-15T23:59:00-03:00"
+        },
+        {
+          "cmid": 711005,
+          "titulo": "Parcial 1",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-10-22T23:59:00-03:00"
+        },
+        {
+          "cmid": 711006,
+          "titulo": "TP 4: Colecciones",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-29T23:59:00-03:00"
+        },
+        {
+          "cmid": 711007,
+          "titulo": "Foro de consultas 2",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-11-05T23:59:00-03:00"
+        },
+        {
+          "cmid": 711008,
+          "titulo": "TP 5: Excepciones",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-11-12T23:59:00-03:00"
+        },
+        {
+          "cmid": 711009,
+          "titulo": "Cuestionario 2",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-11-19T23:59:00-03:00"
+        },
+        {
+          "cmid": 711010,
+          "titulo": "Parcial 2",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-11-26T23:59:00-03:00"
+        },
+        {
+          "cmid": 711011,
+          "titulo": "Recuperatorio",
+          "tipo": "recuperatorio",
+          "obligatoria": false,
+          "vence": "2026-12-03T23:59:00-03:00"
+        },
+        {
+          "cmid": 711012,
+          "titulo": "Trabajo integrador",
+          "tipo": "tpi",
+          "obligatoria": true,
+          "vence": "2026-12-10T23:59:00-03:00"
+        },
+        {
+          "cmid": 711013,
+          "titulo": "Cuestionario 3",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-12-17T23:59:00-03:00"
+        }
+      ]
+    },
+    {
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG3",
+      "moodle_course_id": 9012,
+      "nombre_curso": "Programación III (Sede B, ficticia)",
+      "periodo": "2026-2C",
+      "carrera_codigo": "TUP",
+      "actividades": [
+        {
+          "cmid": 712000,
+          "titulo": "TP 1: API REST",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-09-17T23:59:00-03:00"
+        },
+        {
+          "cmid": 712001,
+          "titulo": "Cuestionario 1",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-09-24T23:59:00-03:00"
+        },
+        {
+          "cmid": 712002,
+          "titulo": "TP 2: Modelos y validación",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-01T23:59:00-03:00"
+        },
+        {
+          "cmid": 712003,
+          "titulo": "Foro de consultas 1",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-10-08T23:59:00-03:00"
+        },
+        {
+          "cmid": 712004,
+          "titulo": "TP 3: Persistencia",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-15T23:59:00-03:00"
+        },
+        {
+          "cmid": 712005,
+          "titulo": "Parcial 1",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-10-22T23:59:00-03:00"
+        },
+        {
+          "cmid": 712006,
+          "titulo": "TP 4: Relaciones",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-29T23:59:00-03:00"
+        },
+        {
+          "cmid": 712007,
+          "titulo": "Foro de consultas 2",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-11-05T23:59:00-03:00"
+        },
+        {
+          "cmid": 712008,
+          "titulo": "TP 5: Autenticación",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-11-12T23:59:00-03:00"
+        },
+        {
+          "cmid": 712009,
+          "titulo": "Cuestionario 2",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-11-19T23:59:00-03:00"
+        },
+        {
+          "cmid": 712010,
+          "titulo": "Parcial 2",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-11-26T23:59:00-03:00"
+        },
+        {
+          "cmid": 712011,
+          "titulo": "Recuperatorio",
+          "tipo": "recuperatorio",
+          "obligatoria": false,
+          "vence": "2026-12-03T23:59:00-03:00"
+        },
+        {
+          "cmid": 712012,
+          "titulo": "Trabajo integrador",
+          "tipo": "tpi",
+          "obligatoria": true,
+          "vence": "2026-12-10T23:59:00-03:00"
+        },
+        {
+          "cmid": 712013,
+          "titulo": "Cuestionario 3",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-12-17T23:59:00-03:00"
+        }
+      ]
+    },
+    {
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG4",
+      "moodle_course_id": 9013,
+      "nombre_curso": "Programación IV (Sede B, ficticia)",
+      "periodo": "2026-2C",
+      "carrera_codigo": "TUP",
+      "actividades": [
+        {
+          "cmid": 713000,
+          "titulo": "TP 1: Componentes",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-09-17T23:59:00-03:00"
+        },
+        {
+          "cmid": 713001,
+          "titulo": "Cuestionario 1",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-09-24T23:59:00-03:00"
+        },
+        {
+          "cmid": 713002,
+          "titulo": "TP 2: Estado",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-01T23:59:00-03:00"
+        },
+        {
+          "cmid": 713003,
+          "titulo": "Foro de consultas 1",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-10-08T23:59:00-03:00"
+        },
+        {
+          "cmid": 713004,
+          "titulo": "TP 3: Formularios",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-15T23:59:00-03:00"
+        },
+        {
+          "cmid": 713005,
+          "titulo": "Parcial 1",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-10-22T23:59:00-03:00"
+        },
+        {
+          "cmid": 713006,
+          "titulo": "TP 4: Rutas",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-10-29T23:59:00-03:00"
+        },
+        {
+          "cmid": 713007,
+          "titulo": "Foro de consultas 2",
+          "tipo": "otro",
+          "obligatoria": false,
+          "vence": "2026-11-05T23:59:00-03:00"
+        },
+        {
+          "cmid": 713008,
+          "titulo": "TP 5: Consumo de API",
+          "tipo": "tp",
+          "obligatoria": true,
+          "vence": "2026-11-12T23:59:00-03:00"
+        },
+        {
+          "cmid": 713009,
+          "titulo": "Cuestionario 2",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-11-19T23:59:00-03:00"
+        },
+        {
+          "cmid": 713010,
+          "titulo": "Parcial 2",
+          "tipo": "parcial",
+          "obligatoria": true,
+          "vence": "2026-11-26T23:59:00-03:00"
+        },
+        {
+          "cmid": 713011,
+          "titulo": "Recuperatorio",
+          "tipo": "recuperatorio",
+          "obligatoria": false,
+          "vence": "2026-12-03T23:59:00-03:00"
+        },
+        {
+          "cmid": 713012,
+          "titulo": "Trabajo integrador",
+          "tipo": "tpi",
+          "obligatoria": true,
+          "vence": "2026-12-10T23:59:00-03:00"
+        },
+        {
+          "cmid": 713013,
+          "titulo": "Cuestionario 3",
+          "tipo": "cuestionario",
+          "obligatoria": false,
+          "vence": "2026-12-17T23:59:00-03:00"
+        }
+      ]
+    }
+  ],
+  "comisiones": [
+    {
+      "clave": "sede-a-prog1-c1",
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG1",
+      "moodle_course_id": 9000,
+      "moodle_group_id": 90001,
+      "nombre": "Comisión 1",
+      "alumnos": 16,
+      "docentes": [
+        900001,
+        900500
+      ]
+    },
+    {
+      "clave": "sede-a-prog1-c2",
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG1",
+      "moodle_course_id": 9000,
+      "moodle_group_id": 90002,
+      "nombre": "Comisión 2",
+      "alumnos": 14,
+      "docentes": [
+        900002,
+        900500
+      ]
+    },
+    {
+      "clave": "sede-a-prog1-c3",
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG1",
+      "moodle_course_id": 9000,
+      "moodle_group_id": 90003,
+      "nombre": "Comisión 3",
+      "alumnos": 16,
+      "docentes": [
+        900003,
+        900500
+      ]
+    },
+    {
+      "clave": "sede-a-prog2-c1",
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG2",
+      "moodle_course_id": 9001,
+      "moodle_group_id": 90101,
+      "nombre": "Comisión 1",
+      "alumnos": 15,
+      "docentes": [
+        901001,
+        901500
+      ]
+    },
+    {
+      "clave": "sede-a-prog2-c2",
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG2",
+      "moodle_course_id": 9001,
+      "moodle_group_id": 90102,
+      "nombre": "Comisión 2",
+      "alumnos": 14,
+      "docentes": [
+        901002,
+        901500
+      ]
+    },
+    {
+      "clave": "sede-a-prog3-c1",
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG3",
+      "moodle_course_id": 9002,
+      "moodle_group_id": 90201,
+      "nombre": "Comisión 1",
+      "alumnos": 16,
+      "docentes": [
+        902001,
+        902500
+      ]
+    },
+    {
+      "clave": "sede-a-prog3-c2",
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG3",
+      "moodle_course_id": 9002,
+      "moodle_group_id": 90202,
+      "nombre": "Comisión 2",
+      "alumnos": 16,
+      "docentes": [
+        902002,
+        902500
+      ]
+    },
+    {
+      "clave": "sede-a-prog3-c3",
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG3",
+      "moodle_course_id": 9002,
+      "moodle_group_id": 90203,
+      "nombre": "Comisión 3",
+      "alumnos": 12,
+      "docentes": [
+        902003,
+        902500
+      ]
+    },
+    {
+      "clave": "sede-a-prog4-c1",
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG4",
+      "moodle_course_id": 9003,
+      "moodle_group_id": 90301,
+      "nombre": "Comisión 1",
+      "alumnos": 16,
+      "docentes": [
+        903001,
+        903500
+      ]
+    },
+    {
+      "clave": "sede-a-prog4-c2",
+      "campus_alias": "sede-a",
+      "materia_codigo": "PROG4",
+      "moodle_course_id": 9003,
+      "moodle_group_id": 90302,
+      "nombre": "Comisión 2",
+      "alumnos": 16,
+      "docentes": [
+        903002,
+        903500
+      ]
+    },
+    {
+      "clave": "sede-b-prog1-c1",
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG1",
+      "moodle_course_id": 9010,
+      "moodle_group_id": 91001,
+      "nombre": "Comisión 1",
+      "alumnos": 15,
+      "docentes": [
+        910001,
+        910500
+      ]
+    },
+    {
+      "clave": "sede-b-prog1-c2",
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG1",
+      "moodle_course_id": 9010,
+      "moodle_group_id": 91002,
+      "nombre": "Comisión 2",
+      "alumnos": 14,
+      "docentes": [
+        910002,
+        910500
+      ]
+    },
+    {
+      "clave": "sede-b-prog2-c1",
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG2",
+      "moodle_course_id": 9011,
+      "moodle_group_id": 91101,
+      "nombre": "Comisión 1",
+      "alumnos": 15,
+      "docentes": [
+        911001,
+        911500
+      ]
+    },
+    {
+      "clave": "sede-b-prog2-c2",
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG2",
+      "moodle_course_id": 9011,
+      "moodle_group_id": 91102,
+      "nombre": "Comisión 2",
+      "alumnos": 15,
+      "docentes": [
+        911002,
+        911500
+      ]
+    },
+    {
+      "clave": "sede-b-prog3-c1",
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG3",
+      "moodle_course_id": 9012,
+      "moodle_group_id": 91201,
+      "nombre": "Comisión 1",
+      "alumnos": 12,
+      "docentes": [
+        912001,
+        912500
+      ]
+    },
+    {
+      "clave": "sede-b-prog3-c2",
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG3",
+      "moodle_course_id": 9012,
+      "moodle_group_id": 91202,
+      "nombre": "Comisión 2",
+      "alumnos": 15,
+      "docentes": [
+        912002,
+        912500
+      ]
+    },
+    {
+      "clave": "sede-b-prog4-c1",
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG4",
+      "moodle_course_id": 9013,
+      "moodle_group_id": 91301,
+      "nombre": "Comisión 1",
+      "alumnos": 15,
+      "docentes": [
+        913001,
+        913500
+      ]
+    },
+    {
+      "clave": "sede-b-prog4-c2",
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG4",
+      "moodle_course_id": 9013,
+      "moodle_group_id": 91302,
+      "nombre": "Comisión 2",
+      "alumnos": 16,
+      "docentes": [
+        913002,
+        913500
+      ]
+    },
+    {
+      "clave": "sede-b-prog4-c3",
+      "campus_alias": "sede-b",
+      "materia_codigo": "PROG4",
+      "moodle_course_id": 9013,
+      "moodle_group_id": 91303,
+      "nombre": "Comisión 3",
+      "alumnos": 15,
+      "docentes": [
+        913003,
+        913500
+      ]
+    }
+  ],
+  "docentes": [
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 900001,
+      "nombre": "Bocalán, Yolvén",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 900002,
+      "nombre": "Velasquel, Quenia",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 900003,
+      "nombre": "Valdesar, Jarilda",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 900500,
+      "nombre": "Sandoval-Prueba, Fandor",
+      "rol": "profesor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 901001,
+      "nombre": "Abelmar, Lunel",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 901002,
+      "nombre": "Muñarte, Brenzo",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 901500,
+      "nombre": "Salvedra, Domerio",
+      "rol": "profesor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 902001,
+      "nombre": "Cardenoso, Hurbano",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 902002,
+      "nombre": "Tolmedo, Mirtán",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 902003,
+      "nombre": "Galdrez, Ánsel",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 902500,
+      "nombre": "Sandoval-Prueba, Belmira",
+      "rol": "profesor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 903001,
+      "nombre": "Lasparro, Brenzo",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 903002,
+      "nombre": "Echenave, Gelsia",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 903500,
+      "nombre": "Urdangas, Éfora",
+      "rol": "profesor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 910001,
+      "nombre": "Calderán, Ñandor",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 910002,
+      "nombre": "Marquelio, Sabrenia",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 910500,
+      "nombre": "Kalmeda, Brenzo",
+      "rol": "profesor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 911001,
+      "nombre": "Aguirrel, Nubiel",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 911002,
+      "nombre": "Castañel, Wilmara",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 911500,
+      "nombre": "Zabaleta-Ejemplo, Elbira",
+      "rol": "profesor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 912001,
+      "nombre": "Irigoyo, Brenzo",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 912002,
+      "nombre": "Marquelio, Yolvén",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 912500,
+      "nombre": "Rubiñal, Gaspia",
+      "rol": "profesor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 913001,
+      "nombre": "Ibarvel, Calixa",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 913002,
+      "nombre": "Hualtín, Orlanda",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 913003,
+      "nombre": "Sandoval-Prueba, Sabrenia",
+      "rol": "tutor"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 913500,
+      "nombre": "Salvedra, Vendelio",
+      "rol": "profesor"
+    }
+  ],
+  "usuarios": [
+    {
+      "email": "admin@example.edu",
+      "nombre": "Admin Ficticio",
+      "rol": "admin",
+      "alcances": []
+    },
+    {
+      "email": "coord.tup@example.edu",
+      "nombre": "Coordinación de carrera Ficticia",
+      "rol": "coordinacion_carrera",
+      "alcances": [
+        {
+          "tipo": "carrera",
+          "carrera_codigo": "TUP"
+        }
+      ]
+    },
+    {
+      "email": "lectura@example.edu",
+      "nombre": "Lectura Ficticia",
+      "rol": "lectura",
+      "alcances": [
+        {
+          "tipo": "carrera",
+          "carrera_codigo": "TUP"
+        }
+      ]
+    },
+    {
+      "email": "coord.materia.prog1@example.edu",
+      "nombre": "Coordinación de Programación I Ficticia",
+      "rol": "coordinacion_materia",
+      "alcances": [
+        {
+          "tipo": "dictado",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG1",
+          "moodle_course_id": 9000
+        },
+        {
+          "tipo": "dictado",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG1",
+          "moodle_course_id": 9010
+        }
+      ]
+    },
+    {
+      "email": "coord.materia.prog2@example.edu",
+      "nombre": "Coordinación de Programación II Ficticia",
+      "rol": "coordinacion_materia",
+      "alcances": [
+        {
+          "tipo": "dictado",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG2",
+          "moodle_course_id": 9001
+        },
+        {
+          "tipo": "dictado",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG2",
+          "moodle_course_id": 9011
+        }
+      ]
+    },
+    {
+      "email": "coord.materia.prog3@example.edu",
+      "nombre": "Coordinación de Programación III Ficticia",
+      "rol": "coordinacion_materia",
+      "alcances": [
+        {
+          "tipo": "dictado",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG3",
+          "moodle_course_id": 9002
+        },
+        {
+          "tipo": "dictado",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG3",
+          "moodle_course_id": 9012
+        }
+      ]
+    },
+    {
+      "email": "coord.materia.prog4@example.edu",
+      "nombre": "Coordinación de Programación IV Ficticia",
+      "rol": "coordinacion_materia",
+      "alcances": [
+        {
+          "tipo": "dictado",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG4",
+          "moodle_course_id": 9003
+        },
+        {
+          "tipo": "dictado",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG4",
+          "moodle_course_id": 9013
+        }
+      ]
+    },
+    {
+      "email": "tutor.a1c1@example.edu",
+      "nombre": "Tutor Sede A PROG1 C1 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG1",
+          "moodle_group_id": 90001
+        }
+      ]
+    },
+    {
+      "email": "tutor.a1c2@example.edu",
+      "nombre": "Tutor Sede A PROG1 C2 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG1",
+          "moodle_group_id": 90002
+        }
+      ]
+    },
+    {
+      "email": "tutor.a1c3@example.edu",
+      "nombre": "Tutor Sede A PROG1 C3 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG1",
+          "moodle_group_id": 90003
+        }
+      ]
+    },
+    {
+      "email": "tutor.a2c1@example.edu",
+      "nombre": "Tutor Sede A PROG2 C1 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG2",
+          "moodle_group_id": 90101
+        }
+      ]
+    },
+    {
+      "email": "tutor.a2c2@example.edu",
+      "nombre": "Tutor Sede A PROG2 C2 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG2",
+          "moodle_group_id": 90102
+        }
+      ]
+    },
+    {
+      "email": "tutor.a3c1@example.edu",
+      "nombre": "Tutor Sede A PROG3 C1 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG3",
+          "moodle_group_id": 90201
+        }
+      ]
+    },
+    {
+      "email": "tutor.a3c2@example.edu",
+      "nombre": "Tutor Sede A PROG3 C2 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG3",
+          "moodle_group_id": 90202
+        }
+      ]
+    },
+    {
+      "email": "tutor.a3c3@example.edu",
+      "nombre": "Tutor Sede A PROG3 C3 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG3",
+          "moodle_group_id": 90203
+        }
+      ]
+    },
+    {
+      "email": "tutor.a4c1@example.edu",
+      "nombre": "Tutor Sede A PROG4 C1 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG4",
+          "moodle_group_id": 90301
+        }
+      ]
+    },
+    {
+      "email": "tutor.a4c2@example.edu",
+      "nombre": "Tutor Sede A PROG4 C2 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-a",
+          "materia_codigo": "PROG4",
+          "moodle_group_id": 90302
+        }
+      ]
+    },
+    {
+      "email": "tutor.b1c1@example.edu",
+      "nombre": "Tutor Sede B PROG1 C1 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG1",
+          "moodle_group_id": 91001
+        }
+      ]
+    },
+    {
+      "email": "tutor.b1c2@example.edu",
+      "nombre": "Tutor Sede B PROG1 C2 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG1",
+          "moodle_group_id": 91002
+        }
+      ]
+    },
+    {
+      "email": "tutor.b2c1@example.edu",
+      "nombre": "Tutor Sede B PROG2 C1 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG2",
+          "moodle_group_id": 91101
+        }
+      ]
+    },
+    {
+      "email": "tutor.b2c2@example.edu",
+      "nombre": "Tutor Sede B PROG2 C2 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG2",
+          "moodle_group_id": 91102
+        }
+      ]
+    },
+    {
+      "email": "tutor.b3c1@example.edu",
+      "nombre": "Tutor Sede B PROG3 C1 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG3",
+          "moodle_group_id": 91201
+        }
+      ]
+    },
+    {
+      "email": "tutor.b3c2@example.edu",
+      "nombre": "Tutor Sede B PROG3 C2 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG3",
+          "moodle_group_id": 91202
+        }
+      ]
+    },
+    {
+      "email": "tutor.b4c1@example.edu",
+      "nombre": "Tutor Sede B PROG4 C1 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG4",
+          "moodle_group_id": 91301
+        }
+      ]
+    },
+    {
+      "email": "tutor.b4c2@example.edu",
+      "nombre": "Tutor Sede B PROG4 C2 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG4",
+          "moodle_group_id": 91302
+        }
+      ]
+    },
+    {
+      "email": "tutor.b4c3@example.edu",
+      "nombre": "Tutor Sede B PROG4 C3 Ficticio",
+      "rol": "tutor",
+      "alcances": [
+        {
+          "tipo": "comision",
+          "campus_alias": "sede-b",
+          "materia_codigo": "PROG4",
+          "moodle_group_id": 91303
+        }
+      ]
+    }
+  ]
+}

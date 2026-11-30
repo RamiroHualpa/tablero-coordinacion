@@ -37,12 +37,12 @@
 
 ## 6. Generador de datos sintéticos
 
-- [ ] 6.1 Crear el paquete `generador_sintetico` en `herramientas/` con el derivador de subsemillas, las listas de nombres ficticios y la configuración de campus, materias y comisiones; verificar con una prueba de determinismo (dos ejecuciones idénticas).
-- [ ] 6.2 Implementar el modelo de perfiles y trayectorias (`al_dia`, `atrasado`, `en_riesgo`, `abandono`, `baja`) y la generación de actividades; verificar con pruebas de las condiciones de cada perfil de la spec.
-- [ ] 6.2b Hacer que el generador informe `acceso_materia` y `acceso_campus` (`registrado` con fecha para quien ingresó, `nunca` con `null` para quien no, y algunos `sin_dato` con `null`); verificar que los perfiles `abandono` y `baja` incluyen casos de `nunca` y que ningún documento produce `ACCESO_INCOHERENTE`.
-- [ ] 6.3 Implementar la generación de snapshots (matriz completa, hash, validación interna) y de `catalogo.json`, `perfiles.json` y `manifiesto.json`; verificar que ambos validadores aceptan el 100 % de la salida.
-- [ ] 6.4 Implementar `--cortes N` encadenados y el perfil `volumen`; verificar la coherencia entre cortes (ninguna entrega desaparece) y las cantidades del perfil.
-- [ ] 6.5 Generar y versionar el conjunto `chico` en `contrato/ejemplos/sinteticos/` (menos de 2 MiB); verificar con la prueba de regeneración y con la guardia de datos personales.
+- [x] 6.1 Crear el paquete `generador_sintetico` en `herramientas/` con el derivador de subsemillas, las listas de nombres ficticios y la configuración de campus, materias y comisiones; verificar con una prueba de determinismo (dos ejecuciones idénticas).
+- [x] 6.2 Implementar el modelo de perfiles y trayectorias (`al_dia`, `atrasado`, `en_riesgo`, `abandono`, `baja`) y la generación de actividades; verificar con pruebas de las condiciones de cada perfil de la spec.
+- [x] 6.2b Hacer que el generador informe `acceso_materia` y `acceso_campus` (`registrado` con fecha para quien ingresó, `nunca` con `null` para quien no, y algunos `sin_dato` con `null`); verificar que los perfiles `abandono` y `baja` incluyen casos de `nunca` y que ningún documento produce `ACCESO_INCOHERENTE`.
+- [x] 6.3 Implementar la generación de snapshots (matriz completa, hash, validación interna) y de `catalogo.json`, `perfiles.json` y `manifiesto.json`; verificar que ambos validadores aceptan el 100 % de la salida.
+- [x] 6.4 Implementar `--cortes N` encadenados y el perfil `volumen`; verificar la coherencia entre cortes (ninguna entrega desaparece) y las cantidades del perfil.
+- [x] 6.5 Generar y versionar el conjunto `chico` en `contrato/ejemplos/sinteticos/` (menos de 2 MiB); verificar con la prueba de regeneración y con la guardia de datos personales.
 
 ## 7. Cierre del change
 

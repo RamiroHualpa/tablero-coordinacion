@@ -12,6 +12,8 @@ El snapshot es lo único que se dicen entre sí la skill de relevamiento (Python
 | Vectores del hash canónico | `vectores/hash.json` |
 | Validador y tipos TypeScript (`@tablero/contrato`) | `src/` |
 | Validador Python (`contrato_tablero`) | `python/` |
+| Datos sintéticos (conjunto `chico` versionado) | `ejemplos/sinteticos/` |
+| Generador de datos sintéticos | `../herramientas/generador_sintetico/` |
 
 ## Qué es un snapshot
 
@@ -149,6 +151,30 @@ python herramientas/generador_sintetico/construir_ejemplos.py --verificar  # fal
 
 - **TypeScript**: `src/tipos.generado.ts` se genera del esquema con `npm run generar -w contrato` (está versionado, y la CI falla si regenerar produce diferencias).
 - **Python**: `contrato_tablero.tipos` tiene `TypedDict` escritos a mano; una prueba compara sus claves con las propiedades del esquema.
+
+## Datos sintéticos
+
+`ejemplos/sinteticos/` es el conjunto **`chico`** de una carrera ficticia completa (2 campus, Programación I a IV, 19 comisiones, 12 a 16 alumnos por comisión y 14 actividades semanales), producido por `herramientas/generador_sintetico`. Sirve de insumo para probar la base, los indicadores y el tablero sin tocar información personal. Es determinista: la misma semilla da los mismos bytes en cualquier PC con Python 3.11 o superior.
+
+```bash
+# Desde la raíz del repositorio (con `python -m pip install -e herramientas[dev] -e contrato/python`).
+python -m generador_sintetico --salida contrato/ejemplos/sinteticos             # reescribe el conjunto chico
+python -m generador_sintetico --salida contrato/ejemplos/sinteticos --verificar # falla si difiere del disco
+python -m generador_sintetico --perfil volumen --cortes 4 --salida <carpeta>    # 20 comisiones de 25 alumnos y 30 actividades; no se versiona
+```
+
+Opciones: `--semilla` (por defecto `20261129`), `--perfil chico|volumen` (por defecto `chico`), `--cortes N` (cortes semanales consecutivos que terminan en el corte final, por defecto 1; cada corte parte del anterior: una entrega hecha no desaparece) y `--salida` (carpeta que debe estar vacía o ser una salida anterior del generador).
+
+Contenido de la salida:
+
+- `cortes/AAAA-MM-DD/<comision>.json`: un snapshot por comisión y por corte. En el conjunto `chico` hay un solo corte (2026-11-20) con las 19 comisiones, y `serie/AAAA-MM-DD/<comision>.json` agrega una serie de 4 cortes semanales de `sede-a-prog1-c1`.
+- `catalogo.json`: carrera, campus, periodo, materias, dictados (con el tipo y la obligatoriedad de cada actividad), comisiones, docentes y usuarios ficticios del tablero (`@example.edu`) con su rol y alcance.
+- `perfiles.json`: la **verdad de referencia** de cada alumno (`al_dia`, `atrasado`, `en_riesgo`, `abandono` o `baja`). Nunca viaja dentro de un snapshot: el esquema lo rechazaría.
+- `manifiesto.json`: SHA-256, tamaño y cantidades de cada archivo.
+
+Los snapshots no tienen emails y llevan `generado.herramienta` = `generador-sintetico <versión>`; los ids caen en rangos reservados (alumnos desde 500000, docentes desde 900000, cursos desde 9000, grupos desde 90000, `cmid` desde 700000). Los nombres salen de listas inventadas que no corresponden a personas reales.
+
+Una prueba de Python regenera el conjunto `chico` y lo compara byte a byte con la carpeta versionada, y otra de TypeScript (`src/sinteticos.test.ts`) verifica que `@tablero/contrato` acepta el 100 % de sus snapshots. Esta carpeta no forma parte de `ejemplos/casos.json`.
 
 ## Desarrollo
 

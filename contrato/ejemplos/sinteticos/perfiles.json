@@ -1,0 +1,2316 @@
+{
+  "version": 1,
+  "generador": "generador-sintetico 1.0.0",
+  "semilla": 20261129,
+  "vigente_en": "2026-11-20T10:00:00-03:00",
+  "alumnos": [
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500000,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500001,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500002,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-22T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500003,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-29T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500004,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500005,
+      "perfil": "abandono",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500006,
+      "perfil": "baja",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500007,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500008,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500009,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500010,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500100,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500101,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500102,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500103,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500104,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500105,
+      "perfil": "abandono",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500106,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500107,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500108,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500200,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500201,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500202,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500203,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500204,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500205,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500206,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500207,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500208,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500209,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500210,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 500211,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 510000,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 510001,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 510002,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 510003,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 510004,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 510100,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 510101,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 510102,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 510103,
+      "perfil": "abandono",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520000,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-29T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520001,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520002,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520003,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520004,
+      "perfil": "baja",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520005,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520100,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520101,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-22T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520102,
+      "perfil": "abandono",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520103,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520104,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520105,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520200,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520201,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520202,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 520203,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530000,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530001,
+      "perfil": "abandono",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530002,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530003,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530004,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530005,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530006,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530007,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530008,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530009,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-29T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530010,
+      "perfil": "baja",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530100,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530101,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-29T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530102,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530103,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530104,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530105,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530106,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530107,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530108,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-22T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530109,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 530110,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550000,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550001,
+      "perfil": "abandono",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550002,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-29T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550003,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550004,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550100,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550101,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550102,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550103,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550104,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550200,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550201,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550202,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-29T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 550203,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560000,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560001,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-22T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560002,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560003,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-22T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560004,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560100,
+      "perfil": "baja",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560101,
+      "perfil": "abandono",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560102,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560103,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560104,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560200,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560201,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560202,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-22T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 560203,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570000,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570001,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570002,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570003,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570004,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570100,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570101,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570102,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570103,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570104,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-22T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570200,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570201,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570202,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-a",
+      "moodle_user_id": 570203,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600000,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600001,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600002,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600003,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600004,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600005,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600006,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600007,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-29T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600008,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600009,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600100,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600101,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600102,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600103,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600104,
+      "perfil": "abandono",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600105,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600106,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600107,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 600108,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG1"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-22T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610000,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610001,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610002,
+      "perfil": "abandono",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610003,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610004,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610005,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610100,
+      "perfil": "baja",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610101,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610102,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610103,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 610104,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 620000,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 620001,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 620002,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 620003,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 620100,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 620101,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 620102,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 620103,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 620104,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630000,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630001,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-29T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630002,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630003,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630004,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630005,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630006,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630007,
+      "perfil": "abandono",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630008,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630009,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630010,
+      "perfil": "abandono",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630100,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630101,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630102,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630103,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630104,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630105,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630106,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630107,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630108,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630109,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630110,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630200,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630201,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630202,
+      "perfil": "abandono",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630203,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630204,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630205,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630206,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630207,
+      "perfil": "abandono",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630208,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630209,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 630210,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 650000,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 650001,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 650002,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 650003,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 650004,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 650100,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 650101,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 650102,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 650103,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 650104,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG1",
+        "PROG2"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 660000,
+      "perfil": "abandono",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 660001,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 660002,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 660003,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 660100,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 660101,
+      "perfil": "abandono",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 660102,
+      "perfil": "abandono",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 660103,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 660104,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG2",
+        "PROG3"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670000,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-29T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670001,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670002,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670003,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670100,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": true,
+      "al_dia_hasta": "2026-10-22T23:59:00-03:00"
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670101,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670102,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670103,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670104,
+      "perfil": "en_riesgo",
+      "materias": [
+        "PROG3",
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670200,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670201,
+      "perfil": "abandono",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670202,
+      "perfil": "atrasado",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    },
+    {
+      "campus_alias": "sede-b",
+      "moodle_user_id": 670203,
+      "perfil": "al_dia",
+      "materias": [
+        "PROG4"
+      ],
+      "giro": false,
+      "al_dia_hasta": null
+    }
+  ]
+}
