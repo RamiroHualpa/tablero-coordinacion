@@ -308,12 +308,10 @@ describe('vista Comisión: errores', () => {
     montar(`/comision/${id}`, {
       fallar: (info) => (info.tabla === 'resultado' && !info.head ? { message: 'Caída simulada', code: 'XX', esRed: true } : null),
     });
-    await waitFor(
-      () => {
-        expect(screen.getAllByRole('button', { name: 'Reintentar' }).length).toBeGreaterThan(0);
-      },
-      { timeout: 5000 },
-    );
+    // Sin timeout propio: vale el de `pruebas/preparar.ts` (10 s), pensado para la suite en paralelo.
+    await waitFor(() => {
+      expect(screen.getAllByRole('button', { name: 'Reintentar' }).length).toBeGreaterThan(0);
+    });
     expect(screen.getByRole('heading', { name: 'Comisión', level: 2 })).toBeInTheDocument();
     expect(screen.getAllByLabelText('Comisión').length).toBeGreaterThan(0);
   });
@@ -348,5 +346,47 @@ describe('vista Comisión: reglas de presentación', () => {
     const { container } = montar(`/comision/${id}`);
     await screen.findByRole('table', { name: 'Matriz alumno por actividad' });
     await verificarAccesibilidad(container);
+  });
+});
+
+describe('vista Comisión: enlaces con selección (desde una alerta)', () => {
+  it('x.estado=inactivo,en_riesgo deja en el padrón solo esos estados y se puede quitar', async () => {
+    const { seed } = montar(`/comision/${comisionDe(crearDemo().seed, 'PROG1', 'Comisión 1').id}?x.estado=inactivo,en_riesgo`);
+    const { id } = comisionDe(seed, 'PROG1', 'Comisión 1');
+    const todos = inscripcionesDe(seed, id);
+    const enDesercion = todos.filter((e) => e.estado?.clasificacion === 'inactivo' || e.estado?.clasificacion === 'en_riesgo');
+    expect(enDesercion.length).toBeGreaterThan(0);
+
+    expect(await screen.findByRole('heading', { name: `Padrón (${String(enDesercion.length)})` })).toBeInTheDocument();
+    const estados = filasDe('Padrón de la comisión')
+      .filter(hayCeldas)
+      .map((f) => within(f).getAllByRole('cell')[2]?.textContent ?? '');
+    expect(estados.every((t) => t.includes('Inactivo') || t.includes('En riesgo'))).toBe(true);
+
+    const campo = screen.getAllByLabelText('Filtrar por estado').find((e) => e.tagName === 'INPUT');
+    if (campo === undefined) throw new Error('Falta el campo de estado');
+    fireEvent.keyDown(campo, { key: 'Backspace' });
+    fireEvent.keyDown(campo, { key: 'Backspace' });
+    expect(await screen.findByRole('heading', { name: `Padrón (${String(todos.length)})` })).toBeInTheDocument();
+    expect(screen.getByTestId('url').textContent).not.toContain('x.estado');
+  });
+
+  it('x.actividad deja en la matriz solo esa actividad, con «Ver todas las actividades»', async () => {
+    const semilla = crearDemo().seed;
+    const { dictado, id } = comisionDe(semilla, 'PROG1', 'Comisión 1');
+    const actividades = (semilla.tablas.actividad as unknown as { id: string; dictado_id: string; titulo: string; incluida: boolean }[])
+      .filter((a) => a.dictado_id === dictado.id && a.incluida);
+    const elegida = requerido(actividades[0], 'una actividad incluida');
+    montar(`/comision/${id}?x.actividad=${elegida.id}`);
+
+    const tabla = await screen.findByRole('table', { name: 'Matriz alumno por actividad' });
+    const encabezados = within(tabla).getAllByRole('columnheader').map((c) => c.textContent);
+    expect(encabezados.some((t) => t.includes(elegida.titulo))).toBe(true);
+    expect(encabezados.length).toBe(2);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ver todas las actividades' }));
+    await waitFor(() => {
+      expect(within(screen.getByRole('table', { name: 'Matriz alumno por actividad' })).getAllByRole('columnheader').length).toBe(actividades.length + 1);
+    });
   });
 });

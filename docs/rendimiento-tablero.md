@@ -24,10 +24,11 @@ Mediciones del build demo (`npm -w app run build:demo`) servido en local con un 
 
 | Archivo | Tamaño | gzip |
 |---|---|---|
-| `index` (aplicación) | 690 kB | 212 kB |
+| `index` (aplicación) | 727 kB (690 kB en el change 8) | 224 kB |
 | `echarts` (se carga aparte, al dibujar el primer gráfico) | 621 kB | 211 kB |
 | `seed` (solo en el build demo) | 1,49 MB | 233 kB |
 | CSS | 253 kB | 37 kB |
+| Vistas de los changes 9 a 12 (se cargan al abrirlas) | Explorador 143 kB, Alertas 35 kB, Planificación 33 kB; editor de reglas 431 kB | 47, 12, 11 y 140 kB |
 
 El build real no incluye el seed y el demo no incluye supabase-js (lo verifica `app/src/nucleo/builds.test.ts`).
 Pendiente para el change 13: medir el build real contra un proyecto de Supabase.

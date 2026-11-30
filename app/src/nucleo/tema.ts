@@ -56,9 +56,28 @@ export function escalaCalor(esquema: EsquemaColor): readonly string[] {
   return esquema === 'dark' ? ESCALA_OSCURA : ESCALA_CLARA;
 }
 
+/**
+ * Escala secuencial neutra de un solo tono (azul, de menor a mayor): «más» se ve más intenso sin sugerir
+ * que sea bueno ni malo. Es la que corresponde a medidas genéricas (explorador), donde lo alto puede ser
+ * bueno (entregas) o malo (deserción).
+ */
+const NEUTRA_CLARA = ['#f7fbff', '#deebf7', '#c6dbef', '#9ecae1', '#6baed6', '#4292c6', '#2171b5', '#08519c'];
+const NEUTRA_OSCURA = ['#262c36', '#22324a', '#1f3a5e', '#1d4472', '#1f5087', '#2b62a0', '#3f78b9', '#5b93d3'];
+
+export function escalaNeutra(esquema: EsquemaColor): readonly string[] {
+  return esquema === 'dark' ? NEUTRA_OSCURA : NEUTRA_CLARA;
+}
+
+export type TipoEscala = 'calor' | 'neutra';
+
 /** Color de la escala para `valor` dentro de `dominio` (se acota a los extremos). */
-export function colorDeEscala(esquema: EsquemaColor, valor: number, dominio: readonly [number, number]): string {
-  const escala = escalaCalor(esquema);
+export function colorDeEscala(
+  esquema: EsquemaColor,
+  valor: number,
+  dominio: readonly [number, number],
+  tipo: TipoEscala = 'calor',
+): string {
+  const escala = tipo === 'neutra' ? escalaNeutra(esquema) : escalaCalor(esquema);
   const [minimo, maximo] = dominio;
   const fraccion = maximo === minimo ? 0 : Math.min(1, Math.max(0, (valor - minimo) / (maximo - minimo)));
   const indice = Math.round(fraccion * (escala.length - 1));

@@ -1,18 +1,16 @@
-import { Alert, Anchor, Button, Group, List, Select, SimpleGrid, Stack, Text, Title } from '@mantine/core';
-import { useMemo, useState } from 'react';
+import { Alert, Anchor, Button, Group, List, MultiSelect, Select, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { useCatalogo, useDetalleDictado } from '../../datos/consultas';
 import type { ComisionCompleta } from '../../datos/consultas';
-import { useEnlaceConFiltros, useFiltros } from '../../filtros';
+import { useEnlaceConFiltros, useFiltros, useSeleccionCruzada } from '../../filtros';
 import { Cargando, EstadoError, EstadoVacio, formatearEntero, PanelSeguro, TablaDatos, TarjetaKpi } from '../../ui';
 import type { ColumnaTabla } from '../../ui';
 import { AvisoDeReglas, CeldaDeEntrega, InsigniaEstado } from './componentes';
 import { armarComision, describirResultado, ETIQUETAS_EN_ORDEN, resumirComision, TEXTO_ETIQUETA } from './datos/armarComision';
 import type { ComisionArmada, FilaPadron } from './datos/armarComision';
 import { enlacePerfilMoodle } from './datos/enlaces';
-
-const TODOS = 'todos';
 
 function nombreDeComision(c: ComisionCompleta): string {
   return `${c.materia.codigo} · ${c.comision.nombre}`;
@@ -188,9 +186,11 @@ function Contacto({ completa }: { completa: ComisionCompleta }) {
 function Padron({ armada }: { armada: ComisionArmada }) {
   const navegar = useNavigate();
   const enlace = useEnlaceConFiltros();
-  const [estado, setEstado] = useState<string>(TODOS);
-  const presentes = ETIQUETAS_EN_ORDEN.filter((e) => armada.padron.some((f) => f.etiqueta === e));
-  const filas = estado === TODOS ? armada.padron : armada.padron.filter((f) => f.etiqueta === estado);
+  // El filtro de estado vive en la URL (`x.estado`): así llega ya aplicado desde una alerta de deserción.
+  const { seleccion, alternar, quitar } = useSeleccionCruzada('comision');
+  const estados = (seleccion.estado ?? []).filter((e) => (ETIQUETAS_EN_ORDEN as readonly string[]).includes(e));
+  const presentes = ETIQUETAS_EN_ORDEN.filter((e) => armada.padron.some((f) => f.etiqueta === e) || estados.includes(e));
+  const filas = estados.length === 0 ? armada.padron : armada.padron.filter((f) => estados.includes(f.etiqueta));
   const columnas = useMemo<ColumnaTabla<FilaPadron>[]>(
     () => [
       { id: 'apellido', titulo: 'Apellido', valor: (f) => f.apellido },
@@ -222,15 +222,18 @@ function Padron({ armada }: { armada: ComisionArmada }) {
         <Title order={3} size="h5">
           Padrón ({formatearEntero(filas.length)})
         </Title>
-        <Select
+        <MultiSelect
           label="Filtrar por estado"
-          data={[{ value: TODOS, label: 'Todos' }, ...presentes.map((e) => ({ value: e, label: TEXTO_ETIQUETA[e] }))]}
-          value={estado}
-          onChange={(valor) => {
-            setEstado(valor ?? TODOS);
+          placeholder={estados.length === 0 ? 'Todos' : undefined}
+          data={presentes.map((e) => ({ value: e, label: TEXTO_ETIQUETA[e] }))}
+          value={estados}
+          onChange={(valores) => {
+            for (const e of estados) if (!valores.includes(e)) quitar('estado', e);
+            for (const e of valores) if (!estados.includes(e)) alternar('estado', e, { sumar: true });
           }}
-          allowDeselect={false}
-          w={220}
+          clearable
+          clearButtonProps={{ 'aria-label': 'Quitar el filtro de estado' }}
+          w={280}
         />
       </Group>
       <TablaDatos
@@ -248,7 +251,14 @@ function Padron({ armada }: { armada: ComisionArmada }) {
 }
 
 function Matriz({ armada }: { armada: ComisionArmada }) {
-  const actividades = armada.actividades;
+  // `x.actividad` (por ejemplo desde una alerta de entrega baja) deja solo esas columnas.
+  const { seleccion, quitar } = useSeleccionCruzada('comision');
+  const elegidas = new Set(seleccion.actividad ?? []);
+  const filtradas = armada.actividades.filter((a) => elegidas.has(a.id));
+  const actividades = filtradas.length > 0 ? filtradas : armada.actividades;
+  const verTodas = () => {
+    for (const id of elegidas) quitar('actividad', id);
+  };
   const columnas = useMemo<ColumnaTabla<FilaPadron>[]>(
     () => [
       { id: 'alumno', titulo: 'Alumno', valor: (f) => f.nombre, ancho: 200 },
@@ -273,6 +283,16 @@ function Matriz({ armada }: { armada: ComisionArmada }) {
       <Text size="xs" c="dimmed">
         Las actividades siguen el orden de vencimiento. ✓ entregada o corregida, ◐ borrador, ✗ sin entrega, – no aplica.
       </Text>
+      {filtradas.length > 0 && (
+        <Group gap="xs">
+          <Text size="sm" role="status">
+            {filtradas.length === 1 ? 'Mostrando solo la actividad elegida.' : `Mostrando ${String(filtradas.length)} actividades elegidas.`}
+          </Text>
+          <Button size="xs" variant="subtle" onClick={verTodas}>
+            Ver todas las actividades
+          </Button>
+        </Group>
+      )}
       <TablaDatos etiqueta="Matriz alumno por actividad" columnas={columnas} filas={armada.padron} idFila={(f) => f.id} alto={480} />
     </Stack>
   );

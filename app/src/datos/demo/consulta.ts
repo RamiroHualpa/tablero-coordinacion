@@ -15,7 +15,10 @@ export interface ContextoConsulta {
   /** Todas las filas de la tabla, para mutar en memoria. */
   almacen: () => Fila[];
   puedeLeer: (fila: Fila) => boolean;
-  puedeEscribir: () => boolean;
+  /** Sin `fila`, permiso sobre la tabla; con `fila`, permiso sobre esa fila (políticas por fila). */
+  puedeEscribir: (fila?: Fila) => boolean;
+  /** Si la tabla tiene columna `id` (se genera al insertar aunque la tabla esté vacía). */
+  tieneId?: boolean;
   /** Se llama tras una mutación para que los observadores del cliente se enteren. */
   alMutar: () => void;
 }
@@ -134,25 +137,28 @@ export function crearConsultaDemo<T>(contexto: ContextoConsulta): Consulta<T> {
     if (estado.operacion === 'insert' || estado.operacion === 'upsert') return insertar();
 
     const coincidentes = contexto.visibles().filter((f) => estado.predicados.every((p) => p(f)));
+    // Como el USING de las políticas de UPDATE y DELETE: las filas que no se pueden escribir no se tocan.
+    const escribibles = (): Fila[] => coincidentes.filter((f) => contexto.puedeEscribir(f));
 
     if (estado.operacion === 'update') {
       if (!contexto.puedeEscribir()) return denegado();
       const cambios = estado.valores as Fila;
       validarColumnas(muestra, Object.keys(cambios));
-      const afectadas = coincidentes.map((fila) => Object.assign(fila, copiar(cambios)));
+      const afectadas = escribibles().map((fila) => Object.assign(fila, copiar(cambios)));
       contexto.alMutar();
       return respuestaDeMutacion(afectadas);
     }
     if (estado.operacion === 'delete') {
       if (!contexto.puedeEscribir()) return denegado();
       const almacen = contexto.almacen();
-      const quitar = new Set(coincidentes);
+      const borradas = escribibles();
+      const quitar = new Set(borradas);
       for (let i = almacen.length - 1; i >= 0; i -= 1) {
         const fila = almacen[i];
         if (fila !== undefined && quitar.has(fila)) almacen.splice(i, 1);
       }
       contexto.alMutar();
-      return respuestaDeMutacion(coincidentes);
+      return respuestaDeMutacion(borradas);
     }
 
     // select
@@ -183,6 +189,8 @@ export function crearConsultaDemo<T>(contexto: ContextoConsulta): Consulta<T> {
     for (const entrante of entrantes) {
       validarColumnas(muestra, Object.keys(entrante));
       const fila = copiar(entrante);
+      // Como el WITH CHECK de la política de INSERT.
+      if (!contexto.puedeEscribir(fila)) return denegado();
       if (estado.operacion === 'upsert') {
         const clave = estado.onConflict ?? 'id';
         const columnas = clave.split(',').map((c) => c.trim());
@@ -193,7 +201,8 @@ export function crearConsultaDemo<T>(contexto: ContextoConsulta): Consulta<T> {
           continue;
         }
       }
-      if (muestra !== undefined && 'id' in muestra && fila.id === undefined) fila.id = crypto.randomUUID();
+      const conId = muestra === undefined ? contexto.tieneId === true : 'id' in muestra;
+      if (conId && fila.id === undefined) fila.id = crypto.randomUUID();
       almacen.push(fila);
       resultado.push(fila);
     }

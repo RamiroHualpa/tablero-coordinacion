@@ -36,6 +36,9 @@ export default defineConfig(({ command, mode }) => {
       // Las pruebas de vistas montan la aplicación con el seed demo: con toda la suite en paralelo una
       // prueba puede tardar varios segundos sin que haya un error (la espera de `findBy` sube en preparar.ts).
       testTimeout: 30_000,
+      // Con un worker por núcleo, las ~65 pruebas con jsdom saturan la máquina y las mediciones de
+      // rendimiento (evaluador, explorador, simulador) fallan sin que el código sea lento.
+      maxWorkers: '50%',
     },
   };
 });

@@ -126,4 +126,30 @@ describe('cliente demo', () => {
     expect(espiado.contar('resultado')).toBe(3);
     expect(new Set(todos.filas.map((f) => f.id)).size).toBe(2688);
   });
+
+  it('vista_guardada: cualquier perfil activo crea las suyas (con id generado) y no toca las ajenas', async () => {
+    const { cliente } = crearDemo('tutor');
+    const tutorId = cliente.perfilActual().userId;
+    const creada = await cliente
+      .from('vista_guardada')
+      .insert({ usuario_id: tutorId, nombre: 'Mi vista', definicion: {}, compartida: false })
+      .select('*');
+    expect(creada.error).toBeNull();
+    const id = creada.data?.[0]?.id;
+    expect(typeof id).toBe('string');
+    const ajena = await cliente
+      .from('vista_guardada')
+      .insert({ usuario_id: '00000000-0000-4000-8000-000000000000', nombre: 'Ajena', definicion: {}, compartida: true });
+    expect(ajena.error?.code).toBe('42501');
+
+    cliente.verComo('admin');
+    const sinTocar = await cliente.from('vista_guardada').update({ nombre: 'Cambiada' }).eq('id', id ?? '').select('*');
+    expect(sinTocar.data).toEqual([]);
+    const borradas = await cliente.from('vista_guardada').delete().eq('id', id ?? '').select('*');
+    expect(borradas.data).toEqual([]);
+
+    cliente.verComo('tutor');
+    const propia = await cliente.from('vista_guardada').select('nombre').eq('id', id ?? '');
+    expect(propia.data).toEqual([{ nombre: 'Mi vista' }]);
+  });
 });

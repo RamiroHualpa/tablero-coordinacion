@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { verificarAccesibilidad } from '../pruebas/axe';
 import { renderizar } from '../pruebas/renderizar';
-import { colorTextoSobre, coloresSemanticos, escalaCalor, razonDeContraste, temaEcharts } from '../nucleo/tema';
+import { colorDeEscala, colorTextoSobre, coloresSemanticos, escalaCalor, escalaNeutra, razonDeContraste, temaEcharts } from '../nucleo/tema';
 import {
   Cargando,
   ChipFrescura,
@@ -54,6 +54,21 @@ describe('tema', () => {
       const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(alto.slice(i, i + 2), 16));
       expect(r).toBeGreaterThan(g ?? 0);
       expect(r).toBeGreaterThan(b ?? 0);
+    }
+  });
+
+  it('la escala neutra tiene 8 pasos azules (ni rojo ni verde), con texto de celda que contrasta', () => {
+    for (const esquema of ['light', 'dark'] as const) {
+      const escala = escalaNeutra(esquema);
+      expect(escala).toHaveLength(8);
+      for (const fondo of escala) {
+        expect(razonDeContraste(fondo, colorTextoSobre(fondo))).toBeGreaterThanOrEqual(4.5);
+      }
+      const alto = escala[escala.length - 1] ?? '#000000';
+      const [r = 0, g = 0, b = 0] = [1, 3, 5].map((i) => Number.parseInt(alto.slice(i, i + 2), 16));
+      expect(b).toBeGreaterThan(r);
+      expect(b).toBeGreaterThan(g);
+      expect(colorDeEscala(esquema, 1, [0, 1], 'neutra')).toBe(alto);
     }
   });
 });

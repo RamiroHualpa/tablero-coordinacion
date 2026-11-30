@@ -219,6 +219,7 @@ export function PanelCobertura({ cobertura, seleccion, alElegirCelda }: PropsCob
       ) : (
         <Stack gap="sm">
           <MapaDeCalor
+            escala="neutra"
             titulo="Cortes aplicados por comisión y semana"
             filas={cobertura.filas}
             columnas={cobertura.columnas}

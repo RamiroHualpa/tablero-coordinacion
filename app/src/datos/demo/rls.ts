@@ -153,7 +153,6 @@ export function capacidadDeEscritura(tabla: NombreTabla): Capacidad | 'admin' | 
     case 'actividad':
       return 'catalogo_escribir';
     case 'bitacora':
-    case 'vista_guardada':
       return 'gestion_escribir';
     case 'perfil':
     case 'alcance':
@@ -163,8 +162,18 @@ export function capacidadDeEscritura(tabla: NombreTabla): Capacidad | 'admin' | 
   }
 }
 
-export function puedeEscribir(tabla: NombreTabla, a: Alcanzados): boolean {
+/**
+ * Sin `fila`, si el usuario puede escribir la tabla; con `fila`, si además puede escribir esa fila
+ * (hoy solo restringe `vista_guardada`: cualquier perfil activo, y solo las filas propias).
+ */
+export function puedeEscribir(
+  tabla: NombreTabla,
+  a: Alcanzados,
+  fila?: Record<string, unknown>,
+  usuarioId?: string,
+): boolean {
   if (!a.activo) return false;
+  if (tabla === 'vista_guardada') return fila === undefined || fila.usuario_id === usuarioId;
   const exigida = capacidadDeEscritura(tabla);
   if (exigida === null) return false;
   if (exigida === 'admin') return a.admin;

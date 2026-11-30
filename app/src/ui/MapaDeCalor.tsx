@@ -1,6 +1,7 @@
 import { useComputedColorScheme } from '@mantine/core';
 
 import { colorDeEscala, colorTextoSobre, marcaDeNivel } from '../nucleo/tema';
+import type { TipoEscala } from '../nucleo/tema';
 import type { NivelValor } from '../nucleo/tema';
 import { claveCelda, modificadoresDe } from './mapaLogica';
 import type { ModificadoresClic } from './mapaLogica';
@@ -34,6 +35,11 @@ export interface PropsMapaDeCalor {
   /** Si se pasa, reemplaza a `alAlternar` en el clic de una celda (una sola llamada por clic). */
   alClicCelda?: (filaId: string, columnaId: string, mod: ModificadoresClic) => void;
   sinDato?: string;
+  /**
+   * Escala de color: `calor` (por omisión) cuando más es peor (deserción, demora); `neutra` cuando el
+   * valor no es bueno ni malo de por sí o más es mejor (entregas, habilitados).
+   */
+  escala?: TipoEscala;
 }
 
 /**
@@ -53,6 +59,7 @@ export function MapaDeCalor({
   alAlternar,
   alClicCelda,
   sinDato = 'sin datos',
+  escala = 'calor',
 }: PropsMapaDeCalor) {
   const esquema = useComputedColorScheme('light');
   const valores = Object.values(celdas).flatMap((c) => (c?.valor === null || c?.valor === undefined ? [] : [c.valor]));
@@ -105,7 +112,7 @@ export function MapaDeCalor({
               {columnas.map((c) => {
                 const celda = celdas[claveCelda(f.id, c.id)];
                 const tieneValor = celda?.valor !== null && celda?.valor !== undefined;
-                const fondo = tieneValor ? colorDeEscala(esquema, celda.valor ?? 0, rango) : 'transparent';
+                const fondo = tieneValor ? colorDeEscala(esquema, celda.valor ?? 0, rango, escala) : 'transparent';
                 const texto = tieneValor ? (celda.texto ?? formato(celda.valor ?? 0)) : '—';
                 const marca = celda?.nivel === undefined ? null : marcaDeNivel(celda.nivel);
                 const esActiva = activa(f.id, c.id);

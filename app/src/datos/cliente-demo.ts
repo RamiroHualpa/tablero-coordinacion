@@ -117,7 +117,8 @@ export function crearClienteDemo(seed: SeedDemo, perfilInicial = 'admin'): Clien
           const alcanzados = calcularAlcanzados(tablas, actual.userId);
           return almacen().filter((fila) => puedeLeer(tabla, fila, alcanzados, actual.userId));
         },
-        puedeEscribir: () => puedeEscribir(tabla, calcularAlcanzados(tablas, actual.userId)),
+        puedeEscribir: (fila) => puedeEscribir(tabla, calcularAlcanzados(tablas, actual.userId), fila, actual.userId),
+        tieneId: tabla !== 'perfil' && tabla !== 'rol_capacidad',
         alMutar: () => {
           escribio = true;
           oyentesEscritura.forEach((cb) => {

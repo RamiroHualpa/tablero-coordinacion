@@ -1,7 +1,8 @@
 /**
  * Registro de funciones RPC para el cliente demo. Las vistas de otros changes que llaman a una función
  * de la base (`gestionar_alerta`, etc.) registran acá su equivalente en memoria; así el demo no
- * necesita editarse. No importa nada del seed: es seguro importarlo desde el build real.
+ * necesita editarse. No importa nada del seed: es seguro importarlo desde el build real. Cada vista registra
+ * sus funciones dentro de `if (import.meta.env.VITE_MODO !== '') { … }`, que el build real descarta al compilar.
  */
 
 import type { NombreTabla, TablasDatos } from './tipos';

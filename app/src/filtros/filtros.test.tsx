@@ -210,6 +210,24 @@ describe('useSeleccionCruzada', () => {
     expect(result.current.seleccion).toEqual({ materia: ['PROG1'], comision: ['C1'] });
   });
 
+  it('un filtro global y una selección cambiados en el mismo clic se acumulan (hooks distintos)', async () => {
+    const { envoltura } = preparar('/');
+    const { result } = renderHook(
+      () => ({ filtros: useFiltros(), cruzada: useSeleccionCruzada('prueba'), ubicacion: useLocation() }),
+      { wrapper: envoltura },
+    );
+    await waitFor(() => {
+      expect(result.current.filtros.listo).toBe(true);
+    });
+    act(() => {
+      result.current.filtros.set({ materia: ['PROG1'] });
+      result.current.cruzada.alternar('comision', 'C1');
+    });
+    await waitFor(() => {
+      expect(result.current.ubicacion.search).toBe('?materia=PROG1&x.comision=C1');
+    });
+  });
+
   it('una URL con x.* ya aplica la selección al cargar (enlace desde una alerta)', () => {
     const { envoltura } = preparar('/materia?x.comision=abc,def&x.estado=en_riesgo');
     const { result } = renderHook(() => useSeleccionCruzada('materia'), { wrapper: envoltura });
