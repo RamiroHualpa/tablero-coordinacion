@@ -1,5 +1,6 @@
 # Salidas locales de la skill (datos reales: jamás se versionan)
 salidas/
+.relevamiento/
 
 # Entorno y secretos
 .env

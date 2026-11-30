@@ -1,0 +1,67 @@
+[
+  {
+    "id": 502,
+    "firstname": "Luis",
+    "lastname": "Catedra Dos",
+    "fullname": "Luis Catedra Dos",
+    "email": "u502@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [
+      {
+        "roleid": 3,
+        "shortname": "editingteacher"
+      }
+    ],
+    "lastcourseaccess": 0,
+    "lastaccess": 0
+  },
+  {
+    "id": 503,
+    "firstname": "Eva",
+    "lastname": "Tutor Tres",
+    "fullname": "Eva Tutor Tres",
+    "email": "u503@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [
+      {
+        "roleid": 3,
+        "shortname": "teacher"
+      }
+    ],
+    "lastcourseaccess": 0,
+    "lastaccess": 0
+  },
+  {
+    "id": 9005,
+    "firstname": "Eva",
+    "lastname": "Alumno Cinco",
+    "fullname": "Eva Alumno Cinco",
+    "email": "u9005@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [
+      {
+        "roleid": 5,
+        "shortname": "student"
+      }
+    ],
+    "lastcourseaccess": 1794800000,
+    "lastaccess": 1794900000
+  },
+  {
+    "id": 9006,
+    "firstname": "Fabio",
+    "lastname": "Alumno Seis",
+    "fullname": "Fabio Alumno Seis",
+    "email": "u9006@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [
+      {
+        "roleid": 5,
+        "shortname": "student"
+      }
+    ],
+    "lastcourseaccess": 1790000000,
+    "lastaccess": 1790000000,
+    "suspended": 1
+  }
+]

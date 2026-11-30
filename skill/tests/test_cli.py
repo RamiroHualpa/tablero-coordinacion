@@ -6,9 +6,10 @@ from pathlib import Path
 import pytest
 
 from relevamiento import __version__
-from relevamiento.cli import SUBCOMANDOS_RESERVADOS, main
+from relevamiento.cli import main
 
 RAIZ_PROYECTO = Path(__file__).resolve().parents[1]
+COMANDOS = ("configurar", "descubrir", "relevar", "validar", "subir", "estado")
 
 
 def test_version_coincide_con_pyproject(capsys: pytest.CaptureFixture[str]) -> None:
@@ -18,19 +19,42 @@ def test_version_coincide_con_pyproject(capsys: pytest.CaptureFixture[str]) -> N
     assert capsys.readouterr().out.strip() == f"relevamiento {__version__}"
 
 
-@pytest.mark.parametrize("nombre", sorted(SUBCOMANDOS_RESERVADOS))
-def test_subcomando_reservado_termina_con_2(
-    nombre: str, capsys: pytest.CaptureFixture[str]
+def test_ayuda_lista_los_seis_comandos(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--help"]) == 0
+    salida = capsys.readouterr().out
+    for comando in COMANDOS:
+        linea = next(linea for linea in salida.splitlines() if linea.strip().startswith(comando))
+        assert len(linea.split()) > 1  # lleva su descripción en la misma línea
+
+
+def test_sin_comando_muestra_la_ayuda_con_codigo_1(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([]) == 1
+    assert "relevar" in capsys.readouterr().err
+
+
+def test_comando_inexistente_termina_con_1(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["inventado"]) == 1
+    assert "relevar" in capsys.readouterr().err
+
+
+def test_opcion_desconocida_muestra_la_ayuda_del_comando(
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
-    assert main([nombre]) == 2
-    assert "skill-de-relevamiento" in capsys.readouterr().err
-
-
-def test_subcomando_inexistente_lista_los_validos(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["inventado"]) == 2
+    assert main(["relevar", "--rapido"]) == 1
     error = capsys.readouterr().err
-    for nombre in SUBCOMANDOS_RESERVADOS:
-        assert nombre in error
+    assert "--comision" in error and "--todo" in error
+
+
+@pytest.mark.parametrize("comando", COMANDOS)
+def test_todos_aceptan_campus_y_json(comando: str, capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([comando, "--help"]) == 0
+    ayuda = capsys.readouterr().out
+    assert "--campus" in ayuda and "--json" in ayuda
+
+
+def test_banderas_excluyentes(capsys: pytest.CaptureFixture[str], casa: Path) -> None:
+    assert main(["relevar", "--curso", "57", "--todo"]) == 1
+    assert "excluyentes" in capsys.readouterr().out
 
 
 def test_ejecucion_como_modulo() -> None:
@@ -44,6 +68,10 @@ def test_ejecucion_como_modulo() -> None:
     assert resultado.stdout.strip() == f"relevamiento {__version__}"
 
 
-def test_sin_dependencias_de_ejecucion() -> None:
+def test_dependencias_de_ejecucion_declaradas() -> None:
     pyproject = tomllib.loads((RAIZ_PROYECTO / "pyproject.toml").read_text(encoding="utf-8"))
-    assert pyproject["project"]["dependencies"] == []
+    nombres = {
+        d.split(">")[0].split("=")[0].split("<")[0].strip()
+        for d in pyproject["project"]["dependencies"]
+    }
+    assert nombres == {"contrato-tablero", "httpx", "tzdata"}

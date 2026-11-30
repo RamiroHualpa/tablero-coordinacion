@@ -1,0 +1,92 @@
+[
+  {
+    "id": 501,
+    "firstname": "Ana",
+    "lastname": "Docente Uno",
+    "fullname": "Ana Docente Uno",
+    "email": "u501@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [
+      {
+        "roleid": 3,
+        "shortname": "editingteacher"
+      }
+    ],
+    "lastcourseaccess": 0,
+    "lastaccess": 0
+  },
+  {
+    "id": 502,
+    "firstname": "Luis",
+    "lastname": "Catedra Dos",
+    "fullname": "Luis Catedra Dos",
+    "email": "u502@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [
+      {
+        "roleid": 3,
+        "shortname": "editingteacher"
+      }
+    ],
+    "lastcourseaccess": 0,
+    "lastaccess": 0
+  },
+  {
+    "id": 9001,
+    "firstname": "Ana",
+    "lastname": "Alumno Uno",
+    "fullname": "Ana Alumno Uno",
+    "email": "u9001@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [
+      {
+        "roleid": 5,
+        "shortname": "student"
+      }
+    ],
+    "lastcourseaccess": 1794900000,
+    "lastaccess": 1795050000
+  },
+  {
+    "id": 9002,
+    "firstname": "Beto",
+    "lastname": "Alumno Dos",
+    "fullname": "Beto Alumno Dos",
+    "email": "u9002@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [
+      {
+        "roleid": 5,
+        "shortname": "student"
+      }
+    ],
+    "lastcourseaccess": 1794000000,
+    "lastaccess": 1794500000
+  },
+  {
+    "id": 9003,
+    "firstname": "Carla",
+    "lastname": "Alumno Tres",
+    "fullname": "Carla Alumno Tres",
+    "email": "u9003@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [
+      {
+        "roleid": 5,
+        "shortname": "student"
+      }
+    ],
+    "lastaccess": 1795000000
+  },
+  {
+    "id": 9004,
+    "firstname": "Dante",
+    "lastname": "Peña Cuatro",
+    "fullname": "Dante Peña Cuatro",
+    "email": "u9004@example.edu",
+    "city": "Ciudad Ficticia",
+    "roles": [],
+    "lastcourseaccess": 0,
+    "lastaccess": 1795000000
+  }
+]

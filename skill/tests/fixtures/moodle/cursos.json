@@ -1,0 +1,12 @@
+[
+  {
+    "id": 9001,
+    "fullname": "Curso Sintético de Prueba",
+    "shortname": "CSP"
+  },
+  {
+    "id": 9002,
+    "fullname": "Otro Curso Sintético",
+    "shortname": "OCS"
+  }
+]
