@@ -22,9 +22,13 @@ def test_version_coincide_con_pyproject(capsys: pytest.CaptureFixture[str]) -> N
 def test_ayuda_lista_los_seis_comandos(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--help"]) == 0
     salida = capsys.readouterr().out
+    lineas = [linea.strip() for linea in salida.splitlines()]
     for comando in COMANDOS:
-        linea = next(linea for linea in salida.splitlines() if linea.strip().startswith(comando))
-        assert len(linea.split()) > 1  # lleva su descripción en la misma línea
+        i = next(i for i, linea in enumerate(lineas) if linea.split()[:1] == [comando])
+        # Cada comando lleva su descripción: en la misma línea o, en Python 3.11 (argparse
+        # alinea distinto los subcomandos), en la siguiente.
+        descripcion = lineas[i].split(maxsplit=1)[1:] or lineas[i + 1 : i + 2]
+        assert descripcion and descripcion[0]
 
 
 def test_sin_comando_muestra_la_ayuda_con_codigo_1(capsys: pytest.CaptureFixture[str]) -> None:
