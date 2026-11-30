@@ -12,6 +12,7 @@ salidas/
 # Node
 node_modules/
 dist/
+dist-demo/
 coverage/
 *.tsbuildinfo
 

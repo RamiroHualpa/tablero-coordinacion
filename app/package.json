@@ -11,22 +11,33 @@
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
     "build": "tsc --noEmit -p . && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:demo": "vite --mode demo",
+    "build:demo": "tsc --noEmit -p . && vite build --mode demo --outDir dist-demo",
+    "seed:generar": "vitest run --config scripts/vitest.seed.config.ts"
   },
   "dependencies": {
     "@mantine/core": "9.8.3",
     "@mantine/hooks": "9.8.3",
+    "@supabase/supabase-js": "2.120.0",
     "@tablero/contrato": "*",
+    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-virtual": "3.14.31",
+    "echarts": "6.1.0",
+    "idb": "8.0.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router-dom": "7.18.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
+    "axe-core": "4.14.1",
+    "fake-indexeddb": "6.2.8",
     "jsdom": "31.0.1",
     "vite": "8.4.0",
     "vitest": "5.1.2"

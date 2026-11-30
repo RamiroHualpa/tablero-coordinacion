@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '.venv/**', '**/*.config.js'],
+    ignores: ['**/dist/**', '**/dist-demo/**', '**/node_modules/**', '**/coverage/**', '.venv/**', '**/*.config.js'],
   },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
@@ -26,6 +26,24 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['error', { allowConstantExport: true }],
+    },
+  },
+  {
+    // supabase-js entra solo por el adaptador de `app/src/datos/`: lo demás usa `ClienteDatos`.
+    files: ['app/**/*.{ts,tsx}'],
+    ignores: ['app/src/datos/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@supabase/*'],
+              message: 'Usá ClienteDatos (app/src/datos/cliente.ts): supabase-js solo se importa dentro de app/src/datos/.',
+            },
+          ],
+        },
+      ],
     },
   },
   {
