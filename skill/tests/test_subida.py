@@ -135,7 +135,7 @@ def test_el_reintento_posterior_sube_el_archivo_tal_cual_fue_guardado(casa: Path
     guardados = {a.name: a.read_bytes() for a in archivos(casa)}
     assert main(["subir"], entorno) == 0
     for cuerpo, nombre in zip(supabase.rpc, sorted(guardados), strict=True):
-        assert json.loads(guardados[nombre]) == cuerpo
+        assert json.loads(guardados[nombre]) == cuerpo["p_snapshot"]
 
 
 def test_jwt_vencido_durante_la_subida_se_renueva(casa: Path) -> None:

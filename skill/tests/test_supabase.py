@@ -25,7 +25,7 @@ from relevamiento.errores import (
     ErrorUso,
 )
 from relevamiento.supabase import (
-    FORMA_RPC_PARAMETROS,
+    FORMA_RPC_UNICO_OBJETO,
     SupabaseClient,
     interpretar_respuesta_rpc,
 )
@@ -173,15 +173,15 @@ def test_rpc_cabeceras_y_cuerpo() -> None:
     assert solicitud.method == "POST"
     assert solicitud.headers["authorization"] == "Bearer jwt-simulado-1"
     assert solicitud.headers["apikey"] == CLAVE_ANON
-    assert solicitud.headers["prefer"] == "params=single-object"
-    assert json.loads(solicitud.content) == SNAPSHOT
+    assert "prefer" not in solicitud.headers
+    assert json.loads(solicitud.content) == {"p_snapshot": SNAPSHOT}
 
 
-def test_rpc_con_parametros_nombrados() -> None:
+def test_rpc_con_objeto_unico() -> None:
     servidor = ServidorSupabase([])
-    subir(servidor, forma_rpc=FORMA_RPC_PARAMETROS)
-    assert servidor.rpc[0] == {"p_snapshot": SNAPSHOT}
-    assert "prefer" not in servidor.cabeceras_rpc[0]
+    subir(servidor, forma_rpc=FORMA_RPC_UNICO_OBJETO)
+    assert servidor.rpc[0] == SNAPSHOT
+    assert servidor.cabeceras_rpc[0]["prefer"] == "params=single-object"
 
 
 def test_snapshot_repetido_es_duplicado() -> None:

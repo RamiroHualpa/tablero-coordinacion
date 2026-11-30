@@ -40,7 +40,7 @@
 - [x] 5.1 `catalogo.py`: lectura del catálogo por PostgREST con el JWT, caché `catalogo.json` sin datos personales
 - [x] 5.2 `validacion.py`: adaptador a `contrato_tablero.validar` más el control propio de correos y DNI, errores por código y ruta JSON sin valores
 - [x] 5.3 `salidas.py`: carpeta del día, nombre de archivo, archivo inmutable, `registro.jsonl`, `informe.json`
-- [x] 5.4 `supabase.py`: login por contraseña, renovación única ante 401, `rpc/ingestar_snapshot` con `Prefer: params=single-object`, reintentos solo para red y 5xx
+- [x] 5.4 `supabase.py`: login por contraseña, renovación única ante 401, `rpc/ingestar_snapshot` con el parámetro nombrado `p_snapshot`, reintentos solo para red y 5xx
 - [x] 5.5 `comandos/validar.py`, `comandos/subir.py`, `comandos/estado.py` con códigos de salida 0 a 4
 - [x] 5.6 Pruebas con transporte simulado de Supabase: login, 401 con renovación, nuevo, duplicado, rechazo por alcance, 502 transitorio, modo sin conexión y subida posterior, `estado` con pendientes, ausencia de nombres en la salida
 

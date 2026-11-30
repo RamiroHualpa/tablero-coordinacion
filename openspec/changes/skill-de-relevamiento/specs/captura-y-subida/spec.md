@@ -86,7 +86,7 @@ Antes de cualquier intento de subida, la skill SHALL guardar cada snapshot en `<
 - **THEN** `subir` termina con código 1 sin imprimir el email ni la contraseña
 
 ### Requirement: Llamada a la RPC de ingesta
-`subir` SHALL enviar cada archivo con `POST {SUPABASE_URL}/rest/v1/rpc/ingestar_snapshot`, cabeceras `Authorization: Bearer <JWT>`, `apikey` y `Prefer: params=single-object`, y el snapshot como cuerpo. Sube un archivo por llamada, en orden, y registra el resultado de cada uno (nuevo, duplicado o rechazado, con el motivo de la RPC) en `registro.jsonl` de la carpeta del día junto con el `hash`.
+`subir` SHALL enviar cada archivo con `POST {SUPABASE_URL}/rest/v1/rpc/ingestar_snapshot`, cabeceras `Authorization: Bearer <JWT>`, `apikey`, y el cuerpo `{"p_snapshot": <snapshot>}` (parámetro nombrado de `ingestar_snapshot(p_snapshot, p_opciones)`). Sube un archivo por llamada, en orden, y registra el resultado de cada uno (nuevo, duplicado o rechazado, con el motivo de la RPC) en `registro.jsonl` de la carpeta del día junto con el `hash`.
 
 #### Scenario: Subida nueva
 - **WHEN** la RPC responde que el snapshot es nuevo

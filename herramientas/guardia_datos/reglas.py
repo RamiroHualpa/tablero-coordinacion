@@ -9,7 +9,9 @@ from pathlib import PurePosixPath
 
 DOMINIOS_PERMITIDOS = ("example.com", "example.org", "example.net", "example.edu")
 
-_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})")
+# El lookbehind obliga a empezar al inicio de la parte local: sin él, una línea larga sin «@»
+# hace que el motor reintente desde cada posición (tiempo cuadrático).
+_EMAIL = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})")
 _JWT = re.compile(r"\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+")
 _CLAVES_CON_PREFIJO = re.compile(
     r"\b(?:sb_secret_[A-Za-z0-9_-]{10,}"
@@ -35,6 +37,8 @@ class Hallazgo:
 
 def _emails(linea: str) -> list[str]:
     encontrados: list[str] = []
+    if "@" not in linea:
+        return encontrados
     for coincidencia in _EMAIL.finditer(linea):
         dominio = coincidencia.group(1).lower()
         permitido = any(

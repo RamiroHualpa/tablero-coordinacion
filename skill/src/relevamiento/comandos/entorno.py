@@ -19,7 +19,7 @@ import httpx
 
 from relevamiento.config import Configuracion
 from relevamiento.moodle.cliente import MoodleClient
-from relevamiento.supabase import FORMA_RPC_UNICO_OBJETO, SupabaseClient
+from relevamiento.supabase import FORMA_RPC_PARAMETROS, SupabaseClient
 from relevamiento.util import ahora as ahora_real
 
 
@@ -35,7 +35,7 @@ class Entorno:
     dormir: Callable[[float], Awaitable[None]] = asyncio.sleep
     pedir_secreto: Callable[[str], str] = getpass.getpass
     es_terminal: Callable[[], bool] = _es_terminal
-    forma_rpc: str = FORMA_RPC_UNICO_OBJETO
+    forma_rpc: str = FORMA_RPC_PARAMETROS
     extras: dict[str, Any] = field(default_factory=dict)
 
     def cliente_moodle(self, config: Configuracion, alias: str) -> MoodleClient:

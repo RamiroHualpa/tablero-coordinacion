@@ -139,3 +139,15 @@ def test_enmascarar_muestra_solo_seis_caracteres() -> None:
     enmascarado = enmascarar(valor)
     assert enmascarado == "abcdef…"
     assert "ghij" not in enmascarado
+
+
+def test_email_en_linea_larga_es_lineal() -> None:
+    """Una línea de cientos de KB (como un ejemplo inválido del contrato) tarda menos de 1 s."""
+    import time
+
+    larga = "a" * 300_000
+    inicio = time.perf_counter()
+    assert reglas_de("x.json", larga) == []
+    assert reglas_de("x.json", larga + ARROBA + "b" * 100_000) == []
+    assert reglas_de("x.json", larga + " persona" + ARROBA + "dominio-real.com") == ["email"]
+    assert time.perf_counter() - inicio < 1.0

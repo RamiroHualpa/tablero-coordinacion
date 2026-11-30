@@ -81,7 +81,7 @@ class SupabaseClient:
         *,
         transporte: httpx.AsyncBaseTransport | None = None,
         dormir: Callable[[float], Awaitable[None]] = asyncio.sleep,
-        forma_rpc: str = FORMA_RPC_UNICO_OBJETO,
+        forma_rpc: str = FORMA_RPC_PARAMETROS,
     ) -> None:
         self._credenciales = credenciales
         self._http = httpx.AsyncClient(transport=transporte, timeout=TIEMPO_MAXIMO_S)
