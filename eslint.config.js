@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/dist-demo/**', '**/node_modules/**', '**/coverage/**', '.venv/**', '**/*.config.js'],
+    ignores: ['**/dist/**', '**/dist-demo/**', '**/node_modules/**', '**/coverage/**', '.venv/**', '**/*.config.js', 'app/src/validadores/generados/*.js'],
   },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,

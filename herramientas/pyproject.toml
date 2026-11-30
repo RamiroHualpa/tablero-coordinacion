@@ -34,10 +34,12 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 [tool.ruff.lint.per-file-ignores]
 # Tabla de casos del corpus: una línea por caso es más legible que partir cada descripción.
 "generador_sintetico/construir_ejemplos.py" = ["E501"]
+# Texto del SQL consolidado (separadores y mensaje del guardia): se lee mejor sin partir las líneas.
+"armar_migraciones.py" = ["E501"]
 
 [tool.mypy]
 strict = true
-files = ["guardia_datos", "generador_sintetico", "tests", "verificar.py"]
+files = ["guardia_datos", "generador_sintetico", "tests", "verificar.py", "armar_migraciones.py"]
 python_version = "3.11"
 
 [tool.pytest.ini_options]

@@ -17,6 +17,7 @@ npm test -w supabase     # desde la raíz del repositorio (las pruebas de tiempo
 | `registro-cerrado.test.ts` | sin autoservicio de perfiles, sin perfil no se ve nada, administración de usuarios y `config.toml` |
 | `auditoria-de-tablas.test.ts` | RLS en todas las tablas, vistas con `security_invoker`, convenciones y privilegios exactos |
 | `rendimiento.test.ts` | los índices con 90 000 resultados |
+| `ping.test.ts` | `ping()` del keepalive (change 13): la ejecuta `anon`, no lee tablas, SECURITY DEFINER con search_path fijo y es la única función que `anon` puede ejecutar |
 | `ingesta.recepcion.test.ts` | ayudantes de prueba, validación mínima (`_ingesta_forma`) y puerta de entrada de la RPC (identidad, perfil, capacidad, tamaño, contrato, versión, fecha de corte) |
 | `ingesta.catalogo.test.ts` | campus y dictado registrados, alcance todo o nada, comisiones nuevas, actividades sin clasificar, docentes y contenido no previsto |
 | `ingesta.idempotencia.test.ts` | cargas repetidas, obsoletas, padrones truncados y serialización por comisión |

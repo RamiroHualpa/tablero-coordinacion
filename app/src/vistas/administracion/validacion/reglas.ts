@@ -6,14 +6,13 @@
  * vista previa «Probar» (agregados por comisión y condición, sin nombres de alumnos).
  */
 
-import Ajv2020 from 'ajv/dist/2020';
-import type { ErrorObject, ValidateFunction } from 'ajv/dist/2020';
+import type { ErrorObject } from 'ajv/dist/2020';
 
-import schemaDeReglas from '../../../../../contrato/reglas/reglas.schema.json';
 import { catalogoDeReglas, esReglasVacias, evaluarCondiciones } from '../../../datos/evaluarCondiciones';
 import type { Actividad, FilasDetalle } from '../../../datos/tipos';
 import { soloErrores, validarReglas } from '../../../reglas';
 import type { Hallazgo } from '../../../reglas';
+import { validarEsquemaDeReglas } from '../../../validadores';
 import { leerJsonConRutas, lineaYColumna, posicionDeRuta } from './jsonRutas';
 
 export interface Problema {
@@ -38,11 +37,9 @@ export interface ResultadoDeValidacion {
   hayErrores: boolean;
 }
 
-let validadorDeEsquema: ValidateFunction | null = null;
-
-function esquema(): ValidateFunction {
-  validadorDeEsquema ??= new Ajv2020({ allErrors: true, strict: false }).compile(schemaDeReglas);
-  return validadorDeEsquema;
+// Validador precompilado de `reglas.schema.json` (la CSP del sitio no permite `ajv.compile`).
+function esquema() {
+  return validarEsquemaDeReglas;
 }
 
 /** `/condiciones/0/si` → `condiciones[0].si`. */

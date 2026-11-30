@@ -3,8 +3,7 @@
  * valida la forma con `ajv` y descarta (con aviso) los campos que la fuente ya no tiene.
  */
 
-import Ajv from 'ajv';
-import type { ValidateFunction } from 'ajv';
+import { validarEsquemaDePivot } from '../../../validadores';
 
 import { campoDe } from '../fuentes/campos';
 import { FUENTES } from '../fuentes/tipos';
@@ -26,7 +25,8 @@ const listaDeTexto = (maxItems: number, maxLength = 120): Record<string, unknown
   items: { type: 'string', maxLength },
 });
 
-const ESQUEMA = {
+/** Esquema de `ConfigPivot`; se compila de antemano en `validadores/` (la CSP no permite `ajv.compile`). */
+export const ESQUEMA_CONFIG_PIVOT = {
   type: 'object',
   additionalProperties: false,
   required: ['version', 'fuente', 'filas', 'columnas', 'medidas', 'filtros', 'orden', 'totales', 'color', 'grafico', 'opciones', 'colapsados', 'globales'],
@@ -150,13 +150,8 @@ const ESQUEMA = {
   },
 } as const;
 
-// `ajv` es CommonJS: según el empaquetador el constructor llega como import por omisión o dentro de `default`.
-const ConstructorAjv = (Ajv as unknown as { default?: typeof Ajv }).default ?? Ajv;
-
-let validador: ValidateFunction | null = null;
-function esquemaCompilado(): ValidateFunction {
-  validador ??= new ConstructorAjv({ strict: true, allowUnionTypes: true }).compile(ESQUEMA);
-  return validador;
+function esquemaCompilado() {
+  return validarEsquemaDePivot;
 }
 
 type Objeto = Record<string, unknown>;

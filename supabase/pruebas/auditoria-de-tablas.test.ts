@@ -252,8 +252,10 @@ describe('privilegios de authenticated por tabla', () => {
     );
     // 14 funciones de alcance (change 3), la RPC `ingestar_snapshot` (change 4) y las seis del change 7:
     // umbrales_por_defecto, validar_umbrales, umbrales_efectivos, recalcular_dictado, gestionar_alerta y
-    // gestionar_alertas (ver FUNCIONES_DEL_CHANGE_7).
-    expect(filas.map((f) => f.proname).sort()).toEqual([...FUNCIONES_DE_ALCANCE, 'ingestar_snapshot', ...FUNCIONES_DEL_CHANGE_7].sort());
+    // gestionar_alertas (ver FUNCIONES_DEL_CHANGE_7) y `ping` (change 13, la del keepalive).
+    expect(filas.map((f) => f.proname).sort()).toEqual(
+      [...FUNCIONES_DE_ALCANCE, 'ingestar_snapshot', ...FUNCIONES_DEL_CHANGE_7, 'ping'].sort(),
+    );
     for (const fila of filas) {
       expect(fila.definer, fila.proname).toBe(true);
       expect(fila.config?.some((c) => /^search_path=public, (calculo, )?pg_temp$/.test(c)), fila.proname).toBe(true);
@@ -294,6 +296,7 @@ describe('funciones del change 7 (indicadores y alertas)', () => {
         `SELECT n.nspname AS esquema, p.proname
            FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
           WHERE n.nspname IN ('public', 'calculo')
+            AND p.proname <> 'ping' -- change 13: la única función que ejecuta anon (ver ping.test.ts)
             AND (has_function_privilege('anon', p.oid, 'EXECUTE')
                  OR EXISTS (SELECT 1 FROM aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a WHERE a.grantee = 0))`,
       );

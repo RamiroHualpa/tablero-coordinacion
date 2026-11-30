@@ -19,11 +19,25 @@ tablero-coordinacion/
 ├─ skill/               paquete Python `relevamiento` + SKILL.md + pruebas
 ├─ supabase/            migraciones SQL, funciones, seed sintético, pruebas con PGlite     (@tablero/supabase)
 ├─ app/                 tablero React                                                      (@tablero/app)
-├─ herramientas/        guardia de datos personales, verificación de Python (y generador sintético, change 2)
+├─ herramientas/        guardia de datos personales, verificación de Python, generador sintético, verificadores de build, workflows y acceso anónimo, armado de migraciones
 ├─ docs/                arquitectura, guías de tutor y coordinación, operación
 ├─ openspec/            changes y specs
-└─ .github/workflows/   ci.yml, pages.yml (keepalive.yml llega en el change 13)
+└─ .github/workflows/   ci.yml, pages.yml, keepalive.yml, backup.yml
 ```
+
+## Documentación y guías
+
+Para personas que no programan (las cinco guías declaran la versión del sistema para la que fueron escritas y una prueba automática verifica que sus comandos y nombres de vistas existan):
+
+| Guía | Para quién | Qué resuelve |
+|---|---|---|
+| [`docs/guia-supabase.md`](docs/guia-supabase.md) | Quien administra el sistema | Crear el proyecto de Supabase, la base, el primer administrador y publicar el sitio |
+| [`docs/guia-tutor.md`](docs/guia-tutor.md) | Tutores y profesores | Instalar la skill, relevar la comisión y subirla al tablero |
+| [`docs/guia-coordinacion.md`](docs/guia-coordinacion.md) | Coordinación | Usar el tablero para decidir fechas, exigencias, cambios de condición y alertas |
+| [`docs/operacion.md`](docs/operacion.md) | Quien administra el sistema | Mantenimiento, respaldo y restauración, límites del plan gratuito, volver atrás una publicación |
+| [`docs/seguridad.md`](docs/seguridad.md) | Quien administra y la institución | Checklist de controles, configuración del repositorio, incidentes y pendientes institucionales |
+
+La documentación técnica (arquitectura, base de datos, ingesta, indicadores, alertas, planificación, explorador y administración) está en [`docs/`](docs/).
 
 ## Datos personales y secretos
 
@@ -95,8 +109,11 @@ Se copian a `app/.env.local` (ignorado). El armazón todavía no las lee: las us
 
 ## Integración continua y publicación
 
-- `.github/workflows/ci.yml`: tres trabajos independientes (`python` con matriz 3.11 y 3.14, `typescript` con Node 22 y `guardia-datos`), con los mismos comandos de arriba.
-- `.github/workflows/pages.yml`: compila `app` y publica `app/dist` en GitHub Pages solo si la variable del repositorio `PAGES_HABILITADO` vale `true` (se habilita en el change 13). Con `workflow_dispatch` compila sin desplegar.
+- `.github/workflows/ci.yml` (`CI`): tres trabajos independientes (`python` con matriz 3.11 y 3.14, `typescript` con Node 22 y `guardia-datos`), con los mismos comandos de arriba. El trabajo `typescript` también verifica los workflows (`node herramientas/verificar_workflows.mjs`) y corre las pruebas de las herramientas Node (`npm run verificar:herramientas`).
+- `.github/workflows/pages.yml` (`Pages`): cuando `CI` termina en verde en `main` (o a mano, con un `ref` opcional para volver a una versión anterior) compila el tablero real con la base `/tablero-coordinacion/` y el demo en `/tablero-coordinacion/demo/`, pasa la guardia del artefacto (`herramientas/verificar_build.mjs`), lo despliega y comprueba que el sitio responde. Despliega solo si la variable del repositorio `PAGES_HABILITADO` vale `true`; sin ella, a mano compila y verifica sin desplegar. El build real necesita las variables de repositorio `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (públicas por diseño).
+- `.github/workflows/keepalive.yml` (`Keepalive`): cada lunes llama a `rpc/ping` para que el proyecto gratuito de Supabase no se pause. Se saltea mientras `VITE_SUPABASE_URL` no esté definida.
+- `.github/workflows/backup.yml` (`Respaldo`): cada domingo vuelca el esquema `public` con `pg_dump`, lo cifra con `age` y lo sube como artefacto (28 días). Corre solo con `RESPALDO_HABILITADO` = `true`; necesita la variable `BACKUP_AGE_RECIPIENT` (clave pública de age) y el secreto `SUPABASE_DB_URL` (pooler de sesión), y falla con un mensaje claro si falta alguno: nunca sube un volcado sin cifrar.
+- Todas las acciones de terceros y de `actions/*` están fijadas por hash de commit (con el tag en un comentario); `verificar_workflows.mjs` lo exige.
 
 ## Licencia
 

@@ -55,7 +55,7 @@ describe('rol anónimo sin acceso', () => {
     });
   });
 
-  it('anon no tiene ningún privilegio sobre tablas, vistas ni funciones de public', async () => {
+  it('anon no tiene ningún privilegio sobre tablas, vistas ni funciones de public (salvo ping)', async () => {
     await como(db, null, async (c) => {
       expect(
         await c.cuenta(
@@ -71,13 +71,15 @@ describe('rol anónimo sin acceso', () => {
       ).toBe(0);
       const funciones = await c.cuenta(
         'pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace',
-        `n.nspname = 'public' AND has_function_privilege('anon', p.oid, 'EXECUTE')`,
+        // `ping()` (change 13) es la única excepción: la usa el keepalive y no lee tablas.
+        `n.nspname = 'public' AND p.proname <> 'ping' AND has_function_privilege('anon', p.oid, 'EXECUTE')`,
       );
       expect(funciones).toBe(0);
+      expect(await c.valor<boolean>(`SELECT has_function_privilege('anon', 'public.ping()', 'EXECUTE')`)).toBe(true);
     });
   });
 
-  it('authenticated tampoco ejecuta nada de public salvo las funciones de alcance, la RPC de ingesta y las del change 7', async () => {
+  it('authenticated tampoco ejecuta nada de public salvo las funciones de alcance, la RPC de ingesta, las del change 7 y ping', async () => {
     await como(db, usuarioDe('admin'), async (c) => {
       const ejecutables = await c.query<{ proname: string }>(
         `SELECT p.proname FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
@@ -98,6 +100,7 @@ describe('rol anónimo sin acceso', () => {
         'ingestar_snapshot',
         'perfil_activo',
         'perfiles_del_alcance',
+        'ping',
         'recalcular_dictado',
         'rol_usuario',
         'tiene_alcance',

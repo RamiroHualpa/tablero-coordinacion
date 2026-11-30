@@ -1,0 +1,52 @@
+name: Keepalive
+
+# Mantiene vivo el proyecto gratuito de Supabase (se pausa tras 7 días sin actividad): una vez por semana
+# llama a `rpc/ping`, que devuelve la hora del servidor sin leer ninguna tabla (migración 20261213000100).
+# A mano: pestaña Actions > Keepalive > Run workflow.
+# GitHub desactiva los workflows programados tras 60 días sin actividad en el repositorio: ver docs/operacion.md.
+
+on:
+  schedule:
+    - cron: "17 9 * * 1" # lunes 09:17 UTC, fuera de la hora en punto
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: ping a Supabase
+    # Sin la URL configurada todavía no hay nada que mantener vivo: se saltea en lugar de fallar cada semana.
+    if: ${{ vars.VITE_SUPABASE_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Variables de repositorio (la clave anon es pública por diseño). No se imprimen: ni la URL ni la clave.
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+    steps:
+      - name: Llamar a rpc/ping (hasta 3 intentos)
+        run: |
+          if [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+            echo "::error::Falta la variable de repositorio VITE_SUPABASE_ANON_KEY (Settings > Secrets and variables > Actions > Variables)."
+            exit 1
+          fi
+          echo "::add-mask::$VITE_SUPABASE_URL"
+          echo "::add-mask::$VITE_SUPABASE_ANON_KEY"
+          for intento in 1 2 3; do
+            codigo=$(curl --silent --output "$RUNNER_TEMP/ping.json" --write-out '%{http_code}' --max-time 30 \
+              --request POST \
+              --header "apikey: $VITE_SUPABASE_ANON_KEY" \
+              --header "Authorization: Bearer $VITE_SUPABASE_ANON_KEY" \
+              --header "Content-Type: application/json" \
+              --data '{}' \
+              "${VITE_SUPABASE_URL%/}/rest/v1/rpc/ping" 2>/dev/null) || codigo=000
+            if [ "$codigo" = "200" ]; then
+              echo "ping correcto en el intento $intento (HTTP 200)."
+              exit 0
+            fi
+            echo "Intento $intento de 3: HTTP $codigo."
+            if [ "$intento" -lt 3 ]; then sleep $((intento * 30)); fi
+          done
+          echo "::error::Supabase no respondió 200 a ping tras 3 intentos (último: HTTP $codigo). Revisar si el proyecto está pausado (panel de Supabase > Restore) y si se aplicó la migración 20261213000100_ping.sql."
+          exit 1

@@ -193,6 +193,10 @@ Para agrupar y medir sobre filas ya cargadas está el motor local: ver `motor/RE
 <PanelSeguro titulo="Tendencia semanal"><Tendencia /></PanelSeguro>
 ```
 
+## Validación con JSON Schema (`validadores/`)
+
+El sitio se publica con una política de contenido (CSP) que no permite `eval` ni `new Function`, y `ajv.compile` los usa: **ninguna vista compila esquemas en el navegador**. Los validadores se precompilan (ajv «standalone») en `src/validadores/generados/` y se importan de `src/validadores` (`validarEsquemaDeReglas`, `validarEsquemaDePivot`), con la misma interfaz que una función de ajv (`true`/`false` y `.errors`). Si cambia un esquema: `npm run validadores:generar -w app` (la prueba `validadores.test.ts` falla si el código versionado quedó desactualizado). Para un esquema nuevo, agregalo en `src/validadores/codigo.ts`. `nucleo/builds.test.ts` verifica que el compilador de ajv no llegue al bundle.
+
 ## Modo demo
 
 `npm run dev:demo` / `npm run build:demo`. El seed es **sintético y de semilla fija** (`src/datos/demo/seed.json`: 3 materias, 4 comisiones cada una, 18 a 22 alumnos por comisión, 12 actividades, 10 cortes semanales; clasificación, indicadores y alertas calculados con las funciones SQL reales sobre PGlite). Se regenera con `npm run seed:generar` (corre `scripts/generar_cortes_demo.py` con `.venv\Scripts\python` y el cálculo del change 7); regenerar dos veces da el mismo archivo. Solo tiene emails `@example.edu`.

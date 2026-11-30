@@ -5,20 +5,15 @@
  * trata como «no cumple») y se informan como avisos.
  */
 
-import Ajv2020 from 'ajv/dist/2020';
-import type { ValidateFunction } from 'ajv/dist/2020';
-
 import { soloErrores, validarReglas } from '../../../reglas';
 import type { ActividadCatalogo, Hallazgo } from '../../../reglas';
-import esquemaDeReglas from '../../../../../contrato/reglas/reglas.schema.json';
+import { validarEsquemaDeReglas } from '../../../validadores';
 
 const TOLERABLES = new Set(['clave_desconocida', 'sin_criterio_de_aprobacion', 'nota_min_sobre_escala']);
 
-let validadorEsquema: ValidateFunction | null = null;
-
-function esquema(): ValidateFunction {
-  validadorEsquema ??= new Ajv2020({ allErrors: true, strict: false }).compile(esquemaDeReglas);
-  return validadorEsquema;
+// Validador precompilado de `reglas.schema.json` (la CSP del sitio no permite `ajv.compile`).
+function esquema() {
+  return validarEsquemaDeReglas;
 }
 
 export interface ValidacionDeReglas {

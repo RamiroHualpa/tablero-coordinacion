@@ -1,9 +1,23 @@
 name: Pages
 
+# Publica el tablero en GitHub Pages: el real en /tablero-coordinacion/ y el demo en /tablero-coordinacion/demo/.
+#
+# Se dispara cuando el workflow CI termina en verde en `main` (con la variable de repositorio
+# PAGES_HABILITADO = true) o a mano (Actions > Pages > Run workflow). A mano se puede indicar `ref` (commit,
+# rama o tag) para volver a una versión anterior; el build y la guardia corren siempre, y el despliegue solo
+# con PAGES_HABILITADO = true. No usa pull_request_target ni corre con secretos desde forks.
+
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      ref:
+        description: "Commit, rama o tag a publicar (vacío = la rama desde la que se lanza). Sirve para volver a una versión anterior."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -14,40 +28,126 @@ concurrency:
 
 jobs:
   compilar:
-    # Con PAGES_HABILITADO = true en cada push; a mano (workflow_dispatch) siempre compila,
-    # para probar el trabajo sin habilitar Pages.
-    if: ${{ vars.PAGES_HABILITADO == 'true' || github.event_name == 'workflow_dispatch' }}
+    name: compilar y verificar
+    # workflow_run: solo si el CI de un push a main de ESTE repositorio terminó en éxito y Pages está habilitado.
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      vars.PAGES_HABILITADO == 'true') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Descargar el código (el mismo commit que pasó el CI)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || inputs.ref || github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
+
       - run: npm ci
-      - name: Compilar el tablero
-        run: npm run build -w app
+
+      - name: Comprobar las variables de build de Supabase
         env:
-          # Públicas por diseño: vienen de variables del repositorio, no de secretos.
+          # Públicas por diseño (la clave anon va dentro del sitio): son variables, no secretos.
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
-      - uses: actions/configure-pages@v5
+        run: |
+          faltan=0
+          if [ -z "$VITE_SUPABASE_URL" ]; then
+            echo "::error::Falta la variable de repositorio VITE_SUPABASE_URL (Settings > Secrets and variables > Actions > Variables). Ver docs/guia-supabase.md."
+            faltan=1
+          fi
+          if [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+            echo "::error::Falta la variable de repositorio VITE_SUPABASE_ANON_KEY (la clave anon, nunca la service_role). Ver docs/guia-supabase.md."
+            faltan=1
+          fi
+          if [ "$faltan" -ne 0 ]; then exit 1; fi
+
+      - name: Compilar el tablero real (base /tablero-coordinacion/)
+        run: npm run build -w app
+        env:
+          VITE_BASE: /tablero-coordinacion/
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+
+      - name: Compilar el demo (base /tablero-coordinacion/demo/, sin variables de Supabase)
+        run: npm run build:demo -w app
+        env:
+          VITE_BASE: /tablero-coordinacion/demo/
+          VITE_MODO: demo
+
+      - name: Armar el sitio (real + demo + .nojekyll)
+        run: |
+          mkdir -p app/dist/demo
+          cp -R app/dist-demo/. app/dist/demo/
+          touch app/dist/.nojekyll
+
+      - name: Guardia del artefacto (sin service_role, sin JWT que no sea anon, sin correos reales)
+        run: node herramientas/verificar_build.mjs app/dist
+
+      - name: El demo no debe contener la URL de Supabase
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+        run: |
+          if grep -rqF -- "$VITE_SUPABASE_URL" app/dist/demo; then
+            echo "::error::El demo contiene la URL de Supabase: el build demo no debe recibir variables de Supabase."
+            exit 1
+          fi
+
+      - name: Configurar Pages
         if: ${{ vars.PAGES_HABILITADO == 'true' }}
-      - uses: actions/upload-pages-artifact@v3
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+
+      - name: Subir el artefacto
         if: ${{ vars.PAGES_HABILITADO == 'true' }}
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: app/dist
 
   desplegar:
+    name: desplegar y comprobar
     needs: compilar
     if: ${{ vars.PAGES_HABILITADO == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
-      - id: despliegue
-        uses: actions/deploy-pages@v4
+      - name: Desplegar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+
+      - name: Comprobar el sitio publicado (200 y título), real y demo
+        env:
+          SITIO: ${{ steps.despliegue.outputs.page_url }}
+        run: |
+          sitio="${SITIO%/}/"
+          for ruta in "" "demo/"; do
+            ok=0
+            for intento in 1 2 3 4 5 6; do
+              codigo=$(curl --silent --location --output "$RUNNER_TEMP/pagina.html" --write-out '%{http_code}' --max-time 30 "${sitio}${ruta}") || codigo=000
+              if [ "$codigo" = "200" ] && grep -q '<title>Tablero de coordinación</title>' "$RUNNER_TEMP/pagina.html"; then
+                ok=1
+                break
+              fi
+              echo "${sitio}${ruta}: intento $intento de 6, HTTP $codigo."
+              sleep 10
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "::error::El sitio publicado no responde 200 con el título esperado en ${sitio}${ruta}. Ver docs/operacion.md (reversión: relanzar este workflow con un commit anterior)."
+              exit 1
+            fi
+            echo "OK ${sitio}${ruta}"
+          done

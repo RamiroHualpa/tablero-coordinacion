@@ -244,9 +244,9 @@ describe('hechos mínimos (tarea 1.4)', () => {
 });
 
 describe('migraciones del repositorio', () => {
-  it('hay migraciones y todas llevan el prefijo de su change (3: 20261201, 4: 20261202, 7: 20261203)', () => {
+  it('hay migraciones y todas llevan el prefijo de su change (3: 20261201, 4: 20261202, 7: 20261203, 13: 20261213)', () => {
     const nombres = listarMigraciones();
     expect(nombres.filter((n) => n.startsWith('20261201')).length).toBeGreaterThanOrEqual(7);
-    for (const nombre of nombres) expect(nombre).toMatch(/^2026120[123]\d{6}_[a-z_]+\.sql$/);
+    for (const nombre of nombres) expect(nombre).toMatch(/^(2026120[123]|20261213)\d{6}_[a-z_]+\.sql$/);
   });
 });

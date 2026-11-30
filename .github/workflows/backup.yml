@@ -1,0 +1,102 @@
+name: Respaldo
+
+# Respaldo semanal CIFRADO del esquema `public`. El repositorio es público y los artefactos de Actions se
+# pueden descargar con una cuenta de GitHub: por eso el volcado se cifra con `age` (clave pública en la
+# variable BACKUP_AGE_RECIPIENT; la clave privada NO está en GitHub) y nunca se sube sin cifrar.
+# Corre solo con la variable de repositorio RESPALDO_HABILITADO = true.
+# A mano: pestaña Actions > Respaldo > Run workflow. Restauración: docs/operacion.md.
+#
+# pg_dump usa `--schema=public --no-owner` y NO `--no-privileges`: esta base necesita los GRANT por tabla y
+# por columna (la seguridad por fila sola no alcanza) y en un proyecto Supabase nuevo los roles
+# anon, authenticated y service_role ya existen, así que los GRANT se restauran bien. No incluye `auth`.
+
+on:
+  schedule:
+    - cron: "43 3 * * 0" # domingo 03:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  respaldar:
+    name: respaldo cifrado
+    if: ${{ vars.RESPALDO_HABILITADO == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Cadena del POOLER DE SESIÓN (puerto 5432 del pooler), no la conexión directa (IPv6): secreto.
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      # Clave pública de age (empieza con age1): variable, no secreto.
+      BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
+    steps:
+      - name: Comprobar la configuración antes de tocar la base
+        run: |
+          faltan=0
+          if [ -z "$BACKUP_AGE_RECIPIENT" ]; then
+            echo "::error::Falta la variable de repositorio BACKUP_AGE_RECIPIENT (clave pública de age, empieza con age1). Sin ella no se respalda: nunca se sube un volcado sin cifrar."
+            faltan=1
+          else
+            case "$BACKUP_AGE_RECIPIENT" in
+              age1*) ;;
+              *) echo "::error::BACKUP_AGE_RECIPIENT no parece una clave pública de age (debe empezar con age1). No cargues la clave privada."; faltan=1 ;;
+            esac
+          fi
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Falta el secreto SUPABASE_DB_URL (cadena del pooler de sesión de Supabase)."
+            faltan=1
+          else
+            echo "::add-mask::$SUPABASE_DB_URL"
+            case "$SUPABASE_DB_URL" in
+              *@db.*.supabase.co*)
+                echo "::error::SUPABASE_DB_URL es la conexión directa (IPv6): los runners de GitHub usan IPv4. Usá la cadena del pooler de sesión (Connect > Session pooler, puerto 5432)."
+                faltan=1 ;;
+            esac
+          fi
+          if [ "$faltan" -ne 0 ]; then exit 1; fi
+
+      - name: Instalar el cliente de PostgreSQL (repositorio oficial) y age
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client age
+          pg_dump --version
+          age --version
+
+      - name: Probar la conexión y comparar versiones (cliente igual o mayor que el servidor)
+        run: |
+          servidor=$(psql "$SUPABASE_DB_URL" --no-psqlrc --tuples-only --no-align --command 'SHOW server_version_num' 2>/dev/null) || {
+            echo "::error::No se pudo conectar a la base. Revisá SUPABASE_DB_URL: debe ser la cadena del pooler de sesión (puerto 5432), con la contraseña vigente."
+            exit 1
+          }
+          cliente=$(pg_dump --version | sed -E 's/[^0-9]*([0-9]+).*/\1/')
+          mayor_servidor=$((servidor / 10000))
+          echo "Servidor PostgreSQL $mayor_servidor, cliente pg_dump $cliente."
+          if [ "$cliente" -lt "$mayor_servidor" ]; then
+            echo "::error::El cliente pg_dump ($cliente) es más viejo que el servidor ($mayor_servidor): no se puede respaldar."
+            exit 1
+          fi
+
+      - name: Volcar el esquema public y cifrarlo
+        run: |
+          fecha=$(date -u +%F)
+          volcado="$RUNNER_TEMP/volcado.sql"
+          trap 'rm -f "$volcado"' EXIT
+          mkdir -p respaldo
+          pg_dump "$SUPABASE_DB_URL" --schema=public --no-owner --format=plain --file="$volcado"
+          age --recipient "$BACKUP_AGE_RECIPIENT" --output "respaldo/respaldo-$fecha.sql.age" "$volcado"
+          rm -f "$volcado"
+          # Comprobaciones: es un archivo age y no contiene SQL en claro.
+          head -c 21 "respaldo/respaldo-$fecha.sql.age" | grep -q 'age-encryption.org' || { echo "::error::El respaldo no es un archivo age."; exit 1; }
+          if grep -aq 'CREATE TABLE' "respaldo/respaldo-$fecha.sql.age"; then echo "::error::El respaldo contiene SQL sin cifrar."; exit 1; fi
+          echo "Respaldo respaldo-$fecha.sql.age: $(stat -c %s "respaldo/respaldo-$fecha.sql.age") bytes."
+          echo "sha256: $(sha256sum "respaldo/respaldo-$fecha.sql.age" | cut -d' ' -f1)"
+
+      - name: Subir el respaldo cifrado (retención de 28 días)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: respaldo-cifrado
+          path: respaldo/respaldo-*.sql.age
+          retention-days: 28
+          if-no-files-found: error
