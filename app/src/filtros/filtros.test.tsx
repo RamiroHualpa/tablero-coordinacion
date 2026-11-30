@@ -286,6 +286,13 @@ describe('filtros en el layout', () => {
     });
   });
 
+  it('el chip de una selección de semana muestra la fecha legible', async () => {
+    const { cliente, entorno } = crearDemo('admin');
+    window.location.hash = '#/?x.semana=2026-11-09';
+    render(<Aplicacion arranque={{ tipo: 'listo', cliente, entorno, cache: crearCacheEnMemoria() }} vistas={vistas()} />);
+    expect(await screen.findByRole('button', { name: /Quitar .*Semana del 09\/11/i })).toBeInTheDocument();
+  });
+
   it('en pantallas angostas los filtros se abren en un panel desplegable', async () => {
     const { cliente, entorno } = crearDemo('admin');
     window.location.hash = '#/?materia=PROG1';

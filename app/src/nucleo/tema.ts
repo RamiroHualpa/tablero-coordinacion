@@ -44,9 +44,13 @@ export function coloresSemanticos(esquema: EsquemaColor): ColoresSemanticos {
   return esquema === 'dark' ? OSCURO : CLARO;
 }
 
-/** Escala secuencial perceptualmente uniforme (de menor a mayor). Tipo YlOrRd en claro, viridis en oscuro. */
+/**
+ * Escala secuencial cálida (de menor a mayor): en ambos esquemas «más» se ve más rojo e intenso, porque
+ * las medidas del mapa (deserción, demora) son peores cuanto más altas. Tipo YlOrRd en claro; en oscuro
+ * va de un tono apagado cercano al fondo a un rojo anaranjado saliente. Nunca verde: se leería como «bien».
+ */
 const ESCALA_CLARA = ['#ffffcc', '#ffeda0', '#fed976', '#feb24c', '#fd8d3c', '#fc4e2a', '#e31a1c', '#b10026'];
-const ESCALA_OSCURA = ['#440154', '#472d7b', '#3b528b', '#2c728e', '#21918c', '#28ae80', '#5ec962', '#fde725'];
+const ESCALA_OSCURA = ['#3b3030', '#4f3326', '#66361f', '#7d3a1a', '#963d17', '#b13f16', '#cf4a1c', '#f0642c'];
 
 export function escalaCalor(esquema: EsquemaColor): readonly string[] {
   return esquema === 'dark' ? ESCALA_OSCURA : ESCALA_CLARA;

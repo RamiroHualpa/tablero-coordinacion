@@ -1,7 +1,11 @@
 import '@testing-library/jest-dom/vitest';
 
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
+
+// `findBy*` y `waitFor` esperan hasta 10 s (1 s por defecto): con la suite en paralelo, montar una vista
+// con el seed demo puede tardar más de un segundo sin que haya un error.
+configure({ asyncUtilTimeout: 10_000 });
 
 // Algunas pruebas corren en entorno `node` (por ejemplo la paridad con PGlite): sin DOM no hay nada que preparar.
 if (typeof window !== 'undefined') {
@@ -24,6 +28,9 @@ if (typeof window !== 'undefined') {
     disconnect = vi.fn();
   }
   vi.stubGlobal('ResizeObserver', ResizeObserverFalso);
+
+  // jsdom no implementa scrollIntoView, que Mantine usa al abrir un Select.
+  Element.prototype.scrollIntoView = vi.fn();
 
   afterEach(() => {
     cleanup();

@@ -16,6 +16,16 @@ const TEXTO_ESTADO: Record<string, string> = {
   sin_clasificar: 'Sin clasificar',
 };
 
+/** Nombre legible de las dimensiones de selección cruzada que usan las vistas. */
+const ETIQUETA_DIMENSION: Record<string, string> = {
+  comision: 'Comisión',
+  materia: 'Materia',
+  dictado: 'Dictado',
+  semana: 'Semana',
+  estado: 'Estado',
+  actividad: 'Actividad',
+};
+
 /**
  * Chips de los filtros globales y de las selecciones cruzadas de la vista actual, con su etiqueta legible,
  * y las acciones para quitarlos. Es lo que alimenta a `FiltrosActivos` en el layout.
@@ -55,6 +65,9 @@ export function useChips(vistaId: string) {
           if (d !== undefined) return d.nombre_curso;
         }
       }
+      if (dimension === 'semana' && /^\d{4}-\d{2}-\d{2}$/.test(valor)) {
+        return `Semana del ${valor.slice(8, 10)}/${valor.slice(5, 7)}`;
+      }
       return TEXTO_ESTADO[valor] ?? valor.replace(/_/g, ' ');
     },
     [catalogo],
@@ -65,7 +78,7 @@ export function useChips(vistaId: string) {
       Object.entries(seleccion.seleccion).flatMap(([dimension, valoresDim]) =>
         valoresDim.map((valor) => ({
           clave: dimension,
-          etiqueta: dimension.replace(/_/g, ' '),
+          etiqueta: ETIQUETA_DIMENSION[dimension] ?? dimension.replace(/_/g, ' '),
           valor: etiquetarSeleccion(dimension, valor),
           tipo: 'seleccion' as const,
         })),

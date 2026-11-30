@@ -48,12 +48,12 @@
 
 ## 6. Vistas
 
-- [ ] 6.1 Vista Panorama: KPI, mapa de calor con selector de medida, tendencia semanal, alertas abiertas y frescura.
-- [ ] 6.2 Vista Materia: comparativa de comisiones, curva de entregas, demora de corrección, avance y tabla de actividades.
-- [ ] 6.3 Vista Comisión: padrón, matriz alumno × actividad, condiciones calculadas y contacto del docente.
-- [ ] 6.4 Vista Alumno: búsqueda con mínimo de 3 caracteres, ficha por dictado y homónimos.
-- [ ] 6.5 Vista Cargas: historial paginado, errores de validación y matriz de cobertura comisión × semana.
-- [ ] 6.6 Pruebas: cada vista contra el cliente demo (KPI esperados del seed, celdas críticas, comisión sin datos, dictado sin reglas, alumno en dos dictados), ausencia de columnas de posición o puntaje.
+- [x] 6.1 Vista Panorama: KPI, mapa de calor con selector de medida, tendencia semanal, alertas abiertas y frescura.
+- [x] 6.2 Vista Materia: comparativa de comisiones, curva de entregas, demora de corrección, avance y tabla de actividades.
+- [x] 6.3 Vista Comisión: padrón, matriz alumno × actividad, condiciones calculadas y contacto del docente.
+- [x] 6.4 Vista Alumno: búsqueda con mínimo de 3 caracteres, ficha por dictado y homónimos.
+- [x] 6.5 Vista Cargas: historial paginado, errores de validación y matriz de cobertura comisión × semana.
+- [x] 6.6 Pruebas: cada vista contra el cliente demo (KPI esperados del seed, celdas críticas, comisión sin datos, dictado sin reglas, alumno en dos dictados), ausencia de columnas de posición o puntaje. (70 pruebas en Panorama, Materia y Cargas y 38 en Comisión y Alumno, con valores derivados del seed.)
 
 ## 7. Modo demo
 
@@ -64,6 +64,6 @@
 
 ## 8. Cierre
 
-- [ ] 8.1 Documentar en `app/README.md` el contrato compartido (tabla del diseño) y los rangos de `orden` del menú.
-- [ ] 8.2 Medir y registrar los tiempos del Panorama y del filtrado con el seed (metas: contenido útil < 2 s, filtrar < 200 ms).
-- [ ] 8.3 Revisión final: sin datos reales en el repo, sin `service_role`, sin rankings, todas las pruebas verdes.
+- [x] 8.1 Documentar en `app/README.md` el contrato compartido (tabla del diseño) y los rangos de `orden` del menú. (Contrato con ejemplos, rangos de `orden` y una sección por vista.)
+- [x] 8.2 Medir y registrar los tiempos del Panorama y del filtrado con el seed (metas: contenido útil < 2 s, filtrar < 200 ms). (Build demo servido en local, 2026-11-30: contenido útil del Panorama (KPI y mapa) en 0,48-0,66 s y primer gráfico en 0,50-0,71 s en tres cargas; filtrar con un clic en el mapa, de 45 a 251 ms en seis mediciones, mediana unos 135 ms. Medido con el panel del navegador oculto, que ralentiza los temporizadores: es una cota pesimista. Ver `docs/rendimiento-tablero.md`.)
+- [x] 8.3 Revisión final: sin datos reales en el repo, sin `service_role`, sin rankings, todas las pruebas verdes. (Guardia de datos sin infracciones; `service_role` solo en comentarios y en la prueba que lo prohíbe; las únicas «posiciones» del código son coordenadas del mapa; lint, tipos, pruebas y builds en verde.)

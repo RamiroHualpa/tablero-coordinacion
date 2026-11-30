@@ -22,7 +22,8 @@ export default defineConfig(({ command, mode }) => {
     plugins: [react()],
     define: {
       __VERSION_APP__: JSON.stringify(paquete.version),
-      ...(command === 'build' ? { 'import.meta.env.VITE_MODO': JSON.stringify(esDemo ? 'demo' : '') } : {}),
+      // También en `vite --mode demo` (script `dev:demo`); las pruebas corren con mode `test` y no lo fijan.
+      ...(command === 'build' || esDemo ? { 'import.meta.env.VITE_MODO': JSON.stringify(esDemo ? 'demo' : '') } : {}),
     },
     build: {
       chunkSizeWarningLimit: 1200,
@@ -32,6 +33,9 @@ export default defineConfig(({ command, mode }) => {
       globals: false,
       setupFiles: ['./src/pruebas/preparar.ts'],
       include: ['src/**/*.test.{ts,tsx}'],
+      // Las pruebas de vistas montan la aplicación con el seed demo: con toda la suite en paralelo una
+      // prueba puede tardar varios segundos sin que haya un error (la espera de `findBy` sube en preparar.ts).
+      testTimeout: 30_000,
     },
   };
 });

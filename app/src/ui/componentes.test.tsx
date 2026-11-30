@@ -49,6 +49,11 @@ describe('tema', () => {
         expect(razonDeContraste(fondo, colorTextoSobre(fondo))).toBeGreaterThanOrEqual(4.5);
       }
       expect(temaEcharts(esquema).color).toHaveLength(8);
+      // El extremo alto es cálido (rojo dominante) en los dos esquemas: «más» nunca se ve verde.
+      const alto = escala[escala.length - 1] ?? '#000000';
+      const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(alto.slice(i, i + 2), 16));
+      expect(r).toBeGreaterThan(g ?? 0);
+      expect(r).toBeGreaterThan(b ?? 0);
     }
   });
 });
