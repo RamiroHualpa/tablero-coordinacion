@@ -24,6 +24,8 @@ En `supabase/migrations/`, con el prefijo `20261201` de este change. Se aplican 
 | `20261201000600_funciones_de_alcance.sql` | las 14 funciones de alcance |
 | `20261201000700_rls_y_permisos.sql` | RLS, políticas, `GRANT` y permisos de columna |
 
+El change 4 (`20261202`) agrega la RPC `ingestar_snapshot` y sus funciones internas: ver [`ingesta.md`](ingesta.md). `ingestar_snapshot` es la única función con `EXECUTE` para `authenticated` fuera de las 14 de alcance.
+
 Prefijos reservados para el resto: change 4 `20261202`, change 7 `20261203`, changes 9 a 12 `20261209` a `20261212`, change 13 `20261213`.
 
 ## Tablas

@@ -77,7 +77,7 @@ describe('rol anónimo sin acceso', () => {
     });
   });
 
-  it('authenticated tampoco ejecuta nada de public salvo las funciones de alcance', async () => {
+  it('authenticated tampoco ejecuta nada de public salvo las funciones de alcance y la RPC de ingesta', async () => {
     await como(db, usuarioDe('admin'), async (c) => {
       const ejecutables = await c.query<{ proname: string }>(
         `SELECT p.proname FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
@@ -93,6 +93,7 @@ describe('rol anónimo sin acceso', () => {
         'dictados_visibles',
         'es_admin',
         'id_usuario',
+        'ingestar_snapshot',
         'perfil_activo',
         'perfiles_del_alcance',
         'rol_usuario',

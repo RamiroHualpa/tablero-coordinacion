@@ -696,7 +696,8 @@ describe('migraciones reproducibles', () => {
   });
 
   it('el orden por nombre es el de dependencias del modelo', () => {
-    expect(nombres.map((n) => n.replace(/^\d{14}_/, '').replace(/\.sql$/, ''))).toEqual([
+    const delChange3 = nombres.filter((n) => n.startsWith('20261201'));
+    expect(delChange3.map((n) => n.replace(/^\d{14}_/, '').replace(/\.sql$/, ''))).toEqual([
       'utilidades',
       'catalogo',
       'acceso',
@@ -712,6 +713,9 @@ describe('migraciones reproducibles', () => {
       const sql = readFileSync(new URL(nombre, CARPETA_MIGRACIONES), 'utf8');
       expect(sql, nombre).not.toMatch(/CREATE\s+EXTENSION/i);
       expect(sql, nombre).not.toMatch(/example\.edu/i);
+      // Las migraciones del change 3 solo cargan datos de referencia (la matriz de capacidades); las
+      // del change 4 insertan únicamente dentro del cuerpo de las funciones de la ingesta.
+      if (!nombre.startsWith('20261201')) continue;
       const inserciones = [...sql.matchAll(/INSERT\s+INTO\s+([\w.]+)/gi)].map((m) => m[1]);
       for (const tabla of inserciones) expect(tabla, nombre).toBe('public.rol_capacidad');
     }

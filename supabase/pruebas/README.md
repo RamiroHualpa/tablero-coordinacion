@@ -3,7 +3,7 @@
 Pruebas de las migraciones de `supabase/migrations/` con PGlite (PostgreSQL en WebAssembly, paquete npm), sin servicios ni red. Cómo está armado el arnés, cómo correrlo y cómo agregar una tabla con su RLS: [`docs/base-de-datos.md`](../../docs/base-de-datos.md).
 
 ```bash
-npm test -w supabase     # desde la raíz del repositorio
+npm test -w supabase     # desde la raíz del repositorio (las pruebas de tiempo, *rendimiento.test.ts, corren solas al final)
 ```
 
 | Archivo | Qué prueba |
@@ -17,5 +17,13 @@ npm test -w supabase     # desde la raíz del repositorio
 | `registro-cerrado.test.ts` | sin autoservicio de perfiles, sin perfil no se ve nada, administración de usuarios y `config.toml` |
 | `auditoria-de-tablas.test.ts` | RLS en todas las tablas, vistas con `security_invoker`, convenciones y privilegios exactos |
 | `rendimiento.test.ts` | los índices con 90 000 resultados |
+| `ingesta.recepcion.test.ts` | ayudantes de prueba, validación mínima (`_ingesta_forma`) y puerta de entrada de la RPC (identidad, perfil, capacidad, tamaño, contrato, versión, fecha de corte) |
+| `ingesta.catalogo.test.ts` | campus y dictado registrados, alcance todo o nada, comisiones nuevas, actividades sin clasificar, docentes y contenido no previsto |
+| `ingesta.idempotencia.test.ts` | cargas repetidas, obsoletas, padrones truncados y serialización por comisión |
+| `ingesta.hechos.test.ts` | serie sintética de cuatro cortes, bajas y reincorporaciones, historial, `estado_alumno` y atomicidad con una falla inyectada |
+| `ingesta.registro.test.ts` | registro de cargas y rechazos, visibilidad por rol, índice del último snapshot y enganche con funciones falsas del change 7 |
+| `ingesta.conformidad.test.ts` | todos los ejemplos válidos e inválidos del contrato y el todo o nada entre comisiones |
+| `ingesta.documentacion.test.ts` | que las respuestas de `docs/ingesta.md` son las de la RPC |
+| `ingesta.rendimiento.test.ts` | 25 × 30, 250 × 100 por la RPC y 500 × 100 por la función interna (tiempos en la salida) |
 
-Módulos de apoyo: `arnes.ts`, `catalogo.ts`, `hechos-minimos.ts`, `fixture.ts`, `matriz.ts`, `auditoria.ts` y `stub_auth.sql` (este vive acá, fuera de las migraciones, a propósito).
+Módulos de apoyo: `arnes.ts`, `catalogo.ts`, `ingesta.ts` (catálogo por documento, escalado, hash, llamada a la RPC), `hechos-minimos.ts`, `fixture.ts`, `matriz.ts`, `auditoria.ts` y `stub_auth.sql` (este vive acá, fuera de las migraciones, a propósito).

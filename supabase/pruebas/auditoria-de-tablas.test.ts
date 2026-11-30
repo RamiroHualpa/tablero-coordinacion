@@ -236,7 +236,8 @@ describe('privilegios de authenticated por tabla', () => {
             AND has_function_privilege('authenticated', p.oid, 'EXECUTE')`,
       ),
     );
-    expect(filas).toHaveLength(14);
+    // 14 funciones de alcance (change 3) y la RPC `ingestar_snapshot` (change 4).
+    expect(filas).toHaveLength(15);
     for (const fila of filas) {
       expect(fila.definer, fila.proname).toBe(true);
       expect(fila.config, fila.proname).toContain('search_path=public, pg_temp');

@@ -21,7 +21,7 @@ Debe crecer: más carreras, más sedes o campus, más fuentes (tutor socrático 
 | Repositorio | **Público** en GitHub (`RamiroHualpa/tablero-coordinacion`) | Pages gratis. El repo nunca contiene datos reales ni secretos |
 | Publicación | GitHub Pages (SPA estática con `HashRouter`) | Sin servidor propio |
 | Moodle | Habrá un usuario de coordinación con acceso a todos los cursos | Habilita el modo «coordinación completa»; el modo tutor sigue existiendo |
-| Ingesta | Función RPC de PostgreSQL `ingestar_snapshot(jsonb)` llamada con el JWT del usuario | Sin Edge Functions (no hay Deno ni Docker en la PC); se prueba entera con PGlite |
+| Ingesta | Función RPC de PostgreSQL `ingestar_snapshot(p_snapshot jsonb, p_opciones jsonb)` (ver `docs/ingesta.md`) llamada con el JWT del usuario | Sin Edge Functions (no hay Deno ni Docker en la PC); se prueba entera con PGlite |
 | Cálculo de condiciones académicas | En el navegador, con un motor de reglas declarativo | Simulación instantánea («¿y si pedimos 5 TP en vez de 6?») |
 | Cálculo de deserción y alertas | En SQL, al terminar cada ingesta | Las alertas existen aunque nadie abra el tablero |
 | Pruebas de base de datos | PGlite (PostgreSQL en WASM, paquete npm) | No se instalan PostgreSQL ni Docker en la PC |

@@ -109,7 +109,7 @@ Los códigos de error SHALL ser `NO_AUTENTICADO`, `SIN_PERFIL`, `SIN_PERMISO`, `
 - **THEN** la respuesta es `ok` falso con `ERROR_INTERNO`, el código SQLSTATE en `detalles`, y no queda ninguna fila escrita por esa carga
 
 ### Requirement: Rendimiento
-La función SHALL ingestar un snapshot de una comisión de 25 alumnos y 30 actividades en menos de 300 ms en PostgreSQL (menos de 2 s en PGlite) y uno de 500 alumnos y 100 actividades en menos de 5 s, usando operaciones por conjuntos y no un recorrido fila por fila.
+La función SHALL ingestar un snapshot de una comisión de 25 alumnos y 30 actividades en menos de 300 ms en PostgreSQL (menos de 2 s en PGlite) y uno de 500 alumnos y 100 actividades en menos de 5 s (este último, por su tamaño, ejecutado por la función interna de procesamiento: con la matriz completa supera los 5 MiB que admite la función pública), usando operaciones por conjuntos y no un recorrido fila por fila.
 
 #### Scenario: Comisión típica
 - **WHEN** se ingesta la comisión sintética típica

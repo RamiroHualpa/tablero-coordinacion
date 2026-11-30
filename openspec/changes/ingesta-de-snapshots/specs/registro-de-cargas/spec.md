@@ -21,7 +21,7 @@ El `resumen` SHALL contener `alumnos` (total del snapshot, nuevos, bajas nuevas,
 - **THEN** `resumen.resultados.cambiados` vale 1 y `resumen.resultados.sin_cambios` vale el total menos 1
 
 ### Requirement: Registro de rechazos
-Cuando un documento se rechaza por un motivo posterior a la verificación de alcance (`SNAPSHOT_OBSOLETO`, `PADRON_REDUCIDO` o `ERROR_INTERNO`), la función SHALL insertar una fila de `snapshot` con estado `rechazado` por cada comisión del documento, con `errores` (códigos, rutas y cantidades, sin datos personales) y sin escribir hechos.
+Cuando un documento se rechaza por un motivo posterior a la verificación de alcance (`SNAPSHOT_OBSOLETO`, `PADRON_REDUCIDO` o `ERROR_INTERNO`), la función SHALL insertar una fila de `snapshot` con estado `rechazado` por cada comisión registrada del documento, con `errores` (códigos, rutas y cantidades, sin datos personales) y sin escribir hechos.
 
 #### Scenario: Snapshot obsoleto rechazado
 - **WHEN** se rechaza una carga por `SNAPSHOT_OBSOLETO`

@@ -238,6 +238,37 @@ def test_interpretacion_de_respuestas_de_la_rpc() -> None:
     )
 
 
+def _ejemplo_documentado(nombre: str) -> dict[str, Any]:
+    """Bloque json de `docs/ingesta.md` entre los marcadores `ejemplo:<nombre>`."""
+    texto = (Path(__file__).resolve().parents[2] / "docs" / "ingesta.md").read_text(
+        encoding="utf-8"
+    )
+    inicio = texto.index(f"<!-- ejemplo:{nombre}:inicio -->")
+    fin = texto.index(f"<!-- ejemplo:{nombre}:fin -->")
+    bloque = texto[inicio:fin].split("```json\n", 1)[1].split("```", 1)[0]
+    cargado = json.loads(bloque)
+    assert isinstance(cargado, dict)
+    return cargado
+
+
+def test_la_skill_interpreta_las_respuestas_documentadas_de_la_rpc() -> None:
+    """Las respuestas de `docs/ingesta.md` las comprueba la prueba de la base (PGlite)."""
+    nueva = interpretar_respuesta_rpc(_ejemplo_documentado("respuesta-ok"))
+    assert (nueva.estado, nueva.aceptado) == ("nuevo", True)
+    assert nueva.snapshot_id == "00000000-0000-4000-8000-000000000001"
+    repetida = interpretar_respuesta_rpc(_ejemplo_documentado("respuesta-duplicado"))
+    assert (repetida.estado, repetida.aceptado) == ("duplicado", True)
+    assert repetida.snapshot_id == nueva.snapshot_id
+    forma = interpretar_respuesta_rpc(_ejemplo_documentado("respuesta-error-forma"))
+    assert (forma.estado, forma.aceptado) == ("rechazado", False)
+    assert (forma.motivo or "").startswith("FORMA_INVALIDA: ")
+    obsoleto = interpretar_respuesta_rpc(_ejemplo_documentado("respuesta-error-obsoleto"))
+    assert (obsoleto.estado, (obsoleto.motivo or "").split(":")[0]) == (
+        "rechazado",
+        "SNAPSHOT_OBSOLETO",
+    )
+
+
 def test_configuracion_de_supabase_completa(casa: Path) -> None:
     assert Configuracion.cargar().supabase().url == URL_SUPABASE
     assert "SUPABASE_URL" in contenido_env()
